@@ -30,7 +30,6 @@ export function ActivityRibbon({
       const hours = Number(
         slices.reduce((sum, s) => sum + s.estimatedHours, 0).toFixed(1)
       );
-      // Composite activity weight so release-only months (like Demo Tapes / Folio) still register visibly
       const weight = commits + releases * 4;
       return {
         ...m,
@@ -119,7 +118,14 @@ export function ActivityRibbon({
           const isEmpty = m.weight === 0;
           const barHeightPct = isEmpty
             ? 0
-            : Math.max(16, Math.round((Math.sqrt(m.weight) / Math.sqrt(maxWeight)) * 100));
+            : Math.max(
+                16,
+                Math.round((Math.sqrt(m.weight) / Math.sqrt(maxWeight)) * 100)
+              );
+
+          const projectBreakdownText = m.filteredSlices
+            .map((s) => `${s.projectName} (${s.releases} rel)`)
+            .join(", ");
 
           return (
             <button
@@ -132,7 +138,11 @@ export function ActivityRibbon({
               onFocus={() => setHoveredMonth(m.month)}
               onBlur={() => setHoveredMonth(null)}
               aria-pressed={isSelected}
-              aria-label={`${m.label}: ${m.filteredReleases} releases, ${m.filteredCommits} commits`}
+              aria-label={
+                isEmpty
+                  ? `${m.label}: no recorded activity`
+                  : `${m.label}: ${m.filteredReleases} releases, ${m.filteredCommits} commits across ${projectBreakdownText}`
+              }
               className={`group flex min-h-[44px] flex-col justify-end rounded-lg border px-2 pb-2 pt-3 text-left transition-colors duration-150 ${
                 isSelected
                   ? "border-[var(--accent)] bg-[var(--accent-soft)]"
@@ -141,7 +151,6 @@ export function ActivityRibbon({
                   : "border-[var(--rule)] bg-[var(--paper-subtle)]/50 hover:border-[var(--rule-strong)] hover:bg-[var(--paper-subtle)] cursor-pointer"
               }`}
             >
-              {/* Stacked proportional pulse bar */}
               <div className="mb-2.5 flex h-12 w-full items-end">
                 {isEmpty ? (
                   <div className="h-[2px] w-full rounded-full bg-[var(--rule)]" />
@@ -187,6 +196,34 @@ export function ActivityRibbon({
             </button>
           );
         })}
+      </div>
+
+      {/* Inline non-color-only project legend for hovered or selected month */}
+      <div className="mt-2.5 flex min-h-[20px] flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-[var(--ink-secondary)] tabular-nums">
+        {inspected && inspected.filteredSlices.length > 0 ? (
+          inspected.filteredSlices.map((slice) => (
+            <span
+              key={slice.projectSlug}
+              className="inline-flex items-center gap-1.5"
+            >
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: slice.accent }}
+                aria-hidden="true"
+              />
+              <span className="text-[var(--ink)]">{slice.projectName}</span>
+              <span className="text-[var(--ink-muted)]">
+                {slice.releases} rel
+                {slice.commits > 0 ? ` · ${slice.commits}c` : ""}
+                {slice.estimatedHours > 0 ? ` · ~${slice.estimatedHours}h` : ""}
+              </span>
+            </span>
+          ))
+        ) : (
+          <span className="text-[var(--ink-muted)]">
+            Hover or focus any month bar to inspect per-project contributions.
+          </span>
+        )}
       </div>
     </section>
   );

@@ -7,6 +7,7 @@
 - [x] Build Folio UI: Volume Ledger, clickable Project Specimens, Chronological Activity Ribbon, and Droppy sticky-rail timeline with filters & live search
 - [x] Add Archival Paper (Light) / Ink Folio (Dark) theme toggle with safe persistence
 - [x] Verify rendered desktop/mobile/dark UI, pass `impeccable detect` (0 findings), and document `DESIGN.md`
-- [ ] Optional: drop Nano Banana 3 PNG icons for Cinema Chronicle, Sonic Chronicle, Shift Tracker, and Mac Health into `public/icons/`
+- [x] Ship `v0.2.0` Craft Polish Pass (URL-synced filters, live search highlights & zero-results recovery, mobile edge fades + 44px touch targets, Month Chapter dividers, Major landmark emphasis, system dark mode & Activity Ribbon inline legend)
+- [ ] Drop Nano Banana 3 PNG icons for Cinema Chronicle, Sonic Chronicle, Shift Tracker, and Mac Health into `public/icons/`
 - [ ] Connect GitHub remote and deploy Folio to Vercel
 - [ ] *(Pinned for later)* Private Lab Lock — optional client/edge passphrase gate for the scientific journal vibe

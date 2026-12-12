@@ -4,6 +4,7 @@
   --paper: #f9f8f4;
   --paper-subtle: #f1efe8;
   --paper-elevated: #ffffff;
+  --paper-landmark: #f4f2ea;
   --ink: #17181c;
   --ink-secondary: #4c515c;
   --ink-muted: #6c717d;
@@ -17,6 +18,8 @@
   --code-bg: #eceae1;
   --selection-bg: #d4e2ff;
   --selection-ink: #0f2568;
+  --mark-bg: #fde68a;
+  --mark-ink: #1c1917;
   --badge-major-bg: #e7eeff;
   --badge-major-ink: #1338a0;
   --badge-minor-bg: #e6f4ef;
@@ -31,6 +34,7 @@
   --paper: #101215;
   --paper-subtle: #171a1f;
   --paper-elevated: #1c2026;
+  --paper-landmark: #14171d;
   --ink: #eceae3;
   --ink-secondary: #b2b7c2;
   --ink-muted: #888f9e;
@@ -44,6 +48,8 @@
   --code-bg: #1c2027;
   --selection-bg: #26407d;
   --selection-ink: #f3f6ff;
+  --mark-bg: #4b3d17;
+  --mark-ink: #fef08a;
   --badge-major-bg: #1a2744;
   --badge-major-ink: #9abaff;
   --badge-minor-bg: #132c27;
@@ -66,6 +72,8 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body {
@@ -77,6 +85,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   caret-color: var(--accent);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 ::selection {
@@ -94,6 +104,20 @@ a {
   text-underline-offset: 0.2em;
 }
 
+/* Hide duplicate native WebKit search clear icon (we render a bespoke clear control) */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+mark.folio-mark {
+  background-color: var(--mark-bg);
+  color: var(--mark-ink);
+  padding: 0.04em 0.2em;
+  border-radius: 3px;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -106,9 +130,12 @@ a {
     inset 0 0 0 0.5px rgba(255, 255, 255, 0.24);
   overflow: hidden;
   flex-shrink: 0;
+  transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Gentle luminance calibration in dark mode to reduce white-page glare */
 :root[data-theme="dark"] .folio-squircle {
+  filter: brightness(0.93) contrast(1.03);
   box-shadow:
     0 2px 8px rgba(0, 0, 0, 0.35),
     inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
@@ -132,7 +159,7 @@ a {
   animation: folio-emblem-settle 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Hide scrollbars cleanly on mobile horizontal chip strip */
+/* Hide scrollbars cleanly on horizontal chip strips */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -141,10 +168,52 @@ a {
   display: none;
 }
 
+/* Subtle horizontal scroll-edge fade cue on overflow strips */
+.folio-scroll-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black calc(100% - 28px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black calc(100% - 28px),
+    transparent 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .folio-scroll-fade {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 /* Off-screen timeline entries skip layout/paint until near viewport */
 .folio-entry-article {
   content-visibility: auto;
   contain-intrinsic-size: auto 320px;
+}
+
+/* Earned Von Restorff subtle emphasis for Major (vX.0.0) landmark chapters */
+.folio-landmark {
+  background-color: var(--paper-landmark);
+  margin-left: -1rem;
+  margin-right: -1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-radius: 12px;
+}
+
+@media (min-width: 640px) {
+  .folio-landmark {
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }
 
 /* Editorial prose rhythm */
@@ -179,9 +248,9 @@ a {
 
 .folio-prose blockquote {
   background-color: var(--quote-bg);
-  border-left: 1px solid var(--rule-strong);
-  padding: 0.9rem 1.15rem;
-  border-radius: 0 8px 8px 0;
+  border: 1px solid var(--rule);
+  padding: 0.95rem 1.2rem;
+  border-radius: 8px;
   font-family: var(--font-serif);
   font-size: 1.02rem;
   line-height: 1.65;

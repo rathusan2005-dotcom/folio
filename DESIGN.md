@@ -45,9 +45,10 @@
 - **Volume Ledger**: 6-column responsive hairline-framed `<dl>` readout with inline estimation methodology disclosure.
 - **Activity Ribbon**: Continuous multi-month proportional stacked bar strip color-coded by project accent; click any month to filter.
 - **Project Specimens**: Hairline-divided 1/2/4-column ledger grid with 34px squircle emblems, latest version, tagline, and telemetry.
-- **Sticky Filter Bar**: Pinned under the 56px masthead (`backdrop-blur-md`), single-row horizontally swipeable project chips on mobile (`no-scrollbar`), capsule live search (`/` shortcut), and Release Tier pills (`All`, `Milestones`, `Major`, `Beta`, `Patches`).
+- **Sticky Filter Bar**: Pinned under the 56px masthead (`backdrop-blur-md`), single-row horizontally swipeable project and tier chips on mobile (`no-scrollbar`, `.folio-scroll-fade`, ≥44px touch hitboxes), capsule live search (`/` shortcut, `<mark className="folio-mark">` match highlighting, smart zero-results suggestions), URL query persistence (`?project=&tier=&month=&q=`), and `aria-live="polite"` result announcements.
 - **Asymmetric Timeline (`4fr / 8fr`)**:
-  - Desktop (`>=1024px`): Sticky left anchor rail (`top: 168px`) holding date, tier capsules, serif title, literal project/version/commit line, and an `80×80px` `.folio-squircle` emblem with `folio-emblem-active` settle animation (`340ms cubic-bezier(0.16, 1, 0.3, 1)`, disabled under `prefers-reduced-motion`).
+  - Temporal orientation via archival Month Chapter dividers (`August 2026 — 102 entries · 2 projects`) and subtle `.folio-landmark` Von Restorff tinting + display scale for `Major` (`vX.0.0`) releases.
+  - Desktop (`>=1024px`): Sticky left anchor rail (`top: 168px`) holding date, tier capsules, serif title, literal project/version/commit line, and an `80×80px` `.folio-squircle` emblem with `folio-emblem-active` settle animation (`340ms cubic-bezier(0.16, 1, 0.3, 1)`, disabled under `prefers-reduced-motion`) and calibrated dark-mode luminance (`brightness(0.93)`).
   - Mobile (`<1024px`): Compact `44×44px` squircle icon beside stacked header above full-width prose; strict `overflow-x: hidden` lock.
 
 ## Asset & Raster Provenance

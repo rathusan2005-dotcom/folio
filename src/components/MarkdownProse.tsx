@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { highlightText } from "@/lib/highlight";
 
 type Block =
   | { type: "heading"; text: string }
@@ -24,7 +25,6 @@ function parseBlocks(markdown: string): Block[] {
       continue;
     }
 
-    // Subheading (#### or ###)
     if (/^#{3,5}\s+/.test(trimmed)) {
       blocks.push({
         type: "heading",
@@ -34,7 +34,6 @@ function parseBlocks(markdown: string): Block[] {
       continue;
     }
 
-    // Blockquote
     if (trimmed.startsWith(">")) {
       const quoteLines: string[] = [];
       while (i < lines.length && lines[i].trim().startsWith(">")) {
@@ -62,7 +61,6 @@ function parseBlocks(markdown: string): Block[] {
       continue;
     }
 
-    // Unordered list
     if (/^[-*•]\s+/.test(trimmed)) {
       const items: string[] = [];
       while (i < lines.length) {
@@ -86,7 +84,6 @@ function parseBlocks(markdown: string): Block[] {
       continue;
     }
 
-    // Ordered list
     if (/^\d+\.\s+/.test(trimmed)) {
       const items: string[] = [];
       while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
@@ -97,7 +94,6 @@ function parseBlocks(markdown: string): Block[] {
       continue;
     }
 
-    // Paragraph
     const paraLines: string[] = [];
     while (i < lines.length) {
       const lt = lines[i].trim();
@@ -122,7 +118,11 @@ function parseBlocks(markdown: string): Block[] {
   return blocks;
 }
 
-function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
+function renderInline(
+  text: string,
+  keyPrefix: string,
+  highlightQuery?: string
+): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   const tokenRegex =
     /(\[[^\]]+\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g;
@@ -132,20 +132,35 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
 
   while ((match = tokenRegex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      nodes.push(text.slice(lastIndex, match.index));
+      const plain = text.slice(lastIndex, match.index);
+      nodes.push(
+        <React.Fragment key={`${keyPrefix}-p-${idx++}`}>
+          {highlightText(plain, highlightQuery, `${keyPrefix}-hp-${idx}`)}
+        </React.Fragment>
+      );
     }
 
     const token = match[0];
     const key = `${keyPrefix}-${idx++}`;
 
     if (token.startsWith("`") && token.endsWith("`")) {
-      nodes.push(<code key={key}>{token.slice(1, -1)}</code>);
+      nodes.push(
+        <code key={key}>
+          {highlightText(token.slice(1, -1), highlightQuery, `${key}-c`)}
+        </code>
+      );
     } else if (token.startsWith("**") && token.endsWith("**")) {
       nodes.push(
-        <strong key={key}>{renderInline(token.slice(2, -2), key)}</strong>
+        <strong key={key}>
+          {renderInline(token.slice(2, -2), key, highlightQuery)}
+        </strong>
       );
     } else if (token.startsWith("*") && token.endsWith("*")) {
-      nodes.push(<em key={key}>{renderInline(token.slice(1, -1), key)}</em>);
+      nodes.push(
+        <em key={key}>
+          {renderInline(token.slice(1, -1), key, highlightQuery)}
+        </em>
+      );
     } else if (token.startsWith("[")) {
       const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (linkMatch) {
@@ -160,11 +175,15 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
               rel="noopener noreferrer"
               className="underline decoration-[var(--rule-strong)] hover:decoration-[var(--accent)] text-[var(--accent-ink)]"
             >
-              {label}
+              {highlightText(label, highlightQuery, `${key}-a`)}
             </a>
           );
         } else {
-          nodes.push(<span key={key}>{label}</span>);
+          nodes.push(
+            <span key={key}>
+              {highlightText(label, highlightQuery, `${key}-s`)}
+            </span>
+          );
         }
       } else {
         nodes.push(token);
@@ -177,7 +196,12 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
   }
 
   if (lastIndex < text.length) {
-    nodes.push(text.slice(lastIndex));
+    const tail = text.slice(lastIndex);
+    nodes.push(
+      <React.Fragment key={`${keyPrefix}-tail`}>
+        {highlightText(tail, highlightQuery, `${keyPrefix}-ht`)}
+      </React.Fragment>
+    );
   }
 
   return nodes;
@@ -186,7 +210,9 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
 interface MarkdownProseProps {
   markdown: string;
   wordCount: number;
+  highlightQuery?: string;
   forceExpanded?: boolean;
+  isLandmark?: boolean;
 }
 
 const FOLD_WORD_THRESHOLD = 190;
@@ -194,18 +220,23 @@ const FOLD_WORD_THRESHOLD = 190;
 export function MarkdownProse({
   markdown,
   wordCount,
+  highlightQuery,
   forceExpanded = false,
+  isLandmark = false,
 }: MarkdownProseProps) {
   const [expanded, setExpanded] = useState(false);
   const blocks = useMemo(() => parseBlocks(markdown), [markdown]);
 
+  const queryActive = Boolean(highlightQuery && highlightQuery.trim().length >= 2);
   const shouldFold =
-    !forceExpanded && wordCount > FOLD_WORD_THRESHOLD && blocks.length > 2;
+    !forceExpanded &&
+    !queryActive &&
+    wordCount > FOLD_WORD_THRESHOLD &&
+    blocks.length > 2;
   const isFolded = shouldFold && !expanded;
 
   const visibleBlocks = useMemo(() => {
     if (!isFolded) return blocks;
-    // Show opening ~2 blocks (or first blockquote truncated to 3 paragraphs + first list preview)
     const preview: Block[] = [];
     let wordsShown = 0;
     for (const block of blocks) {
@@ -242,14 +273,18 @@ export function MarkdownProse({
         {visibleBlocks.map((block, idx) => {
           const key = `b-${idx}`;
           if (block.type === "heading") {
-            return <h4 key={key}>{renderInline(block.text, key)}</h4>;
+            return (
+              <h4 key={key}>
+                {renderInline(block.text, key, highlightQuery)}
+              </h4>
+            );
           }
           if (block.type === "blockquote") {
             return (
               <blockquote key={key}>
                 {block.paragraphs.map((p, pIdx) => (
                   <p key={`${key}-p-${pIdx}`}>
-                    {renderInline(p, `${key}-p-${pIdx}`)}
+                    {renderInline(p, `${key}-p-${pIdx}`, highlightQuery)}
                   </p>
                 ))}
               </blockquote>
@@ -260,7 +295,7 @@ export function MarkdownProse({
               <ul key={key}>
                 {block.items.map((item, iIdx) => (
                   <li key={`${key}-li-${iIdx}`}>
-                    {renderInline(item, `${key}-li-${iIdx}`)}
+                    {renderInline(item, `${key}-li-${iIdx}`, highlightQuery)}
                   </li>
                 ))}
               </ul>
@@ -271,13 +306,15 @@ export function MarkdownProse({
               <ol key={key}>
                 {block.items.map((item, iIdx) => (
                   <li key={`${key}-oli-${iIdx}`}>
-                    {renderInline(item, `${key}-oli-${iIdx}`)}
+                    {renderInline(item, `${key}-oli-${iIdx}`, highlightQuery)}
                   </li>
                 ))}
               </ol>
             );
           }
-          return <p key={key}>{renderInline(block.text, key)}</p>;
+          return (
+            <p key={key}>{renderInline(block.text, key, highlightQuery)}</p>
+          );
         })}
 
         {isFolded && (
@@ -285,8 +322,9 @@ export function MarkdownProse({
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
             style={{
-              background:
-                "linear-gradient(to bottom, transparent, var(--paper))",
+              background: isLandmark
+                ? "linear-gradient(to bottom, transparent, var(--paper-landmark))"
+                : "linear-gradient(to bottom, transparent, var(--paper))",
             }}
           />
         )}

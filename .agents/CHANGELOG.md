@@ -2,6 +2,16 @@
 
 ## 🏆 Official Stable Releases
 
+### 📓 Folio v0.2.0 — The Craft & Wayfinding Polish Pass — *2026-12-12*
+
+A first draft that already looks good still has subtle edges that only surface when you put real reading, searching, and mobile thumb ergonomics under a microscope. **Folio v0.2.0** tightens the entire reading and filtering loop across URL persistence, search clarity, temporal orientation, dark-mode optical balance, and accessible telemetry—turning a strong prototype into an effortless daily reference.
+
+- ✨ **URL-Synced Slicing & Highlighted Search**: Active Project chips, Release Tiers, Activity Ribbon months, and search queries now sync live with the URL (`?project=...&tier=...&month=...&q=...`) so filtered views survive refreshes and share cleanly. Searching now highlights exact matches inline across titles and prose (automatically expanding folded matches) and offers smart zero-results recovery with clickable archive suggestions.
+- 🎨 **Month Chapter Dividers, Landmark Emphasis & Mobile Ergonomics**: Added quiet archival Month Chapter dividers between coding eras, earned Von Restorff tinting and headline scale for `Major` (`vX.0.0`) landmark releases, horizontal scroll-edge fades with `≥44px` touch hitboxes on mobile, system `prefers-color-scheme` dark-mode auto-detection, smooth `180ms` theme transitions, and calibrated dark-mode icon luminance.
+- ⚙️ **Accessible Telemetry & Modular Components**: Enhanced the Activity Ribbon with an inline per-project breakdown legend on hover/focus (so color is never the sole encoder), added an `aria-live="polite"` filter count announcer, and split `FolioShell` into clean focused modules (`VolumeHeader`, `FilterBar`, `TimelineEntry`).
+
+---
+
 ### 📓 Folio v0.1.0 — The Scientific Coding Journal Foundation — *2026-12-12*
 
 Every vibecoded app had its own rich dev diary, version milestones, and late-night build sprints—scattered across disconnected folders in `~/Documents/GitHub/`. **Folio** brings the entire body of work under one archival roof so you can trace every evolution chronologically, slice by project or release tier, and see the real rhythm of your coding eras from any device on Vercel.

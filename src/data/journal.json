@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-12T00:06:51.463Z",
+  "generatedAt": "2026-12-12T00:32:00.713Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 148,
-    "milestoneCount": 83,
+    "releaseCount": 149,
+    "milestoneCount": 84,
     "majorCount": 5,
-    "commitCount": 357,
+    "commitCount": 358,
     "activeDays": 27,
-    "sessionCount": 44,
-    "estimatedHours": 56.8,
+    "sessionCount": 45,
+    "estimatedHours": 57.1,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-12"
   },
@@ -24,15 +24,15 @@
       "tagline": "Centralized scientific journal & milestone archive across all vibecoded apps.",
       "accent": "#1C4ED8",
       "icon": "/icons/folio.png",
-      "latestVersion": "v0.1.0",
+      "latestVersion": "v0.2.0",
       "latestDate": "2026-12-12",
       "firstDate": "2026-12-12",
-      "releaseCount": 1,
-      "milestoneCount": 1,
-      "commitCount": 0,
+      "releaseCount": 2,
+      "milestoneCount": 2,
+      "commitCount": 1,
       "activeDays": 1,
-      "sessionCount": 0,
-      "estimatedHours": 0,
+      "sessionCount": 1,
+      "estimatedHours": 0.3,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -303,11 +303,19 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 1,
-      "totalReleases": 3,
-      "totalEstimatedHours": 0.3,
+      "totalCommits": 2,
+      "totalReleases": 4,
+      "totalEstimatedHours": 0.6,
       "activeDays": 3,
       "projects": [
+        {
+          "projectSlug": "folio",
+          "projectName": "Folio",
+          "accent": "#1C4ED8",
+          "commits": 1,
+          "releases": 2,
+          "estimatedHours": 0.3
+        },
         {
           "projectSlug": "mac-health",
           "projectName": "Mac Health",
@@ -323,21 +331,35 @@
           "commits": 0,
           "releases": 1,
           "estimatedHours": 0
-        },
-        {
-          "projectSlug": "folio",
-          "projectName": "Folio",
-          "accent": "#1C4ED8",
-          "commits": 0,
-          "releases": 1,
-          "estimatedHours": 0
         }
       ]
     }
   ],
   "entries": [
     {
-      "id": "folio-2026-12-12-v0-1-0-0",
+      "id": "folio-2026-12-12-v0-2-0-0",
+      "projectSlug": "folio",
+      "projectName": "Folio",
+      "projectAccent": "#1C4ED8",
+      "projectIcon": "/icons/folio.png",
+      "version": "v0.2.0",
+      "versionNumeric": [
+        0,
+        2,
+        0
+      ],
+      "isBeta": false,
+      "tier": "minor",
+      "title": "The Craft & Wayfinding Polish Pass",
+      "date": "2026-12-12",
+      "bodyMarkdown": "A first draft that already looks good still has subtle edges that only surface when you put real reading, searching, and mobile thumb ergonomics under a microscope. **Folio v0.2.0** tightens the entire reading and filtering loop across URL persistence, search clarity, temporal orientation, dark-mode optical balance, and accessible telemetry—turning a strong prototype into an effortless daily reference.\n\n- ✨ **URL-Synced Slicing & Highlighted Search**: Active Project chips, Release Tiers, Activity Ribbon months, and search queries now sync live with the URL (`?project=...&tier=...&month=...&q=...`) so filtered views survive refreshes and share cleanly. Searching now highlights exact matches inline across titles and prose (automatically expanding folded matches) and offers smart zero-results recovery with clickable archive suggestions.\n- 🎨 **Month Chapter Dividers, Landmark Emphasis & Mobile Ergonomics**: Added quiet archival Month Chapter dividers between coding eras, earned Von Restorff tinting and headline scale for `Major` (`vX.0.0`) landmark releases, horizontal scroll-edge fades with `≥44px` touch hitboxes on mobile, system `prefers-color-scheme` dark-mode auto-detection, smooth `180ms` theme transitions, and calibrated dark-mode icon luminance.\n- ⚙️ **Accessible Telemetry & Modular Components**: Enhanced the Activity Ribbon with an inline per-project breakdown legend on hover/focus (so color is never the sole encoder), added an `aria-live=\"polite\"` filter count announcer, and split `FolioShell` into clean focused modules (`VolumeHeader`, `FilterBar`, `TimelineEntry`).",
+      "wordCount": 211,
+      "searchText": "folio v0.2.0 the craft & wayfinding polish pass a first draft that already looks good still has subtle edges that only surface when you put real reading, searching, and mobile thumb ergonomics under a microscope. folio v0.2.0 tightens the entire reading and filtering loop across url persistence, search clarity, temporal orientation, dark-mode optical balance, and accessible telemetry—turning a strong prototype into an effortless daily reference. - ✨ url-synced slicing & highlighted search : active project chips, release tiers, activity ribbon months, and search queries now sync live with the url (?project=...&tier=...&month=...&q=...) so filtered views survive refreshes and share cleanly. searching now highlights exact matches inline across titles and prose (automatically expanding folded matches) and offers smart zero-results recovery with clickable archive suggestions. - 🎨 month chapter dividers, landmark emphasis & mobile ergonomics : added quiet archival month chapter dividers between coding eras, earned von restorff tinting and headline scale for major (vx.0.0) landmark releases, horizontal scroll-edge fades with ≥44px touch hitboxes on mobile, system prefers-color-scheme dark-mode auto-detection, smooth 180ms theme transitions, and calibrated dark-mode icon luminance. - ⚙️ accessible telemetry & modular components : enhanced the activity ribbon with an inline per-project breakdown legend on hover/focus (so color is never the sole encoder), added an aria-live=\"polite\" filter count announcer, and split folioshell into clean focused modules (volumeheader, filterbar, timelineentry).",
+      "commitsOnDate": 1,
+      "orderIndex": 0
+    },
+    {
+      "id": "folio-2026-12-12-v0-1-0-1",
       "projectSlug": "folio",
       "projectName": "Folio",
       "projectAccent": "#1C4ED8",
@@ -355,8 +377,8 @@
       "bodyMarkdown": "Every vibecoded app had its own rich dev diary, version milestones, and late-night build sprints—scattered across disconnected folders in `~/Documents/GitHub/`. **Folio** brings the entire body of work under one archival roof so you can trace every evolution chronologically, slice by project or release tier, and see the real rhythm of your coding eras from any device on Vercel.\n\n- ✨ **Local Sync → Static Manifest Pipeline**: Built `scripts/sync.ts` backed by `folio.projects.json` to auto-scan `~/Documents/GitHub/`, parse every Macha dev diary verbatim, infer approximate hands-on hours via Git commit-session clustering (`~est.`), and compile a zero-latency static `journal.json` ready for Vercel.\n- 🎨 **Scientific Journal × Droppy Architecture**: Combined Droppy's signature sticky-left anchor rail, morphing squircle app icons, and swipeable capsule filters with an archival editorial reading experience (Archival Paper light mode + Ink Folio dark mode, serif headings, and tabular monospace telemetry).\n- ⚙️ **Overview Telemetry & Specimen Index**: Added a Volume Ledger summary, clickable Project Specimen cards, and a multi-project Chronological Activity Ribbon to visualize coding eras at a glance.",
       "wordCount": 173,
       "searchText": "folio v0.1.0 the scientific coding journal foundation every vibecoded app had its own rich dev diary, version milestones, and late-night build sprints—scattered across disconnected folders in /documents/github/. folio brings the entire body of work under one archival roof so you can trace every evolution chronologically, slice by project or release tier, and see the real rhythm of your coding eras from any device on vercel. - ✨ local sync → static manifest pipeline : built scripts/sync.ts backed by folio.projects.json to auto-scan /documents/github/, parse every macha dev diary verbatim, infer approximate hands-on hours via git commit-session clustering ( est.), and compile a zero-latency static journal.json ready for vercel. - 🎨 scientific journal × droppy architecture : combined droppy's signature sticky-left anchor rail, morphing squircle app icons, and swipeable capsule filters with an archival editorial reading experience (archival paper light mode + ink folio dark mode, serif headings, and tabular monospace telemetry). - ⚙️ overview telemetry & specimen index : added a volume ledger summary, clickable project specimen cards, and a multi-project chronological activity ribbon to visualize coding eras at a glance.",
-      "commitsOnDate": 0,
-      "orderIndex": 0
+      "commitsOnDate": 1,
+      "orderIndex": 1
     },
     {
       "id": "mac-health-2026-12-11-v1-0-0-0",
