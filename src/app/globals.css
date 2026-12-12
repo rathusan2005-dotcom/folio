@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f9f8f4;
+  --paper-subtle: #f1efe8;
+  --paper-elevated: #ffffff;
+  --ink: #17181c;
+  --ink-secondary: #4c515c;
+  --ink-muted: #6c717d;
+  --rule: #e2dfd5;
+  --rule-strong: #cfc9bc;
+  --accent: #1c4ed8;
+  --accent-ink: #1338a0;
+  --accent-soft: #e7eeff;
+  --accent-soft-hover: #d8e3ff;
+  --quote-bg: #f3f1ea;
+  --code-bg: #eceae1;
+  --selection-bg: #d4e2ff;
+  --selection-ink: #0f2568;
+  --badge-major-bg: #e7eeff;
+  --badge-major-ink: #1338a0;
+  --badge-minor-bg: #e6f4ef;
+  --badge-minor-ink: #0f5c4e;
+  --badge-beta-bg: #f6efe2;
+  --badge-beta-ink: #8a520b;
+  --badge-patch-bg: #eeece5;
+  --badge-patch-ink: #4c515c;
+}
+
+:root[data-theme="dark"] {
+  --paper: #101215;
+  --paper-subtle: #171a1f;
+  --paper-elevated: #1c2026;
+  --ink: #eceae3;
+  --ink-secondary: #b2b7c2;
+  --ink-muted: #888f9e;
+  --rule: #252931;
+  --rule-strong: #363c48;
+  --accent: #6d9bff;
+  --accent-ink: #a6c3ff;
+  --accent-soft: #1a2744;
+  --accent-soft-hover: #223359;
+  --quote-bg: #15181d;
+  --code-bg: #1c2027;
+  --selection-bg: #26407d;
+  --selection-ink: #f3f6ff;
+  --badge-major-bg: #1a2744;
+  --badge-major-ink: #9abaff;
+  --badge-minor-bg: #132c27;
+  --badge-minor-ink: #6bd4bc;
+  --badge-beta-bg: #2e2416;
+  --badge-beta-ink: #f0b865;
+  --badge-patch-bg: #20242c;
+  --badge-patch-ink: #aeb4c0;
+}
+
+@theme inline {
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  caret-color: var(--accent);
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Squircle icon treatment inspired by Apple HIG & Droppy */
+.folio-squircle {
+  border-radius: 22.5%;
+  box-shadow:
+    0 1px 2px rgba(15, 20, 30, 0.1),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .folio-squircle {
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+}
+
+/* Authored signature motion: Droppy-inspired emblem settle */
+@keyframes folio-emblem-settle {
+  from {
+    opacity: 0.55;
+    transform: scale(0.84) rotate(-5deg);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+.folio-emblem-active {
+  animation: folio-emblem-settle 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hide scrollbars cleanly on mobile horizontal chip strip */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Off-screen timeline entries skip layout/paint until near viewport */
+.folio-entry-article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+/* Editorial prose rhythm */
+.folio-prose {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--ink);
+  max-width: 68ch;
+}
+
+.folio-prose p + p,
+.folio-prose p + ul,
+.folio-prose ul + p,
+.folio-prose blockquote + p,
+.folio-prose p + blockquote,
+.folio-prose blockquote + ul,
+.folio-prose ul + blockquote,
+.folio-prose ol + p,
+.folio-prose p + ol {
+  margin-top: 0.95rem;
+}
+
+.folio-prose h4 {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.folio-prose blockquote {
+  background-color: var(--quote-bg);
+  border-left: 1px solid var(--rule-strong);
+  padding: 0.9rem 1.15rem;
+  border-radius: 0 8px 8px 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.folio-prose blockquote p + p {
+  margin-top: 0.7rem;
+}
+
+.folio-prose ul {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.folio-prose ul li {
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.folio-prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 0.68em;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 9999px;
+  background-color: var(--ink-muted);
+}
+
+.folio-prose ol {
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style-type: decimal;
+}
+
+.folio-prose ol li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--ink-muted);
+}
+
+.folio-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background-color: var(--code-bg);
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+.folio-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .folio-emblem-active {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

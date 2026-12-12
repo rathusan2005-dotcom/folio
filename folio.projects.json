@@ -1,0 +1,74 @@
+{
+  "workspaceRoot": "..",
+  "ignoreDirs": ["t3code", "vibe-lab", ".agents", ".git", "node_modules"],
+  "sessionModel": {
+    "gapMinutes": 45,
+    "leadInMinutes": 15
+  },
+  "projects": {
+    "folio": {
+      "slug": "folio",
+      "displayName": "Folio",
+      "tagline": "Centralized scientific journal & milestone archive across all vibecoded apps.",
+      "accent": "#1C4ED8",
+      "icon": "/icons/folio.png",
+      "enabled": true
+    },
+    "mac-health": {
+      "slug": "mac-health",
+      "displayName": "Mac Health",
+      "tagline": "Calm native macOS SwiftUI system vitals, storage audit, and safe cleanup.",
+      "accent": "#0F766E",
+      "icon": "/icons/mac-health.png",
+      "enabled": true
+    },
+    "spring-cleaning": {
+      "slug": "spring-cleaning",
+      "displayName": "Demo Tapes",
+      "tagline": "Standalone macOS + iPhone Apple Music playlist curator & demo-tape workflow.",
+      "accent": "#D95D24",
+      "icon": "/icons/spring-cleaning.png",
+      "enabled": true
+    },
+    "cadence": {
+      "slug": "cadence",
+      "displayName": "Cadence",
+      "tagline": "Zero-latency Apple Music Connect remote bridge from iPhone to macOS.",
+      "accent": "#D9265A",
+      "icon": "/icons/cadence.png",
+      "enabled": true
+    },
+    "cinema_chronicle": {
+      "slug": "cinema-chronicle",
+      "displayName": "Cinema Chronicle",
+      "tagline": "Editorial film review ledger, interactive star histogram, and cinema archive.",
+      "accent": "#9F1D35",
+      "icon": "/icons/cinema-chronicle.png",
+      "enabled": true
+    },
+    "sonic_chronicle": {
+      "slug": "sonic-chronicle",
+      "displayName": "Sonic Chronicle",
+      "tagline": "Music archaeology engine, Relic Vault, and prestige vinyl gatefold archive.",
+      "accent": "#B47A1E",
+      "icon": "/icons/sonic-chronicle.png",
+      "enabled": true
+    },
+    "shirttracker": {
+      "slug": "shirttracker",
+      "displayName": "Shift Tracker",
+      "tagline": "Shift logging, earnings calculator, sleep debt correlation, and Liquid Glass shaders.",
+      "accent": "#2563EB",
+      "icon": "/icons/shirttracker.png",
+      "enabled": true
+    },
+    "atomic flow": {
+      "slug": "atomic-flow",
+      "displayName": "Atomic Flow",
+      "tagline": "Identity-based habit architecture, iOS Live Activities, and atmosphere engine.",
+      "accent": "#4F46E5",
+      "icon": "/icons/atomic-flow.png",
+      "enabled": true
+    }
+  }
+}
