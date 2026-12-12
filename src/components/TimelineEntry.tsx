@@ -1,9 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Award,
   Check,
+  ChevronDown,
+  ChevronUp,
   FlaskConical,
   GitCommitHorizontal,
   Link2,
@@ -73,6 +75,7 @@ export function TimelineEntry({
   onToggleProject,
   onCopyPermalink,
 }: TimelineEntryProps) {
+  const [commitsOpen, setCommitsOpen] = useState(false);
   const isLandmark = entry.tier === "major";
 
   return (
@@ -83,8 +86,8 @@ export function TimelineEntry({
         isLandmark ? "folio-landmark my-2" : ""
       }`}
     >
-      {/* Left Column — Sticky Metadata Rail & Morphing Squircle Project Emblem */}
-      <div className="mb-6 lg:mb-0 lg:sticky lg:top-[168px] lg:self-start">
+      {/* Left Column — Sticky Metadata Rail & Squircle Project Emblem */}
+      <div className="mb-6 lg:mb-0 lg:sticky lg:top-[176px] lg:self-start">
         <div className="flex items-start gap-3.5 lg:block">
           <img
             src={entry.projectIcon}
@@ -172,8 +175,30 @@ export function TimelineEntry({
           isLandmark={isLandmark}
         />
 
-        <footer className="mt-6 flex items-center justify-between gap-3 pt-2 font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
-          <span>{entry.wordCount.toLocaleString()} words</span>
+        <footer className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-2 font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
+          <div className="flex items-center gap-3">
+            <span>{entry.wordCount.toLocaleString()} words</span>
+            {entry.commits && entry.commits.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setCommitsOpen((prev) => !prev)}
+                aria-expanded={commitsOpen}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--rule)] bg-[var(--paper-subtle)]/60 px-2.5 text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] cursor-pointer"
+              >
+                <GitCommitHorizontal className="h-3.5 w-3.5" strokeWidth={1.9} />
+                <span>
+                  {entry.commits.length}{" "}
+                  {entry.commits.length === 1 ? "commit" : "commits"}
+                </span>
+                {commitsOpen ? (
+                  <ChevronUp className="h-3 w-3" />
+                ) : (
+                  <ChevronDown className="h-3 w-3" />
+                )}
+              </button>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={() => onCopyPermalink(entry.id)}
@@ -192,6 +217,33 @@ export function TimelineEntry({
             )}
           </button>
         </footer>
+
+        {commitsOpen && entry.commits && entry.commits.length > 0 && (
+          <div className="mt-3 rounded-lg border border-[var(--rule)] bg-[var(--paper-subtle)]/50 p-3.5">
+            <div className="mb-2 flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.07em] text-[var(--ink-muted)]">
+              <span>Raw Commit Log · {entry.date}</span>
+              <span className="tabular-nums">{entry.commits.length} total</span>
+            </div>
+            <ul className="divide-y divide-[var(--rule)]/80 font-mono text-[11.5px]">
+              {entry.commits.map((c) => (
+                <li
+                  key={`${entry.id}-${c.hash}`}
+                  className="flex items-baseline gap-2.5 py-1.5 first:pt-0 last:pb-0"
+                >
+                  <span className="shrink-0 text-[var(--ink-muted)] tabular-nums">
+                    {c.timeLabel}
+                  </span>
+                  <span className="shrink-0 rounded bg-[var(--code-bg)] px-1.5 py-0.5 text-[10.5px] text-[var(--accent-ink)]">
+                    {c.hash}
+                  </span>
+                  <span className="min-w-0 flex-1 break-words font-sans text-[12.5px] text-[var(--ink-secondary)]">
+                    {c.subject}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </article>
   );

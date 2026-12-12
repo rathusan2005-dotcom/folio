@@ -3,6 +3,8 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import type {
   ActivityMonth,
+  BuildersClock,
+  CommitRecord,
   JournalEntry,
   JournalManifest,
   ProjectSummary,
@@ -138,7 +140,7 @@ function parseChangelogFile(
     accent: string;
     icon: string;
   },
-  commitsByDate: Map<string, number>
+  commitsByDate: Map<string, CommitRecord[]>
 ): JournalEntry[] {
   const raw = fs.readFileSync(filePath, "utf-8");
   const lines = raw.split(/\r?\n/);
@@ -227,6 +229,8 @@ function parseChangelogFile(
 
     const id = `${projectMeta.slug}-${date}-${slugify(version)}-${sec.fileOrder}`;
 
+    const dayCommits = commitsByDate.get(date) ?? [];
+
     parsedWithOrder.push({
       id,
       projectSlug: projectMeta.slug,
@@ -242,7 +246,8 @@ function parseChangelogFile(
       bodyMarkdown,
       wordCount,
       searchText,
-      commitsOnDate: commitsByDate.get(date) ?? 0,
+      commitsOnDate: dayCommits.length,
+      commits: dayCommits,
       orderIndex: sec.fileOrder,
     });
   }
@@ -266,7 +271,8 @@ interface GitStats {
   hasGit: boolean;
   commitCount: number;
   activeDaysSet: Set<string>;
-  commitsByDate: Map<string, number>;
+  commitsByDate: Map<string, CommitRecord[]>;
+  hourlyCommits: number[];
   sessionCount: number;
   estimatedHours: number;
   hoursByMonth: Map<string, number>;
@@ -286,6 +292,7 @@ function inspectGitRepo(
     commitCount: 0,
     activeDaysSet: new Set(),
     commitsByDate: new Map(),
+    hourlyCommits: new Array(24).fill(0),
     sessionCount: 0,
     estimatedHours: 0,
     hoursByMonth: new Map(),
@@ -303,7 +310,7 @@ function inspectGitRepo(
   try {
     output = execFileSync(
       "git",
-      ["-C", repoDir, "log", "--reverse", "--format=%ct|%cs"],
+      ["-C", repoDir, "log", "--reverse", "--format=%ct|%cs|%h|%aI|%s"],
       { encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }
     ).trim();
   } catch {
@@ -317,8 +324,19 @@ function inspectGitRepo(
   const rows = output
     .split(/\r?\n/)
     .map((line) => {
-      const [tsStr, dateStr] = line.split("|");
-      return { ts: Number.parseInt(tsStr, 10), date: dateStr };
+      const parts = line.split("|");
+      const tsStr = parts[0] ?? "";
+      const dateStr = parts[1] ?? "";
+      const hash = parts[2] ?? "";
+      const isoAuthor = parts[3] ?? "";
+      const subject = parts.slice(4).join("|").trim();
+      return {
+        ts: Number.parseInt(tsStr, 10),
+        date: dateStr,
+        hash,
+        isoAuthor,
+        subject,
+      };
     })
     .filter((r) => Number.isFinite(r.ts) && Boolean(r.date))
     .sort((a, b) => a.ts - b.ts);
@@ -328,13 +346,30 @@ function inspectGitRepo(
   }
 
   const activeDaysSet = new Set<string>();
-  const commitsByDate = new Map<string, number>();
+  const commitsByDate = new Map<string, CommitRecord[]>();
   const commitsByMonth = new Map<string, number>();
   const daysByMonth = new Map<string, Set<string>>();
+  const hourlyCommits = new Array<number>(24).fill(0);
 
   for (const row of rows) {
     activeDaysSet.add(row.date);
-    commitsByDate.set(row.date, (commitsByDate.get(row.date) ?? 0) + 1);
+
+    // Extract local wall-clock hour & HH:MM directly from author ISO timestamp (e.g. 2026-08-10T23:14:02+08:00)
+    const timeMatch = row.isoAuthor.match(/T(\d{2}):(\d{2})/);
+    const hour = timeMatch ? Number.parseInt(timeMatch[1], 10) : 0;
+    const timeLabel = timeMatch ? `${timeMatch[1]}:${timeMatch[2]}` : "00:00";
+    if (hour >= 0 && hour < 24) {
+      hourlyCommits[hour] += 1;
+    }
+
+    if (!commitsByDate.has(row.date)) commitsByDate.set(row.date, []);
+    commitsByDate.get(row.date)!.push({
+      hash: row.hash,
+      timestamp: row.isoAuthor,
+      timeLabel,
+      subject: row.subject,
+    });
+
     const month = row.date.slice(0, 7);
     commitsByMonth.set(month, (commitsByMonth.get(month) ?? 0) + 1);
     if (!daysByMonth.has(month)) daysByMonth.set(month, new Set());
@@ -377,6 +412,7 @@ function inspectGitRepo(
     commitCount: rows.length,
     activeDaysSet,
     commitsByDate,
+    hourlyCommits,
     sessionCount,
     estimatedHours: Number(totalHours.toFixed(1)),
     hoursByMonth,
@@ -384,6 +420,42 @@ function inspectGitRepo(
     daysByMonth,
     firstDate: rows[0].date,
     lastDate: rows[rows.length - 1].date,
+  };
+}
+
+function computeLongestStreak(daysSet: Set<string>): {
+  days: number;
+  range: string;
+} {
+  const sorted = Array.from(daysSet).sort();
+  if (sorted.length === 0) return { days: 0, range: "" };
+
+  let bestLen = 1;
+  let bestStart = sorted[0];
+  let bestEnd = sorted[0];
+  let curLen = 1;
+  let curStart = sorted[0];
+
+  const dayMs = 86400 * 1000;
+  for (let i = 1; i < sorted.length; i++) {
+    const prev = Date.parse(`${sorted[i - 1]}T00:00:00Z`);
+    const curr = Date.parse(`${sorted[i]}T00:00:00Z`);
+    if (Math.round((curr - prev) / dayMs) === 1) {
+      curLen++;
+      if (curLen > bestLen) {
+        bestLen = curLen;
+        bestStart = curStart;
+        bestEnd = sorted[i];
+      }
+    } else {
+      curLen = 1;
+      curStart = sorted[i];
+    }
+  }
+
+  return {
+    days: bestLen,
+    range: bestStart === bestEnd ? bestStart : `${bestStart} → ${bestEnd}`,
   };
 }
 
@@ -440,6 +512,7 @@ function main() {
   const allEntries: JournalEntry[] = [];
   const globalActiveDays = new Set<string>();
   const globalMonthDays = new Map<string, Set<string>>();
+  const globalHourlyCommits = new Array<number>(24).fill(0);
 
   // Track month slices across all projects
   const monthMap = new Map<
@@ -514,6 +587,10 @@ function main() {
       config.sessionModel.gapMinutes,
       config.sessionModel.leadInMinutes
     );
+
+    for (let h = 0; h < 24; h++) {
+      globalHourlyCommits[h] += gitStats.hourlyCommits[h];
+    }
 
     const entries = parseChangelogFile(
       changelogPath,
@@ -699,10 +776,42 @@ function main() {
     latestDate: allDates[allDates.length - 1] ?? "",
   };
 
+  // Compute Builder's Clock & Diary Word-Count telemetry
+  let peakHour = 0;
+  let peakHourCommits = 0;
+  let nightCommits = 0;
+  const totalClockCommits = globalHourlyCommits.reduce((s, n) => s + n, 0);
+  for (let h = 0; h < 24; h++) {
+    if (globalHourlyCommits[h] > peakHourCommits) {
+      peakHourCommits = globalHourlyCommits[h];
+      peakHour = h;
+    }
+    if (h >= 21 || h <= 4) {
+      nightCommits += globalHourlyCommits[h];
+    }
+  }
+  const streak = computeLongestStreak(globalActiveDays);
+  const totalDiaryWords = allEntries.reduce((sum, e) => sum + e.wordCount, 0);
+  const buildersClock: BuildersClock = {
+    hourlyCommits: globalHourlyCommits,
+    peakHour,
+    peakHourCommits,
+    nightSharePct:
+      totalClockCommits > 0
+        ? Math.round((nightCommits / totalClockCommits) * 100)
+        : 0,
+    longestStreakDays: streak.days,
+    longestStreakRange: streak.range,
+    totalDiaryWords,
+    averageEntryWords:
+      allEntries.length > 0 ? Math.round(totalDiaryWords / allEntries.length) : 0,
+  };
+
   const manifest: JournalManifest = {
     generatedAt: new Date().toISOString(),
     sessionModel: config.sessionModel,
     totals,
+    buildersClock,
     projects,
     activityByMonth,
     entries: allEntries,

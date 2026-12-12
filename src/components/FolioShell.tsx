@@ -5,7 +5,13 @@ import { BookOpen, ChevronDown, ChevronUp, Moon, Sun } from "lucide-react";
 import type { JournalManifest } from "@/lib/types";
 import { APP_VERSION } from "@/lib/version";
 import { ActivityRibbon } from "./ActivityRibbon";
-import { FilterBar, type TierFilter, type TierOption } from "./FilterBar";
+import { BuildersClock } from "./BuildersClock";
+import {
+  FilterBar,
+  type SortOrder,
+  type TierFilter,
+  type TierOption,
+} from "./FilterBar";
 import { SpecimenLedger } from "./SpecimenLedger";
 import { TimelineEntry } from "./TimelineEntry";
 import { VolumeHeader } from "./VolumeHeader";
@@ -62,6 +68,7 @@ export function FolioShell({ manifest }: FolioShellProps) {
     () => new Set()
   );
   const [tierFilter, setTierFilter] = useState<TierFilter>("all");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -94,10 +101,13 @@ export function FolioShell({ manifest }: FolioShellProps) {
     const rawMonth = params.get("month");
     const parsedMonth =
       rawMonth && /^\d{4}-\d{2}$/.test(rawMonth) ? rawMonth : null;
+    const rawSort = params.get("sort");
+    const parsedSort: SortOrder = rawSort === "oldest" ? "oldest" : "newest";
     const parsedQuery = params.get("q") ?? "";
 
     setSelectedProjects(parsedProjects);
     setTierFilter(parsedTier);
+    setSortOrder(parsedSort);
     setSelectedMonth(parsedMonth);
     setSearchQuery(parsedQuery);
   }, [validProjectSlugs]);
@@ -143,6 +153,9 @@ export function FolioShell({ manifest }: FolioShellProps) {
     if (tierFilter !== "all") {
       params.set("tier", tierFilter);
     }
+    if (sortOrder === "oldest") {
+      params.set("sort", "oldest");
+    }
     if (selectedMonth) {
       params.set("month", selectedMonth);
     }
@@ -157,7 +170,14 @@ export function FolioShell({ manifest }: FolioShellProps) {
     if (nextUrl !== currentUrl) {
       window.history.replaceState(null, "", nextUrl);
     }
-  }, [urlHydrated, selectedProjects, tierFilter, selectedMonth, searchQuery]);
+  }, [
+    urlHydrated,
+    selectedProjects,
+    tierFilter,
+    sortOrder,
+    selectedMonth,
+    searchQuery,
+  ]);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -245,7 +265,7 @@ export function FolioShell({ manifest }: FolioShellProps) {
 
   const filteredEntries = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return manifest.entries.filter((entry) => {
+    const matched = manifest.entries.filter((entry) => {
       if (selectedProjects.size > 0 && !selectedProjects.has(entry.projectSlug)) {
         return false;
       }
@@ -269,12 +289,14 @@ export function FolioShell({ manifest }: FolioShellProps) {
       }
       return true;
     });
+    return sortOrder === "oldest" ? [...matched].reverse() : matched;
   }, [
     manifest.entries,
     selectedProjects,
     selectedMonth,
     tierFilter,
     searchQuery,
+    sortOrder,
   ]);
 
   const visibleEntries = useMemo(
@@ -466,6 +488,7 @@ export function FolioShell({ manifest }: FolioShellProps) {
               selectedProjects={selectedProjects}
               onSelectMonth={handleSelectMonth}
             />
+            <BuildersClock clock={manifest.buildersClock} />
             <SpecimenLedger
               projects={manifest.projects}
               selectedProjects={selectedProjects}
@@ -481,6 +504,7 @@ export function FolioShell({ manifest }: FolioShellProps) {
             selectedProjects={selectedProjects}
             tierOptions={tierOptions}
             tierFilter={tierFilter}
+            sortOrder={sortOrder}
             selectedMonth={selectedMonth}
             selectedMonthLabel={
               selectedMonth ? formatMonthLong(selectedMonth) : null
@@ -494,6 +518,12 @@ export function FolioShell({ manifest }: FolioShellProps) {
             onClearProjects={clearProjects}
             onSelectTier={(tier) => {
               setTierFilter(tier);
+              setVisibleCount(PAGE_SIZE);
+            }}
+            onToggleSortOrder={() => {
+              setSortOrder((prev) =>
+                prev === "newest" ? "oldest" : "newest"
+              );
               setVisibleCount(PAGE_SIZE);
             }}
             onClearMonth={() => setSelectedMonth(null)}

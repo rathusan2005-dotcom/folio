@@ -70,7 +70,7 @@ html {
   background-color: var(--paper);
   color: var(--ink);
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
     color 180ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -80,7 +80,7 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -191,10 +191,9 @@ mark.folio-mark {
   }
 }
 
-/* Off-screen timeline entries skip layout/paint until near viewport */
+/* Timeline entry container — no layout containment so sticky left rail glides smoothly */
 .folio-entry-article {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 320px;
+  position: relative;
 }
 
 /* Earned Von Restorff subtle emphasis for Major (vX.0.0) landmark chapters */

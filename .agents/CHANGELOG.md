@@ -2,6 +2,16 @@
 
 ## 🏆 Official Stable Releases
 
+### 📓 Folio v0.3.0 — Sticky Anchor Rail Fix, Builder's Clock, Origin Story & Raw Commit Logs — *2026-12-12*
+
+A scientific journal shouldn't just list what you built—it should reveal *how* and *when* you build, keep you effortlessly oriented while reading long dev-diary essays, and let you inspect the raw engineering evidence right beneath the narrative. **Folio v0.3.0** unlocks true sticky scrolling on the left metadata rail, introduces the **Builder's Clock** circadian commit specimen, adds an **Origin Story** chronological flip, and embeds collapsible **Raw Commit Logs** directly inside each entry.
+
+- ✨ **True Sticky Anchor Rail**: Replaced root `overflow-x: hidden` with `overflow-x: clip` and removed `content-visibility` layout containment on timeline articles so the left-hand date, title, version, and squircle emblem smoothly pin below the filter bar while scrolling through long entries.
+- 🎨 **The Builder's Clock & Prose Telemetry**: Added a 24-hour Git commit pulse spectrum (`00h–23h`) in the Overview Dossier highlighting peak coding hour (`12:00 AM`), late-night vibecoding share (`53%` between `21:00–05:00`), longest consecutive build streak, and total dev-diary word count (`30,000+` words).
+- ⚙️ **Origin Story Sort & Raw Lab Data Commit Drawer**: Added a URL-synced `Newest` ↔ `Origin Story` reading-order toggle (`?sort=oldest`) to read any project from `v0.1.0` forward like a book, plus a quiet collapsible `N commits` drawer in each entry footer exposing exact commit timestamps, short hashes, and subjects.
+
+---
+
 ### 📓 Folio v0.2.2 — Complete 8-App Nano Banana 3 Icon Collection — *2026-12-12*
 
 - Converted the final two 2048×2048 Nano Banana 3 renders (`mac-health.jpeg` and `shirttracker.jpeg`) into uniform 512×512 PNG icons (`mac-health.png`, `shirttracker.png`) and removed the remaining `.jpeg`/`.svg` fallback files.

@@ -1,10 +1,18 @@
 "use client";
 
 import React from "react";
-import { Calendar, Layers, Search, X } from "lucide-react";
+import {
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  Calendar,
+  Layers,
+  Search,
+  X,
+} from "lucide-react";
 import type { ProjectSummary } from "@/lib/types";
 
 export type TierFilter = "all" | "milestones" | "major" | "beta" | "patch";
+export type SortOrder = "newest" | "oldest";
 
 export interface TierOption {
   id: TierFilter;
@@ -17,6 +25,7 @@ interface FilterBarProps {
   selectedProjects: Set<string>;
   tierOptions: TierOption[];
   tierFilter: TierFilter;
+  sortOrder: SortOrder;
   selectedMonth: string | null;
   selectedMonthLabel: string | null;
   searchQuery: string;
@@ -27,6 +36,7 @@ interface FilterBarProps {
   onToggleProject: (slug: string) => void;
   onClearProjects: () => void;
   onSelectTier: (tier: TierFilter) => void;
+  onToggleSortOrder: () => void;
   onClearMonth: () => void;
   onSearchChange: (q: string) => void;
   onResetAll: () => void;
@@ -37,6 +47,7 @@ export function FilterBar({
   selectedProjects,
   tierOptions,
   tierFilter,
+  sortOrder,
   selectedMonth,
   selectedMonthLabel,
   searchQuery,
@@ -47,6 +58,7 @@ export function FilterBar({
   onToggleProject,
   onClearProjects,
   onSelectTier,
+  onToggleSortOrder,
   onClearMonth,
   onSearchChange,
   onResetAll,
@@ -186,14 +198,37 @@ export function FilterBar({
           )}
         </div>
 
-        <div
-          aria-live="polite"
-          aria-atomic="true"
-          className="flex items-center gap-3 font-mono text-[11.5px] text-[var(--ink-muted)] tabular-nums"
-        >
-          <span>
+        <div className="flex items-center gap-2.5 font-mono text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+          <button
+            type="button"
+            onClick={onToggleSortOrder}
+            aria-label={
+              sortOrder === "newest"
+                ? "Switch reading order to Origin Story (oldest first)"
+                : "Switch reading order to Newest first"
+            }
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 font-sans text-[12px] font-medium transition-colors cursor-pointer lg:min-h-[30px] ${
+              sortOrder === "oldest"
+                ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]"
+                : "border-[var(--rule)] bg-[var(--paper-subtle)]/70 text-[var(--ink-secondary)] hover:border-[var(--rule-strong)] hover:text-[var(--ink)]"
+            }`}
+          >
+            {sortOrder === "newest" ? (
+              <>
+                <ArrowDownWideNarrow className="h-3.5 w-3.5" strokeWidth={1.9} />
+                <span>Newest</span>
+              </>
+            ) : (
+              <>
+                <ArrowUpNarrowWide className="h-3.5 w-3.5" strokeWidth={1.9} />
+                <span>Origin Story</span>
+              </>
+            )}
+          </button>
+
+          <span aria-live="polite" aria-atomic="true">
             {hasActiveFilters
-              ? `${filteredCount} of ${totalCount} entries`
+              ? `${filteredCount} of ${totalCount}`
               : `${totalCount} entries`}
           </span>
           {hasActiveFilters && (

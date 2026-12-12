@@ -20,6 +20,13 @@ export interface ProjectSummary {
   changelogPath: string;
 }
 
+export interface CommitRecord {
+  hash: string;
+  timestamp: string; // ISO or HH:MM
+  timeLabel: string; // e.g. "23:14"
+  subject: string;
+}
+
 export interface JournalEntry {
   id: string;
   projectSlug: string;
@@ -36,6 +43,7 @@ export interface JournalEntry {
   wordCount: number;
   searchText: string;
   commitsOnDate: number;
+  commits: CommitRecord[];
   orderIndex: number;
 }
 
@@ -58,6 +66,17 @@ export interface ActivityMonth {
   projects: ActivityMonthProjectSlice[];
 }
 
+export interface BuildersClock {
+  hourlyCommits: number[]; // length 24, index = local hour 0..23
+  peakHour: number;
+  peakHourCommits: number;
+  nightSharePct: number; // 21:00 - 04:59
+  longestStreakDays: number;
+  longestStreakRange: string;
+  totalDiaryWords: number;
+  averageEntryWords: number;
+}
+
 export interface VolumeTotals {
   projectCount: number;
   releaseCount: number;
@@ -78,6 +97,7 @@ export interface JournalManifest {
     leadInMinutes: number;
   };
   totals: VolumeTotals;
+  buildersClock: BuildersClock;
   projects: ProjectSummary[];
   activityByMonth: ActivityMonth[];
   entries: JournalEntry[];

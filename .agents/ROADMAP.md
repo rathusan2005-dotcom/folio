@@ -9,5 +9,6 @@
 - [x] Verify rendered desktop/mobile/dark UI, pass `impeccable detect` (0 findings), and document `DESIGN.md`
 - [x] Ship `v0.2.0` Craft Polish Pass (URL-synced filters, live search highlights & zero-results recovery, mobile edge fades + 44px touch targets, Month Chapter dividers, Major landmark emphasis, system dark mode & Activity Ribbon inline legend)
 - [x] Drop Nano Banana 3 PNG icons for Cinema Chronicle, Sonic Chronicle, Shift Tracker, and Mac Health into `public/icons/`
-- [ ] Connect GitHub remote and deploy Folio to Vercel
+- [x] Ship `v0.3.0` (true sticky left rail fix, Builder's Clock & prose telemetry, Origin Story sort toggle, Raw Commit Drawer per entry)
+- [ ] `v1.0.0` Launch: Connect GitHub remote and deploy Folio live to Vercel
 - [ ] *(Pinned for later)* Private Lab Lock — optional client/edge passphrase gate for the scientific journal vibe
