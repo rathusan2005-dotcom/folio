@@ -2,6 +2,14 @@
 
 ## 🏆 Official Stable Releases
 
+### 📓 Folio v0.2.1 — Unified Nano Banana 3 App Icon Pipeline — *2026-12-12*
+
+- Converted newly added 2048×2048 Nano Banana 3 icon renders (`cadence.jpeg`, `cinema-chronicle.jpeg`, `demo-tapes.jpeg`, `sonic-chronicle.jpeg`) into uniform 512×512 PNG assets mapped to canonical project slugs (`cadence.png`, `cinema-chronicle.png`, `spring-cleaning.png`, `sonic-chronicle.png`) and removed duplicate `.jpeg`/obsolete `.svg` files.
+- Updated Demo Tapes' project accent in `folio.projects.json` to cobalt-indigo (`#3B5BDB`) to harmonize with its new cassette icon.
+- Extended `scripts/sync.ts` icon resolver to accept `.png`, `.webp`, `.jpeg`, `.jpg`, and `.svg` automatically in priority order.
+
+---
+
 ### 📓 Folio v0.2.0 — The Craft & Wayfinding Polish Pass — *2026-12-12*
 
 A first draft that already looks good still has subtle edges that only surface when you put real reading, searching, and mobile thumb ergonomics under a microscope. **Folio v0.2.0** tightens the entire reading and filtering loop across URL persistence, search clarity, temporal orientation, dark-mode optical balance, and accessible telemetry—turning a strong prototype into an effortless daily reference.

@@ -26,7 +26,7 @@
       "slug": "spring-cleaning",
       "displayName": "Demo Tapes",
       "tagline": "Standalone macOS + iPhone Apple Music playlist curator & demo-tape workflow.",
-      "accent": "#D95D24",
+      "accent": "#3B5BDB",
       "icon": "/icons/spring-cleaning.png",
       "enabled": true
     },

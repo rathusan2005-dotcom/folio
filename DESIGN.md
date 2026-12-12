@@ -52,8 +52,7 @@
   - Mobile (`<1024px`): Compact `44×44px` squircle icon beside stacked header above full-width prose; strict `overflow-x: hidden` lock.
 
 ## Asset & Raster Provenance
-- `public/icons/folio.png` — Generated via Antigravity `image-generator` (`folio_v2_1797033795139.jpg`, resized to 512×512 PNG via `sips`).
-- `public/icons/spring-cleaning.png` — Generated via Antigravity `image-generator` (`demo_tapes_app_icon_1797033775317.jpg`, resized to 512×512 PNG via `sips`).
-- `public/icons/atomic-flow.png` — Imported from sibling workspace `atomic flow/other assets/atomic flow icon copy.png` (resized to 512×512 PNG via `sips`).
-- `public/icons/cadence.png` — Imported from sibling workspace `cadence/src/client/icon-512.png`.
-- `public/icons/cinema-chronicle.svg`, `sonic-chronicle.svg`, `shirttracker.svg`, `mac-health.svg` — Authored precision geometric vector emblems (drop-in replaceable anytime by placing a matching `.png` in `public/icons/` and running `npm run sync`).
+- `public/icons/folio.png` — Generated via Antigravity `image-generator` (512×512 PNG).
+- `public/icons/atomic-flow.png` — Imported from sibling workspace `atomic flow/other assets/atomic flow icon copy.png` (512×512 PNG).
+- `public/icons/cadence.png`, `cinema-chronicle.png`, `sonic-chronicle.png`, `spring-cleaning.png` — Bespoke Nano Banana 3 renders supplied by Rath (converted from 2048px JPEG to 512×512 PNG via `sips`).
+- `public/icons/shirttracker.svg`, `mac-health.svg` — Authored precision geometric vector emblems (auto-swappable anytime by dropping matching `.png`/`.jpeg` files in `public/icons/` and running `npm run sync`).

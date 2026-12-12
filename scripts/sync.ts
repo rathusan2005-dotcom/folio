@@ -497,16 +497,17 @@ function main() {
       reg?.tagline ?? "Personal project tracked in the Folio Volume.";
     const accent =
       reg?.accent ?? FALLBACK_ACCENTS[accentCursor++ % FALLBACK_ACCENTS.length];
-    const iconBase = (reg?.icon ?? `/icons/${slug}.png`).replace(/\.(png|svg|jpg|webp)$/i, "");
-    const pngCandidate = `${iconBase}.png`;
-    const svgCandidate = `${iconBase}.svg`;
-    const pngOnDisk = path.join(folioRoot, "public", pngCandidate.replace(/^\//, ""));
-    const svgOnDisk = path.join(folioRoot, "public", svgCandidate.replace(/^\//, ""));
-    const icon = fs.existsSync(pngOnDisk)
-      ? pngCandidate
-      : fs.existsSync(svgOnDisk)
-      ? svgCandidate
-      : "/icons/folio.png";
+    const iconBase = (reg?.icon ?? `/icons/${slug}.png`).replace(/\.(png|svg|jpg|jpeg|webp)$/i, "");
+    const iconExts = [".png", ".webp", ".jpeg", ".jpg", ".svg"];
+    let icon = "/icons/folio.png";
+    for (const ext of iconExts) {
+      const candidate = `${iconBase}${ext}`;
+      const onDisk = path.join(folioRoot, "public", candidate.replace(/^\//, ""));
+      if (fs.existsSync(onDisk)) {
+        icon = candidate;
+        break;
+      }
+    }
 
     const gitStats = inspectGitRepo(
       projectDir,
