@@ -2,6 +2,23 @@
 
 ## 🏆 Official Stable Releases
 
+### 📓 Folio v1.0.0 — The Complete Coding Volume Goes Live — *2026-12-12*
+
+Every independent builder eventually hits the same quiet problem: your best creative sprints, late-night breakthroughs, and heartfelt dev-diary reflections end up trapped inside separate folders across your hard drive. Months of work—hundreds of commits, tens of thousands of words of prose, and eight distinct apps spanning habits, cinema, music archaeology, shift recovery, and macOS utilities—lived as isolated islands.
+
+**Folio v1.0.0** brings the entire body of work together into one permanent, cross-device scientific coding journal published live on Vercel. Inspired by the calm architectural clarity of Droppy's sticky-rail changelog and the archival gravitas of a bound scientific monograph, Folio turns raw `.agents/CHANGELOG.md` diaries and Git histories into a single living **Volume** you can browse, filter, search, and share from your Mac or iPhone at any moment.
+
+From the first `/grill-with-docs` session (`GLOSSARY.md` + `ADR-0001`) through our multi-skill craft polish pass and bespoke 512px Nano Banana 3 icon collection, every detail was engineered to respect the prose first. Nothing is fabricated, nothing is bloated, and every new release shipped in any sibling app automatically flows into the Volume via our workspace-wide Machi sync rule (`npm run publish:journal`).
+
+#### 🌟 Flagship v1.0.0 Capabilities
+
+- ✨ **Unified Local Sync → Static Vercel Pipeline (`scripts/sync.ts`)**: Auto-discovers personal repos across `~/Documents/GitHub/`, respects `folio.projects.json` exclusions and display overrides, preserves Macha dev-diary markdown verbatim, resolves Beta → Stable graduation sorting cleanly, and compiles a zero-latency static `journal.json` manifest ready for Vercel.
+- 🎨 **Scientific Journal × Droppy Sticky-Rail Architecture**: Pairs Archival Paper (light) and Ink Folio (dark, auto-detected via `prefers-color-scheme`) themes with `Source Serif 4`, `Geist`, and `JetBrains Mono` tabular telemetry, Month Chapter dividers, earned Von Restorff emphasis for `Major` landmark releases, and a true sticky left anchor rail pinning each entry's date, title, version, and bespoke squircle emblem.
+- 📊 **Overview Telemetry Dossier**: Opens with a hairline Volume Ledger, an interactive multi-month **Activity Ribbon** with inline per-project breakdowns, clickable **Project Specimens** for all 8 apps, and the **Builder's Clock** revealing your 24-hour circadian commit rhythm, night-owl share, longest streak, and 30,000+ diary words.
+- 🔎 **URL-Synced Slicing, Highlighted Search & Raw Lab Logs**: Filter by multi-select Projects, Release Tiers (`All / Milestones / Major / Beta / Patches`), Activity Ribbon months, `Newest` ↔ `Origin Story` reading order, or live full-text search with inline `<mark>` highlights, smart zero-results suggestions, and collapsible per-entry Raw Commit Drawers.
+
+---
+
 ### 📓 Folio v0.3.0 — Sticky Anchor Rail Fix, Builder's Clock, Origin Story & Raw Commit Logs — *2026-12-12*
 
 A scientific journal shouldn't just list what you built—it should reveal *how* and *when* you build, keep you effortlessly oriented while reading long dev-diary essays, and let you inspect the raw engineering evidence right beneath the narrative. **Folio v0.3.0** unlocks true sticky scrolling on the left metadata rail, introduces the **Builder's Clock** circadian commit specimen, adds an **Origin Story** chronological flip, and embeds collapsible **Raw Commit Logs** directly inside each entry.

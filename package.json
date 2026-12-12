@@ -1,6 +1,6 @@
 {
   "name": "folio",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "sync": "tsx scripts/sync.ts",
@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "publish:journal": "npm run sync && git add -A && git commit -m \"Sync Volume manifest — $(date +%Y-%m-%d) [data/sync]\" && git push"
+    "publish:journal": "npm run sync && git add -A && (git diff --cached --quiet || (git commit -m \"Sync Volume manifest — $(date +%Y-%m-%d) [data/sync]\" && git push))"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
