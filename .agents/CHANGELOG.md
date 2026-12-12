@@ -2,6 +2,13 @@
 
 ## 🏆 Official Stable Releases
 
+### 📓 Folio v0.2.2 — Complete 8-App Nano Banana 3 Icon Collection — *2026-12-12*
+
+- Converted the final two 2048×2048 Nano Banana 3 renders (`mac-health.jpeg` and `shirttracker.jpeg`) into uniform 512×512 PNG icons (`mac-health.png`, `shirttracker.png`) and removed the remaining `.jpeg`/`.svg` fallback files.
+- Re-synced `src/data/journal.json` so all 8 tracked projects now ship cohesive 512×512 PNG squircle emblems across the Specimen Ledger, filter chips, and sticky timeline rail.
+
+---
+
 ### 📓 Folio v0.2.1 — Unified Nano Banana 3 App Icon Pipeline — *2026-12-12*
 
 - Converted newly added 2048×2048 Nano Banana 3 icon renders (`cadence.jpeg`, `cinema-chronicle.jpeg`, `demo-tapes.jpeg`, `sonic-chronicle.jpeg`) into uniform 512×512 PNG assets mapped to canonical project slugs (`cadence.png`, `cinema-chronicle.png`, `spring-cleaning.png`, `sonic-chronicle.png`) and removed duplicate `.jpeg`/obsolete `.svg` files.

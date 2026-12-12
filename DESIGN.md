@@ -54,5 +54,4 @@
 ## Asset & Raster Provenance
 - `public/icons/folio.png` — Generated via Antigravity `image-generator` (512×512 PNG).
 - `public/icons/atomic-flow.png` — Imported from sibling workspace `atomic flow/other assets/atomic flow icon copy.png` (512×512 PNG).
-- `public/icons/cadence.png`, `cinema-chronicle.png`, `sonic-chronicle.png`, `spring-cleaning.png` — Bespoke Nano Banana 3 renders supplied by Rath (converted from 2048px JPEG to 512×512 PNG via `sips`).
-- `public/icons/shirttracker.svg`, `mac-health.svg` — Authored precision geometric vector emblems (auto-swappable anytime by dropping matching `.png`/`.jpeg` files in `public/icons/` and running `npm run sync`).
+- `public/icons/cadence.png`, `cinema-chronicle.png`, `mac-health.png`, `shirttracker.png`, `sonic-chronicle.png`, `spring-cleaning.png` — Bespoke Nano Banana 3 renders supplied by Rath (converted from 2048px JPEG to 512×512 PNG via `sips`). All 8 tracked projects now ship uniform 512×512 PNG squircle emblems.
