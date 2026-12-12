@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-12T01:39:35.437Z",
+  "generatedAt": "2026-12-12T02:14:58.407Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 154,
-    "milestoneCount": 87,
+    "releaseCount": 155,
+    "milestoneCount": 88,
     "majorCount": 6,
-    "commitCount": 370,
+    "commitCount": 373,
     "activeDays": 27,
     "sessionCount": 47,
-    "estimatedHours": 58.9,
+    "estimatedHours": 59.8,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-12"
   },
   "buildersClock": {
     "hourlyCommits": [
       34,
-      31,
-      29,
+      33,
+      30,
       13,
       29,
       18,
@@ -48,8 +48,8 @@
     "nightSharePct": 55,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 31345,
-    "averageEntryWords": 204
+    "totalDiaryWords": 31848,
+    "averageEntryWords": 205
   },
   "projects": [
     {
@@ -59,15 +59,15 @@
       "tagline": "Editorial film review ledger, interactive star histogram, and cinema archive.",
       "accent": "#9F1D35",
       "icon": "/icons/cinema-chronicle.png",
-      "latestVersion": "v1.0.0 BETA",
+      "latestVersion": "v2.0.0 BETA",
       "latestDate": "2026-12-12",
       "firstDate": "2026-10-30",
-      "releaseCount": 6,
-      "milestoneCount": 5,
-      "commitCount": 9,
+      "releaseCount": 7,
+      "milestoneCount": 6,
+      "commitCount": 10,
       "activeDays": 3,
       "sessionCount": 4,
-      "estimatedHours": 1.9,
+      "estimatedHours": 2.6,
       "hasGit": true,
       "changelogPath": "cinema_chronicle/.agents/CHANGELOG.md"
     },
@@ -83,10 +83,10 @@
       "firstDate": "2026-12-12",
       "releaseCount": 6,
       "milestoneCount": 4,
-      "commitCount": 5,
+      "commitCount": 6,
       "activeDays": 1,
       "sessionCount": 1,
-      "estimatedHours": 1.6,
+      "estimatedHours": 1.7,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -102,10 +102,10 @@
       "firstDate": "2026-12-11",
       "releaseCount": 1,
       "milestoneCount": 1,
-      "commitCount": 8,
+      "commitCount": 9,
       "activeDays": 2,
       "sessionCount": 2,
-      "estimatedHours": 0.6,
+      "estimatedHours": 0.7,
       "hasGit": true,
       "changelogPath": "mac-health/.agents/CHANGELOG.md"
     },
@@ -338,34 +338,34 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 14,
-      "totalReleases": 9,
-      "totalEstimatedHours": 2.5,
+      "totalCommits": 17,
+      "totalReleases": 10,
+      "totalEstimatedHours": 3.3,
       "activeDays": 3,
       "projects": [
         {
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 5,
+          "commits": 6,
           "releases": 6,
-          "estimatedHours": 1.6
+          "estimatedHours": 1.7
         },
         {
           "projectSlug": "mac-health",
           "projectName": "Mac Health",
           "accent": "#0F766E",
-          "commits": 8,
+          "commits": 9,
           "releases": 1,
-          "estimatedHours": 0.6
+          "estimatedHours": 0.7
         },
         {
           "projectSlug": "cinema-chronicle",
           "projectName": "Cinema Chronicle",
           "accent": "#9F1D35",
-          "commits": 1,
-          "releases": 1,
-          "estimatedHours": 0.3
+          "commits": 2,
+          "releases": 2,
+          "estimatedHours": 0.9
         },
         {
           "projectSlug": "cadence",
@@ -380,7 +380,43 @@
   ],
   "entries": [
     {
-      "id": "cinema-chronicle-2026-12-12-v1-0-0-beta-0",
+      "id": "cinema-chronicle-2026-12-12-v2-0-0-beta-0",
+      "projectSlug": "cinema-chronicle",
+      "projectName": "Cinema Chronicle",
+      "projectAccent": "#9F1D35",
+      "projectIcon": "/icons/cinema-chronicle.png",
+      "version": "v2.0.0 BETA",
+      "versionNumeric": [
+        2,
+        0,
+        0
+      ],
+      "isBeta": true,
+      "tier": "minor",
+      "title": "The Us <3 Love-Letter Edition",
+      "date": "2026-12-12",
+      "bodyMarkdown": "In `v1.0.0 BETA`, Cinema Chronicle expanded from Rath’s solo 35mm memory ledger into a dual-archive platform housing both `@rathhh` and `@naadia_777` side-by-side. With **`v2.0.0 BETA`**, the two archives finally meet in the middle—introducing **`Us <3`**, a hidden, pink-and-black love-letter Vault Mode designed as a secret gift for Naadia that tells the real story of how the two of you met and grew together through Letterboxd.\n\nRather than burying the experience behind a cold analytics dashboard, **`Us <3`** begins with a surprise: a softly pulsing `♡` tucked beside `@naadia_777` (invisible in Rath’s view) that launches a two-question relationship quiz with no skip button and escalating hints (*\"what movie turned naadia into rathu's chellamma?\"* and *\"who loves who more?\"* with George Orwell / Animal Farm hints). Even when answered on the very first try, every hint reveals afterward in a *\"hints you didn’t even need 💌\"* card before unlocking **`Us <3`** permanently in the header switcher. Alongside the new Vault Mode, **`Noir Rose`** (pitch-black obsidian canvas with blush-pink glows and rose hairline borders) replaces `OLED` across solo modes and serves as the permanent candlelit look of **`Us <3`**.\n\n- 💌 **Secret Two-Question `Us Unlock` Quiz (`UsUnlockModal.tsx`, `Navbar.tsx`, `storage.ts`)**: Hidden `♡` trigger exclusively on Naadia’s profile, strict answer normalization, progressive hint ladders, full post-solve hint reveal, `localStorage` persistence (`cinema_chronicle_us_unlocked`), and zero URL bypass.\n- 🖤💗 **Noir Rose Aesthetic & CSS-Only Motion (`index.css`, `App.tsx`)**: Replaced `OLED` with `Noir Rose` (`Noir Rose | 35mm` in solo modes, locked to `Noir Rose` in `Us <3`) with slow drifting CSS rose-petal glows, a subtle heartbeat pulse on `♡`, and full `prefers-reduced-motion` support.\n- 📖 **Seven Intimate Chapters (`UsView.tsx`, `usContent.ts`, `usAnalytics.ts`)**:\n  - **I. The First Comment**: Verbatim love-letter chat-bubble reconstruction of the Feb 5–12, 2025 *La La Land* #6 thread (*\"my future chellakutty\"*, *\"where's my soulmate\"*, Naadia’s Feb 8 comment, UK/US TFL banter, and the Feb 12 *Before Sunrise* payoff).\n  - **II. Shared Nights & Off-Letterboxd Memory**: Real watch nights (*La La Land* Nov 22, 2025 & 3 AM *The Conjuring* Jun 12, 2025) paired with a hand-written **Game of Thrones (Seasons 1–4)** card.\n  - **III. Love-Letter Recs & IV. Parallel Canon**: The `#nadu !` shelf (*Highway*, *Before* trilogy, *Anora*), 4 unanimous 5★ soul films, 16 shared 4.5★+ classics, same-day *Youth* watch, and a playful **Sync %** + *harsher critic* readout.\n  - **V. Letters in the Margins, VI. Split Cards & VII. Date-Night Picker**: Real Boxd comment exchanges (*RATH riddle*, the *96* poetry exchange, *chellamaaa*) + full unfiltered toggle, His vs. Hers split cards across 189 shared films, and an interactive **Spin Tonight’s Double Feature** roulette across 100 shared watchlist films and both blindspot pools.\n- ✍️ **Editable Content Hub (`usContent.ts`) & Domain Glossary (`GLOSSARY.md`)**: Centralized every personal draft (hero subtitle, *how we grew*, Game of Thrones card, and signed closing note) in one cleanly commented file, with canonical terms documented in `GLOSSARY.md`.",
+      "wordCount": 503,
+      "searchText": "cinema chronicle v2.0.0 beta the us <3 love-letter edition in v1.0.0 beta, cinema chronicle expanded from rath’s solo 35mm memory ledger into a dual-archive platform housing both @rathhh and @naadia 777 side-by-side. with v2.0.0 beta , the two archives finally meet in the middle—introducing us <3 , a hidden, pink-and-black love-letter vault mode designed as a secret gift for naadia that tells the real story of how the two of you met and grew together through letterboxd. rather than burying the experience behind a cold analytics dashboard, us <3 begins with a surprise: a softly pulsing ♡ tucked beside @naadia 777 (invisible in rath’s view) that launches a two-question relationship quiz with no skip button and escalating hints ( \"what movie turned naadia into rathu's chellamma?\" and \"who loves who more?\" with george orwell / animal farm hints). even when answered on the very first try, every hint reveals afterward in a \"hints you didn’t even need 💌\" card before unlocking us <3 permanently in the header switcher. alongside the new vault mode, noir rose (pitch-black obsidian canvas with blush-pink glows and rose hairline borders) replaces oled across solo modes and serves as the permanent candlelit look of us <3 . - 💌 secret two-question us unlock quiz (usunlockmodal.tsx, navbar.tsx, storage.ts) : hidden ♡ trigger exclusively on naadia’s profile, strict answer normalization, progressive hint ladders, full post-solve hint reveal, localstorage persistence (cinema chronicle us unlocked), and zero url bypass. - 🖤💗 noir rose aesthetic & css-only motion (index.css, app.tsx) : replaced oled with noir rose (noir rose | 35mm in solo modes, locked to noir rose in us <3) with slow drifting css rose-petal glows, a subtle heartbeat pulse on ♡, and full prefers-reduced-motion support. - 📖 seven intimate chapters (usview.tsx, uscontent.ts, usanalytics.ts) : - i. the first comment : verbatim love-letter chat-bubble reconstruction of the feb 5–12, 2025 la la land 6 thread ( \"my future chellakutty\" , \"where's my soulmate\" , naadia’s feb 8 comment, uk/us tfl banter, and the feb 12 before sunrise payoff). - ii. shared nights & off-letterboxd memory : real watch nights ( la la land nov 22, 2025 & 3 am the conjuring jun 12, 2025) paired with a hand-written game of thrones (seasons 1–4) card. - iii. love-letter recs & iv. parallel canon : the nadu ! shelf ( highway , before trilogy, anora ), 4 unanimous 5★ soul films, 16 shared 4.5★+ classics, same-day youth watch, and a playful sync % + harsher critic readout. - v. letters in the margins, vi. split cards & vii. date-night picker : real boxd comment exchanges ( rath riddle , the 96 poetry exchange, chellamaaa ) + full unfiltered toggle, his vs. hers split cards across 189 shared films, and an interactive spin tonight’s double feature roulette across 100 shared watchlist films and both blindspot pools. - ✍️ editable content hub (uscontent.ts) & domain glossary (glossary.md) : centralized every personal draft (hero subtitle, how we grew , game of thrones card, and signed closing note) in one cleanly commented file, with canonical terms documented in glossary.md.",
+      "commitsOnDate": 2,
+      "commits": [
+        {
+          "hash": "42861a2",
+          "timestamp": "2026-12-12T01:37:44+00:00",
+          "timeLabel": "01:37",
+          "subject": "Add dual-archive engine and handcrafted Naadia archive — v1.0.0 BETA [feat/dual-archive]"
+        },
+        {
+          "hash": "50aab26",
+          "timestamp": "2026-12-12T02:14:48+00:00",
+          "timeLabel": "02:14",
+          "subject": "Add hidden Us <3 love-letter mode and Noir Rose theme — v2.0.0 BETA [feat/us]"
+        }
+      ],
+      "orderIndex": 0
+    },
+    {
+      "id": "cinema-chronicle-2026-12-12-v1-0-0-beta-1",
       "projectSlug": "cinema-chronicle",
       "projectName": "Cinema Chronicle",
       "projectAccent": "#9F1D35",
@@ -398,16 +434,22 @@
       "bodyMarkdown": "Cinema Chronicle began as a solitary 35mm memory ledger built strictly around one person's Letterboxd export—four chapters of `@rathhh`, 477 films, an 11-screening *La La Land* shrine, and a quiet healing room for Vaanu. Across `v0.1.0` through `v0.4.0 BETA`, we refined the Liquid-Glass Criterion aesthetic, interactive D3 streamgraphs, Airbnb-style star histogram scrubbers, inline director sparklines, and iPhone 16 Pro mobile ergonomics. With **`v1.0.0 BETA`**, Cinema Chronicle crosses its biggest architectural threshold yet: transforming from a single-user monolith into a **Dual-Archive Platform** built to celebrate **both Rath (`@rathhh 🐅`) and Naadia (`@naadia_777 ✨`)** side-by-side with equal emotional depth and museum-grade craftsmanship.\n\nRather than forcing a fragile runtime scraper or generic template onto Naadia's history, we organized the raw exports cleanly into `data/rath/` and `data/naadia/`, enriched **100% of Naadia's 723 watched films (743 records, 345 diary logs, 170 written reviews, 226 comments, 2,487 watchlist entries, and her `Mani Ratnam Ranked` list)** with verified Director, Language, Cinema Current, and Runtime metadata—including year-qualified disambiguation for remakes like *Little Women* (1994 vs. 2019) and *Nosferatu* (1922 vs. 2024)—resulting in **zero generic fallback placeholders**. Every single exhibit across all five tabs is now driven by a typed `ArchiveProfileBundle` engine, preserving Rath's entire archive, eras, and Vaanu Sanctuary untouched while giving Naadia her own bespoke autobiography grounded verbatim in her diary.\n\n- ✨ **Liquid-Glass Dual-Profile Switcher & Direct-Link Support (`Navbar.tsx`, `App.tsx`, `storage.ts`)**: Added a tactile header switcher (`Rath 🐅` | `Naadia ✨`) backed by `localStorage` persistence, per-profile IndexedDB storage keys, and direct URL deep-linking (`?profile=naadia`) so opening a shared link lands straight inside her archive.\n- 🌊 **Handcrafted Four-Chapter Autobiography & Patron Saints (`profiles.ts`, `EraStreamgraph.tsx`)**: Authored Naadia's four emergent chapters straight from her diary—*I. The Great Catalog & Formative Canon* (cleanly isolating her 207-film Nov 24, 2024 retrospective backfill), *II. The Winter ’24 Marathon & Journal Awakening*, *III. Memory, Longing & Selective Year-End Gems*, and *IV. The 2026 Slow Burn*—crowned by her Top 4 Patron Saints (*Highway*, *Mouna Raagam*, *Phantom Thread*, *Little Women*) and her *Before Sunrise* bio.\n- 🕯️ **Bespoke Sanctuary Exhibits & Franchise Arcs (`RewatchSanctuary.tsx`, `analytics.ts`)**: Built Naadia's 3-chapter ***Bones and All* Crown Comfort Odyssey**, an interactive **Reflective Journal Anthology** paired with her complete 13-film **`mani ratnam ranked`** list, and 8 custom series/universe arcs (*The Before Trilogy*, *Gothic Vampire Double-Bill*, *Insidious Trilogy w/ Mommy*, *Scream*, *The Mummy*, *Mani Ratnam + A.R. Rahman Canon*, *Little Women Lineage*, and *Harry Potter*).\n- 🧠 **Profile-Aware Review Ledger, Directors & Velocity Lens (`ReviewLedger.tsx`, `DiscoverySpikes.tsx`, `GranularTimeline.tsx`)**: Added Naadia's 6 personal Vulnerability Milestones (*Look Back*, *Highway*, *A Real Pain*, *Bones and All*, *Eternal Sunshine*, *Before Sunrise*), 12 custom Director Dossiers (Mani Ratnam, Greta Gerwig, Luca Guadagnino, Yash Chopra, Linklater, PTA, Imtiaz Ali, Miyazaki, Tim Burton, etc.), her real cinema companions (`Winter '24 Marathon`, `With Nihal`, `With Mommy`, `With Dad`), and organic single-day marathon detection.",
       "wordCount": 496,
       "searchText": "cinema chronicle v1.0.0 beta the dual-archive edition (rath & naadia) cinema chronicle began as a solitary 35mm memory ledger built strictly around one person's letterboxd export—four chapters of @rathhh, 477 films, an 11-screening la la land shrine, and a quiet healing room for vaanu. across v0.1.0 through v0.4.0 beta, we refined the liquid-glass criterion aesthetic, interactive d3 streamgraphs, airbnb-style star histogram scrubbers, inline director sparklines, and iphone 16 pro mobile ergonomics. with v1.0.0 beta , cinema chronicle crosses its biggest architectural threshold yet: transforming from a single-user monolith into a dual-archive platform built to celebrate both rath (@rathhh 🐅) and naadia (@naadia 777 ✨) side-by-side with equal emotional depth and museum-grade craftsmanship. rather than forcing a fragile runtime scraper or generic template onto naadia's history, we organized the raw exports cleanly into data/rath/ and data/naadia/, enriched 100% of naadia's 723 watched films (743 records, 345 diary logs, 170 written reviews, 226 comments, 2,487 watchlist entries, and her mani ratnam ranked list) with verified director, language, cinema current, and runtime metadata—including year-qualified disambiguation for remakes like little women (1994 vs. 2019) and nosferatu (1922 vs. 2024)—resulting in zero generic fallback placeholders . every single exhibit across all five tabs is now driven by a typed archiveprofilebundle engine, preserving rath's entire archive, eras, and vaanu sanctuary untouched while giving naadia her own bespoke autobiography grounded verbatim in her diary. - ✨ liquid-glass dual-profile switcher & direct-link support (navbar.tsx, app.tsx, storage.ts) : added a tactile header switcher (rath 🐅 | naadia ✨) backed by localstorage persistence, per-profile indexeddb storage keys, and direct url deep-linking (?profile=naadia) so opening a shared link lands straight inside her archive. - 🌊 handcrafted four-chapter autobiography & patron saints (profiles.ts, erastreamgraph.tsx) : authored naadia's four emergent chapters straight from her diary— i. the great catalog & formative canon (cleanly isolating her 207-film nov 24, 2024 retrospective backfill), ii. the winter ’24 marathon & journal awakening , iii. memory, longing & selective year-end gems , and iv. the 2026 slow burn —crowned by her top 4 patron saints ( highway , mouna raagam , phantom thread , little women ) and her before sunrise bio. - 🕯️ bespoke sanctuary exhibits & franchise arcs (rewatchsanctuary.tsx, analytics.ts) : built naadia's 3-chapter bones and all crown comfort odyssey , an interactive reflective journal anthology paired with her complete 13-film mani ratnam ranked list, and 8 custom series/universe arcs ( the before trilogy , gothic vampire double-bill , insidious trilogy w/ mommy , scream , the mummy , mani ratnam + a.r. rahman canon , little women lineage , and harry potter ). - 🧠 profile-aware review ledger, directors & velocity lens (reviewledger.tsx, discoveryspikes.tsx, granulartimeline.tsx) : added naadia's 6 personal vulnerability milestones ( look back , highway , a real pain , bones and all , eternal sunshine , before sunrise ), 12 custom director dossiers (mani ratnam, greta gerwig, luca guadagnino, yash chopra, linklater, pta, imtiaz ali, miyazaki, tim burton, etc.), her real cinema companions (winter '24 marathon, with nihal, with mommy, with dad), and organic single-day marathon detection.",
-      "commitsOnDate": 1,
+      "commitsOnDate": 2,
       "commits": [
         {
           "hash": "42861a2",
           "timestamp": "2026-12-12T01:37:44+00:00",
           "timeLabel": "01:37",
           "subject": "Add dual-archive engine and handcrafted Naadia archive — v1.0.0 BETA [feat/dual-archive]"
+        },
+        {
+          "hash": "50aab26",
+          "timestamp": "2026-12-12T02:14:48+00:00",
+          "timeLabel": "02:14",
+          "subject": "Add hidden Us <3 love-letter mode and Noir Rose theme — v2.0.0 BETA [feat/us]"
         }
       ],
-      "orderIndex": 0
+      "orderIndex": 1
     },
     {
       "id": "folio-2026-12-12-v1-0-0-0",
@@ -428,7 +470,7 @@
       "bodyMarkdown": "Every independent builder eventually hits the same quiet problem: your best creative sprints, late-night breakthroughs, and heartfelt dev-diary reflections end up trapped inside separate folders across your hard drive. Months of work—hundreds of commits, tens of thousands of words of prose, and eight distinct apps spanning habits, cinema, music archaeology, shift recovery, and macOS utilities—lived as isolated islands.\n\n**Folio v1.0.0** brings the entire body of work together into one permanent, cross-device scientific coding journal published live on Vercel. Inspired by the calm architectural clarity of Droppy's sticky-rail changelog and the archival gravitas of a bound scientific monograph, Folio turns raw `.agents/CHANGELOG.md` diaries and Git histories into a single living **Volume** you can browse, filter, search, and share from your Mac or iPhone at any moment.\n\nFrom the first `/grill-with-docs` session (`GLOSSARY.md` + `ADR-0001`) through our multi-skill craft polish pass and bespoke 512px Nano Banana 3 icon collection, every detail was engineered to respect the prose first. Nothing is fabricated, nothing is bloated, and every new release shipped in any sibling app automatically flows into the Volume via our workspace-wide Machi sync rule (`npm run publish:journal`).\n\n#### 🌟 Flagship v1.0.0 Capabilities\n\n- ✨ **Unified Local Sync → Static Vercel Pipeline (`scripts/sync.ts`)**: Auto-discovers personal repos across `~/Documents/GitHub/`, respects `folio.projects.json` exclusions and display overrides, preserves Macha dev-diary markdown verbatim, resolves Beta → Stable graduation sorting cleanly, and compiles a zero-latency static `journal.json` manifest ready for Vercel.\n- 🎨 **Scientific Journal × Droppy Sticky-Rail Architecture**: Pairs Archival Paper (light) and Ink Folio (dark, auto-detected via `prefers-color-scheme`) themes with `Source Serif 4`, `Geist`, and `JetBrains Mono` tabular telemetry, Month Chapter dividers, earned Von Restorff emphasis for `Major` landmark releases, and a true sticky left anchor rail pinning each entry's date, title, version, and bespoke squircle emblem.\n- 📊 **Overview Telemetry Dossier**: Opens with a hairline Volume Ledger, an interactive multi-month **Activity Ribbon** with inline per-project breakdowns, clickable **Project Specimens** for all 8 apps, and the **Builder's Clock** revealing your 24-hour circadian commit rhythm, night-owl share, longest streak, and 30,000+ diary words.\n- 🔎 **URL-Synced Slicing, Highlighted Search & Raw Lab Logs**: Filter by multi-select Projects, Release Tiers (`All / Milestones / Major / Beta / Patches`), Activity Ribbon months, `Newest` ↔ `Origin Story` reading order, or live full-text search with inline `<mark>` highlights, smart zero-results suggestions, and collapsible per-entry Raw Commit Drawers.",
       "wordCount": 390,
       "searchText": "folio v1.0.0 the complete coding volume goes live every independent builder eventually hits the same quiet problem: your best creative sprints, late-night breakthroughs, and heartfelt dev-diary reflections end up trapped inside separate folders across your hard drive. months of work—hundreds of commits, tens of thousands of words of prose, and eight distinct apps spanning habits, cinema, music archaeology, shift recovery, and macos utilities—lived as isolated islands. folio v1.0.0 brings the entire body of work together into one permanent, cross-device scientific coding journal published live on vercel. inspired by the calm architectural clarity of droppy's sticky-rail changelog and the archival gravitas of a bound scientific monograph, folio turns raw .agents/changelog.md diaries and git histories into a single living volume you can browse, filter, search, and share from your mac or iphone at any moment. from the first /grill-with-docs session (glossary.md + adr-0001) through our multi-skill craft polish pass and bespoke 512px nano banana 3 icon collection, every detail was engineered to respect the prose first. nothing is fabricated, nothing is bloated, and every new release shipped in any sibling app automatically flows into the volume via our workspace-wide machi sync rule (npm run publish:journal). 🌟 flagship v1.0.0 capabilities - ✨ unified local sync → static vercel pipeline (scripts/sync.ts) : auto-discovers personal repos across /documents/github/, respects folio.projects.json exclusions and display overrides, preserves macha dev-diary markdown verbatim, resolves beta → stable graduation sorting cleanly, and compiles a zero-latency static journal.json manifest ready for vercel. - 🎨 scientific journal × droppy sticky-rail architecture : pairs archival paper (light) and ink folio (dark, auto-detected via prefers-color-scheme) themes with source serif 4, geist, and jetbrains mono tabular telemetry, month chapter dividers, earned von restorff emphasis for major landmark releases, and a true sticky left anchor rail pinning each entry's date, title, version, and bespoke squircle emblem. - 📊 overview telemetry dossier : opens with a hairline volume ledger, an interactive multi-month activity ribbon with inline per-project breakdowns, clickable project specimens for all 8 apps, and the builder's clock revealing your 24-hour circadian commit rhythm, night-owl share, longest streak, and 30,000+ diary words. - 🔎 url-synced slicing, highlighted search & raw lab logs : filter by multi-select projects, release tiers (all / milestones / major / beta / patches), activity ribbon months, newest ↔ origin story reading order, or live full-text search with inline <mark highlights, smart zero-results suggestions, and collapsible per-entry raw commit drawers.",
-      "commitsOnDate": 5,
+      "commitsOnDate": 6,
       "commits": [
         {
           "hash": "0275732",
@@ -459,6 +501,12 @@
           "timestamp": "2026-12-12T01:30:28+00:00",
           "timeLabel": "01:30",
           "subject": "Fix sticky anchor rail, add Builder's Clock, Origin Story sort & commit drawer — v0.3.0 [feat/telemetry]"
+        },
+        {
+          "hash": "9b25ae5",
+          "timestamp": "2026-12-12T01:39:40+00:00",
+          "timeLabel": "01:39",
+          "subject": "Launch Folio personal scientific coding journal — v1.0.0 [release/v1]"
         }
       ],
       "orderIndex": 0
@@ -482,7 +530,7 @@
       "bodyMarkdown": "A scientific journal shouldn't just list what you built—it should reveal *how* and *when* you build, keep you effortlessly oriented while reading long dev-diary essays, and let you inspect the raw engineering evidence right beneath the narrative. **Folio v0.3.0** unlocks true sticky scrolling on the left metadata rail, introduces the **Builder's Clock** circadian commit specimen, adds an **Origin Story** chronological flip, and embeds collapsible **Raw Commit Logs** directly inside each entry.\n\n- ✨ **True Sticky Anchor Rail**: Replaced root `overflow-x: hidden` with `overflow-x: clip` and removed `content-visibility` layout containment on timeline articles so the left-hand date, title, version, and squircle emblem smoothly pin below the filter bar while scrolling through long entries.\n- 🎨 **The Builder's Clock & Prose Telemetry**: Added a 24-hour Git commit pulse spectrum (`00h–23h`) in the Overview Dossier highlighting peak coding hour (`12:00 AM`), late-night vibecoding share (`53%` between `21:00–05:00`), longest consecutive build streak, and total dev-diary word count (`30,000+` words).\n- ⚙️ **Origin Story Sort & Raw Lab Data Commit Drawer**: Added a URL-synced `Newest` ↔ `Origin Story` reading-order toggle (`?sort=oldest`) to read any project from `v0.1.0` forward like a book, plus a quiet collapsible `N commits` drawer in each entry footer exposing exact commit timestamps, short hashes, and subjects.",
       "wordCount": 208,
       "searchText": "folio v0.3.0 sticky anchor rail fix, builder's clock, origin story & raw commit logs a scientific journal shouldn't just list what you built—it should reveal how and when you build, keep you effortlessly oriented while reading long dev-diary essays, and let you inspect the raw engineering evidence right beneath the narrative. folio v0.3.0 unlocks true sticky scrolling on the left metadata rail, introduces the builder's clock circadian commit specimen, adds an origin story chronological flip, and embeds collapsible raw commit logs directly inside each entry. - ✨ true sticky anchor rail : replaced root overflow-x: hidden with overflow-x: clip and removed content-visibility layout containment on timeline articles so the left-hand date, title, version, and squircle emblem smoothly pin below the filter bar while scrolling through long entries. - 🎨 the builder's clock & prose telemetry : added a 24-hour git commit pulse spectrum (00h–23h) in the overview dossier highlighting peak coding hour (12:00 am), late-night vibecoding share (53% between 21:00–05:00), longest consecutive build streak, and total dev-diary word count (30,000+ words). - ⚙️ origin story sort & raw lab data commit drawer : added a url-synced newest ↔ origin story reading-order toggle (?sort=oldest) to read any project from v0.1.0 forward like a book, plus a quiet collapsible n commits drawer in each entry footer exposing exact commit timestamps, short hashes, and subjects.",
-      "commitsOnDate": 5,
+      "commitsOnDate": 6,
       "commits": [
         {
           "hash": "0275732",
@@ -513,6 +561,12 @@
           "timestamp": "2026-12-12T01:30:28+00:00",
           "timeLabel": "01:30",
           "subject": "Fix sticky anchor rail, add Builder's Clock, Origin Story sort & commit drawer — v0.3.0 [feat/telemetry]"
+        },
+        {
+          "hash": "9b25ae5",
+          "timestamp": "2026-12-12T01:39:40+00:00",
+          "timeLabel": "01:39",
+          "subject": "Launch Folio personal scientific coding journal — v1.0.0 [release/v1]"
         }
       ],
       "orderIndex": 1
@@ -536,7 +590,7 @@
       "bodyMarkdown": "- Converted the final two 2048×2048 Nano Banana 3 renders (`mac-health.jpeg` and `shirttracker.jpeg`) into uniform 512×512 PNG icons (`mac-health.png`, `shirttracker.png`) and removed the remaining `.jpeg`/`.svg` fallback files.\n- Re-synced `src/data/journal.json` so all 8 tracked projects now ship cohesive 512×512 PNG squircle emblems across the Specimen Ledger, filter chips, and sticky timeline rail.",
       "wordCount": 52,
       "searchText": "folio v0.2.2 complete 8-app nano banana 3 icon collection - converted the final two 2048×2048 nano banana 3 renders (mac-health.jpeg and shirttracker.jpeg) into uniform 512×512 png icons (mac-health.png, shirttracker.png) and removed the remaining .jpeg/.svg fallback files. - re-synced src/data/journal.json so all 8 tracked projects now ship cohesive 512×512 png squircle emblems across the specimen ledger, filter chips, and sticky timeline rail.",
-      "commitsOnDate": 5,
+      "commitsOnDate": 6,
       "commits": [
         {
           "hash": "0275732",
@@ -567,6 +621,12 @@
           "timestamp": "2026-12-12T01:30:28+00:00",
           "timeLabel": "01:30",
           "subject": "Fix sticky anchor rail, add Builder's Clock, Origin Story sort & commit drawer — v0.3.0 [feat/telemetry]"
+        },
+        {
+          "hash": "9b25ae5",
+          "timestamp": "2026-12-12T01:39:40+00:00",
+          "timeLabel": "01:39",
+          "subject": "Launch Folio personal scientific coding journal — v1.0.0 [release/v1]"
         }
       ],
       "orderIndex": 2
@@ -590,7 +650,7 @@
       "bodyMarkdown": "- Converted newly added 2048×2048 Nano Banana 3 icon renders (`cadence.jpeg`, `cinema-chronicle.jpeg`, `demo-tapes.jpeg`, `sonic-chronicle.jpeg`) into uniform 512×512 PNG assets mapped to canonical project slugs (`cadence.png`, `cinema-chronicle.png`, `spring-cleaning.png`, `sonic-chronicle.png`) and removed duplicate `.jpeg`/obsolete `.svg` files.\n- Updated Demo Tapes' project accent in `folio.projects.json` to cobalt-indigo (`#3B5BDB`) to harmonize with its new cassette icon.\n- Extended `scripts/sync.ts` icon resolver to accept `.png`, `.webp`, `.jpeg`, `.jpg`, and `.svg` automatically in priority order.",
       "wordCount": 70,
       "searchText": "folio v0.2.1 unified nano banana 3 app icon pipeline - converted newly added 2048×2048 nano banana 3 icon renders (cadence.jpeg, cinema-chronicle.jpeg, demo-tapes.jpeg, sonic-chronicle.jpeg) into uniform 512×512 png assets mapped to canonical project slugs (cadence.png, cinema-chronicle.png, spring-cleaning.png, sonic-chronicle.png) and removed duplicate .jpeg/obsolete .svg files. - updated demo tapes' project accent in folio.projects.json to cobalt-indigo ( 3b5bdb) to harmonize with its new cassette icon. - extended scripts/sync.ts icon resolver to accept .png, .webp, .jpeg, .jpg, and .svg automatically in priority order.",
-      "commitsOnDate": 5,
+      "commitsOnDate": 6,
       "commits": [
         {
           "hash": "0275732",
@@ -621,6 +681,12 @@
           "timestamp": "2026-12-12T01:30:28+00:00",
           "timeLabel": "01:30",
           "subject": "Fix sticky anchor rail, add Builder's Clock, Origin Story sort & commit drawer — v0.3.0 [feat/telemetry]"
+        },
+        {
+          "hash": "9b25ae5",
+          "timestamp": "2026-12-12T01:39:40+00:00",
+          "timeLabel": "01:39",
+          "subject": "Launch Folio personal scientific coding journal — v1.0.0 [release/v1]"
         }
       ],
       "orderIndex": 3
@@ -644,7 +710,7 @@
       "bodyMarkdown": "A first draft that already looks good still has subtle edges that only surface when you put real reading, searching, and mobile thumb ergonomics under a microscope. **Folio v0.2.0** tightens the entire reading and filtering loop across URL persistence, search clarity, temporal orientation, dark-mode optical balance, and accessible telemetry—turning a strong prototype into an effortless daily reference.\n\n- ✨ **URL-Synced Slicing & Highlighted Search**: Active Project chips, Release Tiers, Activity Ribbon months, and search queries now sync live with the URL (`?project=...&tier=...&month=...&q=...`) so filtered views survive refreshes and share cleanly. Searching now highlights exact matches inline across titles and prose (automatically expanding folded matches) and offers smart zero-results recovery with clickable archive suggestions.\n- 🎨 **Month Chapter Dividers, Landmark Emphasis & Mobile Ergonomics**: Added quiet archival Month Chapter dividers between coding eras, earned Von Restorff tinting and headline scale for `Major` (`vX.0.0`) landmark releases, horizontal scroll-edge fades with `≥44px` touch hitboxes on mobile, system `prefers-color-scheme` dark-mode auto-detection, smooth `180ms` theme transitions, and calibrated dark-mode icon luminance.\n- ⚙️ **Accessible Telemetry & Modular Components**: Enhanced the Activity Ribbon with an inline per-project breakdown legend on hover/focus (so color is never the sole encoder), added an `aria-live=\"polite\"` filter count announcer, and split `FolioShell` into clean focused modules (`VolumeHeader`, `FilterBar`, `TimelineEntry`).",
       "wordCount": 211,
       "searchText": "folio v0.2.0 the craft & wayfinding polish pass a first draft that already looks good still has subtle edges that only surface when you put real reading, searching, and mobile thumb ergonomics under a microscope. folio v0.2.0 tightens the entire reading and filtering loop across url persistence, search clarity, temporal orientation, dark-mode optical balance, and accessible telemetry—turning a strong prototype into an effortless daily reference. - ✨ url-synced slicing & highlighted search : active project chips, release tiers, activity ribbon months, and search queries now sync live with the url (?project=...&tier=...&month=...&q=...) so filtered views survive refreshes and share cleanly. searching now highlights exact matches inline across titles and prose (automatically expanding folded matches) and offers smart zero-results recovery with clickable archive suggestions. - 🎨 month chapter dividers, landmark emphasis & mobile ergonomics : added quiet archival month chapter dividers between coding eras, earned von restorff tinting and headline scale for major (vx.0.0) landmark releases, horizontal scroll-edge fades with ≥44px touch hitboxes on mobile, system prefers-color-scheme dark-mode auto-detection, smooth 180ms theme transitions, and calibrated dark-mode icon luminance. - ⚙️ accessible telemetry & modular components : enhanced the activity ribbon with an inline per-project breakdown legend on hover/focus (so color is never the sole encoder), added an aria-live=\"polite\" filter count announcer, and split folioshell into clean focused modules (volumeheader, filterbar, timelineentry).",
-      "commitsOnDate": 5,
+      "commitsOnDate": 6,
       "commits": [
         {
           "hash": "0275732",
@@ -675,6 +741,12 @@
           "timestamp": "2026-12-12T01:30:28+00:00",
           "timeLabel": "01:30",
           "subject": "Fix sticky anchor rail, add Builder's Clock, Origin Story sort & commit drawer — v0.3.0 [feat/telemetry]"
+        },
+        {
+          "hash": "9b25ae5",
+          "timestamp": "2026-12-12T01:39:40+00:00",
+          "timeLabel": "01:39",
+          "subject": "Launch Folio personal scientific coding journal — v1.0.0 [release/v1]"
         }
       ],
       "orderIndex": 4
@@ -698,7 +770,7 @@
       "bodyMarkdown": "Every vibecoded app had its own rich dev diary, version milestones, and late-night build sprints—scattered across disconnected folders in `~/Documents/GitHub/`. **Folio** brings the entire body of work under one archival roof so you can trace every evolution chronologically, slice by project or release tier, and see the real rhythm of your coding eras from any device on Vercel.\n\n- ✨ **Local Sync → Static Manifest Pipeline**: Built `scripts/sync.ts` backed by `folio.projects.json` to auto-scan `~/Documents/GitHub/`, parse every Macha dev diary verbatim, infer approximate hands-on hours via Git commit-session clustering (`~est.`), and compile a zero-latency static `journal.json` ready for Vercel.\n- 🎨 **Scientific Journal × Droppy Architecture**: Combined Droppy's signature sticky-left anchor rail, morphing squircle app icons, and swipeable capsule filters with an archival editorial reading experience (Archival Paper light mode + Ink Folio dark mode, serif headings, and tabular monospace telemetry).\n- ⚙️ **Overview Telemetry & Specimen Index**: Added a Volume Ledger summary, clickable Project Specimen cards, and a multi-project Chronological Activity Ribbon to visualize coding eras at a glance.",
       "wordCount": 173,
       "searchText": "folio v0.1.0 the scientific coding journal foundation every vibecoded app had its own rich dev diary, version milestones, and late-night build sprints—scattered across disconnected folders in /documents/github/. folio brings the entire body of work under one archival roof so you can trace every evolution chronologically, slice by project or release tier, and see the real rhythm of your coding eras from any device on vercel. - ✨ local sync → static manifest pipeline : built scripts/sync.ts backed by folio.projects.json to auto-scan /documents/github/, parse every macha dev diary verbatim, infer approximate hands-on hours via git commit-session clustering ( est.), and compile a zero-latency static journal.json ready for vercel. - 🎨 scientific journal × droppy architecture : combined droppy's signature sticky-left anchor rail, morphing squircle app icons, and swipeable capsule filters with an archival editorial reading experience (archival paper light mode + ink folio dark mode, serif headings, and tabular monospace telemetry). - ⚙️ overview telemetry & specimen index : added a volume ledger summary, clickable project specimen cards, and a multi-project chronological activity ribbon to visualize coding eras at a glance.",
-      "commitsOnDate": 5,
+      "commitsOnDate": 6,
       "commits": [
         {
           "hash": "0275732",
@@ -729,6 +801,12 @@
           "timestamp": "2026-12-12T01:30:28+00:00",
           "timeLabel": "01:30",
           "subject": "Fix sticky anchor rail, add Builder's Clock, Origin Story sort & commit drawer — v0.3.0 [feat/telemetry]"
+        },
+        {
+          "hash": "9b25ae5",
+          "timestamp": "2026-12-12T01:39:40+00:00",
+          "timeLabel": "01:39",
+          "subject": "Launch Folio personal scientific coding journal — v1.0.0 [release/v1]"
         }
       ],
       "orderIndex": 5
@@ -1206,7 +1284,7 @@
       "orderIndex": 6
     },
     {
-      "id": "cinema-chronicle-2026-11-01-v0-4-0-beta-1",
+      "id": "cinema-chronicle-2026-11-01-v0-4-0-beta-2",
       "projectSlug": "cinema-chronicle",
       "projectName": "Cinema Chronicle",
       "projectAccent": "#9F1D35",
@@ -1233,10 +1311,10 @@
           "subject": "Implement Airbnb histogram scrubber and Unsplash sparklines — v0.4.0 BETA [ui,ux,mobbin]"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 2
     },
     {
-      "id": "cinema-chronicle-2026-10-30-v0-3-1-beta-2",
+      "id": "cinema-chronicle-2026-10-30-v0-3-1-beta-3",
       "projectSlug": "cinema-chronicle",
       "projectName": "Cinema Chronicle",
       "projectAccent": "#9F1D35",
@@ -1299,10 +1377,10 @@
           "subject": "Add Sanctuary quick jump, review expansion toggles and Vulnerability Milestones — v0.3.1 BETA [ui,ux,analytics]"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
-      "id": "cinema-chronicle-2026-10-30-v0-3-0-beta-3",
+      "id": "cinema-chronicle-2026-10-30-v0-3-0-beta-4",
       "projectSlug": "cinema-chronicle",
       "projectName": "Cinema Chronicle",
       "projectAccent": "#9F1D35",
@@ -1365,10 +1443,10 @@
           "subject": "Add Sanctuary quick jump, review expansion toggles and Vulnerability Milestones — v0.3.1 BETA [ui,ux,analytics]"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
-      "id": "cinema-chronicle-2026-10-30-v0-2-0-beta-4",
+      "id": "cinema-chronicle-2026-10-30-v0-2-0-beta-5",
       "projectSlug": "cinema-chronicle",
       "projectName": "Cinema Chronicle",
       "projectAccent": "#9F1D35",
@@ -1431,10 +1509,10 @@
           "subject": "Add Sanctuary quick jump, review expansion toggles and Vulnerability Milestones — v0.3.1 BETA [ui,ux,analytics]"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
-      "id": "cinema-chronicle-2026-10-30-v0-1-0-beta-5",
+      "id": "cinema-chronicle-2026-10-30-v0-1-0-beta-6",
       "projectSlug": "cinema-chronicle",
       "projectName": "Cinema Chronicle",
       "projectAccent": "#9F1D35",
@@ -1497,7 +1575,7 @@
           "subject": "Add Sanctuary quick jump, review expansion toggles and Vulnerability Milestones — v0.3.1 BETA [ui,ux,analytics]"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 6
     },
     {
       "id": "sonic-chronicle-2026-10-29-v0-2-1-beta-0",
