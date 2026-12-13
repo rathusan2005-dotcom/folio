@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-13T22:31:02.392Z",
+  "generatedAt": "2026-12-13T22:36:13.251Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 156,
-    "milestoneCount": 89,
+    "releaseCount": 159,
+    "milestoneCount": 92,
     "majorCount": 7,
-    "commitCount": 389,
+    "commitCount": 391,
     "activeDays": 28,
-    "sessionCount": 48,
-    "estimatedHours": 62,
+    "sessionCount": 49,
+    "estimatedHours": 62.3,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-13"
   },
@@ -40,18 +40,37 @@
       14,
       34,
       25,
-      35,
+      37,
       17
     ],
-    "peakHour": 2,
-    "peakHourCommits": 35,
+    "peakHour": 22,
+    "peakHourCommits": 37,
     "nightSharePct": 57,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 32219,
+    "totalDiaryWords": 32834,
     "averageEntryWords": 207
   },
   "projects": [
+    {
+      "slug": "folio",
+      "folderName": "folio",
+      "displayName": "Folio",
+      "tagline": "Centralized scientific journal & milestone archive across all vibecoded apps.",
+      "accent": "#1C4ED8",
+      "icon": "/icons/folio.png",
+      "latestVersion": "v1.0.0",
+      "latestDate": "2026-12-13",
+      "firstDate": "2026-12-12",
+      "releaseCount": 6,
+      "milestoneCount": 4,
+      "commitCount": 9,
+      "activeDays": 2,
+      "sessionCount": 2,
+      "estimatedHours": 3,
+      "hasGit": true,
+      "changelogPath": "folio/.agents/CHANGELOG.md"
+    },
     {
       "slug": "mac-health",
       "folderName": "mac-health",
@@ -59,15 +78,15 @@
       "tagline": "Calm native macOS SwiftUI system vitals, storage audit, and safe cleanup.",
       "accent": "#0F766E",
       "icon": "/icons/mac-health.png",
-      "latestVersion": "v1.0.0",
+      "latestVersion": "v1.1.0",
       "latestDate": "2026-12-13",
       "firstDate": "2026-12-11",
-      "releaseCount": 1,
-      "milestoneCount": 1,
-      "commitCount": 20,
+      "releaseCount": 4,
+      "milestoneCount": 4,
+      "commitCount": 21,
       "activeDays": 3,
       "sessionCount": 3,
-      "estimatedHours": 1.4,
+      "estimatedHours": 1.5,
       "hasGit": true,
       "changelogPath": "mac-health/.agents/CHANGELOG.md"
     },
@@ -89,25 +108,6 @@
       "estimatedHours": 3,
       "hasGit": true,
       "changelogPath": "cinema_chronicle/.agents/CHANGELOG.md"
-    },
-    {
-      "slug": "folio",
-      "folderName": "folio",
-      "displayName": "Folio",
-      "tagline": "Centralized scientific journal & milestone archive across all vibecoded apps.",
-      "accent": "#1C4ED8",
-      "icon": "/icons/folio.png",
-      "latestVersion": "v1.0.0",
-      "latestDate": "2026-12-12",
-      "firstDate": "2026-12-12",
-      "releaseCount": 6,
-      "milestoneCount": 4,
-      "commitCount": 8,
-      "activeDays": 1,
-      "sessionCount": 1,
-      "estimatedHours": 2.8,
-      "hasGit": true,
-      "changelogPath": "folio/.agents/CHANGELOG.md"
     },
     {
       "slug": "cadence",
@@ -338,26 +338,26 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 33,
-      "totalReleases": 11,
-      "totalEstimatedHours": 5.5,
+      "totalCommits": 35,
+      "totalReleases": 14,
+      "totalEstimatedHours": 5.8,
       "activeDays": 4,
       "projects": [
-        {
-          "projectSlug": "folio",
-          "projectName": "Folio",
-          "accent": "#1C4ED8",
-          "commits": 8,
-          "releases": 6,
-          "estimatedHours": 2.8
-        },
         {
           "projectSlug": "mac-health",
           "projectName": "Mac Health",
           "accent": "#0F766E",
-          "commits": 20,
-          "releases": 1,
-          "estimatedHours": 1.4
+          "commits": 21,
+          "releases": 4,
+          "estimatedHours": 1.5
+        },
+        {
+          "projectSlug": "folio",
+          "projectName": "Folio",
+          "accent": "#1C4ED8",
+          "commits": 9,
+          "releases": 6,
+          "estimatedHours": 3
         },
         {
           "projectSlug": "cinema-chronicle",
@@ -380,25 +380,25 @@
   ],
   "entries": [
     {
-      "id": "mac-health-2026-12-13-v1-0-0-0",
+      "id": "mac-health-2026-12-13-v1-1-0-0",
       "projectSlug": "mac-health",
       "projectName": "Mac Health",
       "projectAccent": "#0F766E",
       "projectIcon": "/icons/mac-health.png",
-      "version": "v1.0.0",
+      "version": "v1.1.0",
       "versionNumeric": [
         1,
-        0,
+        1,
         0
       ],
       "isBeta": false,
-      "tier": "major",
-      "title": "Native SwiftUI Dashboard, Space Map & Gemini Advisor",
+      "tier": "minor",
+      "title": "Space Map Attach-to-Advisor & Context Menus",
       "date": "2026-12-13",
-      "bodyMarkdown": "Running terminal health scripts works in a pinch, but keeping a Mac lean shouldn't mean memorizing CLI flags, guessing what mystery folders inside `~/Library` belong to, or squinting at raw terminal tables every time storage runs tight. Mac Health v1.0.0 brings the entire `mac-health` workflow into a calm, local-first native macOS SwiftUI desktop app (`~/Applications/Mac Health.app`) built around a strict 3-tier safety model, visual disk exploration, and a read-only Gemini Advisor powered by your existing Google AI Pro subscription.\n\nEvery destructive operation in Mac Health is gated by explicit user previews and a centralized `ProtectedVaultGuard` that mathematically locks personal vaults (`~/Library/Messages`, Minecraft/Terraria/GSE Saves, Voice Memos, and Adobe Shield) across Smart Clean, Space Map, Dusty Items, and Detective Mode. Whether you want a 10-second cache prune, a visual sunburst hunt through gigabytes of space, or a forensic explanation of an unfamiliar store folder with one-click approved cleanup commands, v1.0.0 puts the whole toolkit in one clean Dock window.\n\n- ✨ **Mole-Inspired Top Pastel Pill Shell**: Four color-accented tabs (**Overview** mint, **Space Map** lavender, **Smart Clean** sky, **Vault** rose) with adaptive frosted surfaces, live APFS storage ring, Memory & Swap pressure, Uptime/Battery/Adobe Shield status, and Top Memory Consumers.\n- ✨ **Interactive DaisyDisk-Style Space Map & Collector Bin**: Parallel native Swift scanner (`Home`, `/Applications`, `/Library`, plus custom folder picker) driving a 3-ring interactive sunburst, clickable breadcrumbs, ranked folder/file breakdown, drag-or-click Collector staging, and macOS Trash confirmation with automatic Finder Touch ID fallback for root-owned items.\n- ✨ **Gemini Advisor, Detective Mode & Guided Actions (`⌘J`)**: Slide-over drawer backed by the local `agy` CLI bridge behind a swappable `AdvisorProvider` protocol, with a **Fast / Deep** toggle, code-enforced Swift `PathDetective` forensic inspection (manifests, Spotlight dates, installed app & LaunchAgent matching, ecosystem store recognition), and clickable **Stage in Collector**, **Reveal in Finder**, and **Approve & Run Command** sheets with Verified Safe / Amber Review guardrails.\n- ✨ **Smart Clean & Dusty Apps Discovery**: Tier 1 Safe Clean (stale caches, APFS local snapshots, Finder Trash), Tier 2 Review (orphaned App Support, large installers), and **Dusty Apps & Stale Downloads** (`30d / 90d / 6m` threshold pill, no size minimum on Downloads) with Spotlight last-used tracking.\n- ⚙️ **Under the Hood**: Zero-dependency `MacHealthCore` Swift package (`ProtectedVaultGuard`, `DiskScanner`, `CollectorTrashService`, `DustyItemScanner`, `PathDetective`, `GuidedCommandValidator`, `GuidedCommandRunner`, `AgyCLIProvider`), 14 passing Swift Testing suites, `GLOSSARY.md` + ADRs, and automated `.app` bundling (`scripts/package-app.sh`).",
-      "wordCount": 398,
-      "searchText": "mac health v1.0.0 native swiftui dashboard, space map & gemini advisor running terminal health scripts works in a pinch, but keeping a mac lean shouldn't mean memorizing cli flags, guessing what mystery folders inside /library belong to, or squinting at raw terminal tables every time storage runs tight. mac health v1.0.0 brings the entire mac-health workflow into a calm, local-first native macos swiftui desktop app ( /applications/mac health.app) built around a strict 3-tier safety model, visual disk exploration, and a read-only gemini advisor powered by your existing google ai pro subscription. every destructive operation in mac health is gated by explicit user previews and a centralized protectedvaultguard that mathematically locks personal vaults ( /library/messages, minecraft/terraria/gse saves, voice memos, and adobe shield) across smart clean, space map, dusty items, and detective mode. whether you want a 10-second cache prune, a visual sunburst hunt through gigabytes of space, or a forensic explanation of an unfamiliar store folder with one-click approved cleanup commands, v1.0.0 puts the whole toolkit in one clean dock window. - ✨ mole-inspired top pastel pill shell : four color-accented tabs ( overview mint, space map lavender, smart clean sky, vault rose) with adaptive frosted surfaces, live apfs storage ring, memory & swap pressure, uptime/battery/adobe shield status, and top memory consumers. - ✨ interactive daisydisk-style space map & collector bin : parallel native swift scanner (home, /applications, /library, plus custom folder picker) driving a 3-ring interactive sunburst, clickable breadcrumbs, ranked folder/file breakdown, drag-or-click collector staging, and macos trash confirmation with automatic finder touch id fallback for root-owned items. - ✨ gemini advisor, detective mode & guided actions (⌘j) : slide-over drawer backed by the local agy cli bridge behind a swappable advisorprovider protocol, with a fast / deep toggle, code-enforced swift pathdetective forensic inspection (manifests, spotlight dates, installed app & launchagent matching, ecosystem store recognition), and clickable stage in collector , reveal in finder , and approve & run command sheets with verified safe / amber review guardrails. - ✨ smart clean & dusty apps discovery : tier 1 safe clean (stale caches, apfs local snapshots, finder trash), tier 2 review (orphaned app support, large installers), and dusty apps & stale downloads (30d / 90d / 6m threshold pill, no size minimum on downloads) with spotlight last-used tracking. - ⚙️ under the hood : zero-dependency machealthcore swift package (protectedvaultguard, diskscanner, collectortrashservice, dustyitemscanner, pathdetective, guidedcommandvalidator, guidedcommandrunner, agycliprovider), 14 passing swift testing suites, glossary.md + adrs, and automated .app bundling (scripts/package-app.sh).",
-      "commitsOnDate": 11,
+      "bodyMarkdown": "One-click Quick Ask (✨) is great when you just want a fast verdict on a mystery folder, but often you already know what you want to ask—like whether a 14 GB cache is tied to a specific project or if an old app left background daemons behind. Mac Health v1.1.0 adds direct **Attach to Advisor** controls across Space Map rows, Sunburst slices, and Dusty Apps so the Advisor drawer locks onto your exact file or folder in Detective Mode and focuses the prompt box for your own custom question.\n\n- ✨ **Attach to Advisor & Right-Click Context Menus**: Added dedicated `Attach to Advisor` (`+` bubble) buttons alongside 1-click Quick Ask (✨) on Space Map rows and Dusty items, plus right-click context menus on both **Sunburst slices** and **Space Map rows** (`Attach to Advisor`, `Quick Ask Advisor`, `Stage in Collector`, `Reveal in Finder`).\n- 🎨 **Smooth Chat Focus & Streaming Polish**: Attaching a folder automatically focuses the Advisor prompt box with a contextual placeholder (`Ask about <name>…`), hides partial `<guided` tags mid-stream, and auto-closes the Collector staged popover when emptied.\n- ⚙️ **Under the Hood**: Hardened `ConfirmationSheet` row identity and `.interactiveDismissDisabled` during active cleans, preserved failed Dusty selections on partial Trash errors, refreshed Space Map automatically after approved Guided Commands succeed, and replaced the hardcoded `\"Macintosh HD\"` label with the live macOS boot volume name.",
+      "wordCount": 228,
+      "searchText": "mac health v1.1.0 space map attach-to-advisor & context menus one-click quick ask (✨) is great when you just want a fast verdict on a mystery folder, but often you already know what you want to ask—like whether a 14 gb cache is tied to a specific project or if an old app left background daemons behind. mac health v1.1.0 adds direct attach to advisor controls across space map rows, sunburst slices, and dusty apps so the advisor drawer locks onto your exact file or folder in detective mode and focuses the prompt box for your own custom question. - ✨ attach to advisor & right-click context menus : added dedicated attach to advisor (+ bubble) buttons alongside 1-click quick ask (✨) on space map rows and dusty items, plus right-click context menus on both sunburst slices and space map rows (attach to advisor, quick ask advisor, stage in collector, reveal in finder). - 🎨 smooth chat focus & streaming polish : attaching a folder automatically focuses the advisor prompt box with a contextual placeholder (ask about <name …), hides partial <guided tags mid-stream, and auto-closes the collector staged popover when emptied. - ⚙️ under the hood : hardened confirmationsheet row identity and .interactivedismissdisabled during active cleans, preserved failed dusty selections on partial trash errors, refreshed space map automatically after approved guided commands succeed, and replaced the hardcoded \"macintosh hd\" label with the live macos boot volume name.",
+      "commitsOnDate": 12,
       "commits": [
         {
           "hash": "0b3f72a",
@@ -465,9 +465,111 @@
           "timestamp": "2026-12-13T22:30:51+00:00",
           "timeLabel": "22:30",
           "subject": "Integrate initial GitHub README — v1.0.0 [chore/git]"
+        },
+        {
+          "hash": "458f7e3",
+          "timestamp": "2026-12-13T22:36:10+00:00",
+          "timeLabel": "22:36",
+          "subject": "Add Space Map Attach-to-Advisor, context menus, and polish — v1.1.0 [feat/app]"
         }
       ],
       "orderIndex": 0
+    },
+    {
+      "id": "mac-health-2026-12-13-v1-0-0-1",
+      "projectSlug": "mac-health",
+      "projectName": "Mac Health",
+      "projectAccent": "#0F766E",
+      "projectIcon": "/icons/mac-health.png",
+      "version": "v1.0.0",
+      "versionNumeric": [
+        1,
+        0,
+        0
+      ],
+      "isBeta": false,
+      "tier": "major",
+      "title": "Native SwiftUI Dashboard, Space Map & Gemini Advisor",
+      "date": "2026-12-13",
+      "bodyMarkdown": "Running terminal health scripts works in a pinch, but keeping a Mac lean shouldn't mean memorizing CLI flags, guessing what mystery folders inside `~/Library` belong to, or squinting at raw terminal tables every time storage runs tight. Mac Health v1.0.0 brings the entire `mac-health` workflow into a calm, local-first native macOS SwiftUI desktop app (`~/Applications/Mac Health.app`) built around a strict 3-tier safety model, visual disk exploration, and a read-only Gemini Advisor powered by your existing Google AI Pro subscription.\n\nEvery destructive operation in Mac Health is gated by explicit user previews and a centralized `ProtectedVaultGuard` that mathematically locks personal vaults (`~/Library/Messages`, Minecraft/Terraria/GSE Saves, Voice Memos, and Adobe Shield) across Smart Clean, Space Map, Dusty Items, and Detective Mode. Whether you want a 10-second cache prune, a visual sunburst hunt through gigabytes of space, or a forensic explanation of an unfamiliar store folder with one-click approved cleanup commands, v1.0.0 puts the whole toolkit in one clean Dock window.\n\n- ✨ **Mole-Inspired Top Pastel Pill Shell**: Four color-accented tabs (**Overview** mint, **Space Map** lavender, **Smart Clean** sky, **Vault** rose) with adaptive frosted surfaces, live APFS storage ring, Memory & Swap pressure, Uptime/Battery/Adobe Shield status, and Top Memory Consumers.\n- ✨ **Interactive DaisyDisk-Style Space Map & Collector Bin**: Parallel native Swift scanner (`Home`, `/Applications`, `/Library`, plus custom folder picker) driving a 3-ring interactive sunburst, clickable breadcrumbs, ranked folder/file breakdown, drag-or-click Collector staging, and macOS Trash confirmation with automatic Finder Touch ID fallback for root-owned items.\n- ✨ **Gemini Advisor, Detective Mode & Guided Actions (`⌘J`)**: Slide-over drawer backed by the local `agy` CLI bridge behind a swappable `AdvisorProvider` protocol, with a **Fast / Deep** toggle, code-enforced Swift `PathDetective` forensic inspection (manifests, Spotlight dates, installed app & LaunchAgent matching, ecosystem store recognition), and clickable **Stage in Collector**, **Reveal in Finder**, and **Approve & Run Command** sheets with Verified Safe / Amber Review guardrails.\n- ✨ **Smart Clean & Dusty Apps Discovery**: Tier 1 Safe Clean (stale caches, APFS local snapshots, Finder Trash), Tier 2 Review (orphaned App Support, large installers), and **Dusty Apps & Stale Downloads** (`30d / 90d / 6m` threshold pill, no size minimum on Downloads) with Spotlight last-used tracking.\n- ⚙️ **Under the Hood**: Zero-dependency `MacHealthCore` Swift package (`ProtectedVaultGuard`, `DiskScanner`, `CollectorTrashService`, `DustyItemScanner`, `PathDetective`, `GuidedCommandValidator`, `GuidedCommandRunner`, `AgyCLIProvider`), 14 passing Swift Testing suites, `GLOSSARY.md` + ADRs, and automated `.app` bundling (`scripts/package-app.sh`).",
+      "wordCount": 398,
+      "searchText": "mac health v1.0.0 native swiftui dashboard, space map & gemini advisor running terminal health scripts works in a pinch, but keeping a mac lean shouldn't mean memorizing cli flags, guessing what mystery folders inside /library belong to, or squinting at raw terminal tables every time storage runs tight. mac health v1.0.0 brings the entire mac-health workflow into a calm, local-first native macos swiftui desktop app ( /applications/mac health.app) built around a strict 3-tier safety model, visual disk exploration, and a read-only gemini advisor powered by your existing google ai pro subscription. every destructive operation in mac health is gated by explicit user previews and a centralized protectedvaultguard that mathematically locks personal vaults ( /library/messages, minecraft/terraria/gse saves, voice memos, and adobe shield) across smart clean, space map, dusty items, and detective mode. whether you want a 10-second cache prune, a visual sunburst hunt through gigabytes of space, or a forensic explanation of an unfamiliar store folder with one-click approved cleanup commands, v1.0.0 puts the whole toolkit in one clean dock window. - ✨ mole-inspired top pastel pill shell : four color-accented tabs ( overview mint, space map lavender, smart clean sky, vault rose) with adaptive frosted surfaces, live apfs storage ring, memory & swap pressure, uptime/battery/adobe shield status, and top memory consumers. - ✨ interactive daisydisk-style space map & collector bin : parallel native swift scanner (home, /applications, /library, plus custom folder picker) driving a 3-ring interactive sunburst, clickable breadcrumbs, ranked folder/file breakdown, drag-or-click collector staging, and macos trash confirmation with automatic finder touch id fallback for root-owned items. - ✨ gemini advisor, detective mode & guided actions (⌘j) : slide-over drawer backed by the local agy cli bridge behind a swappable advisorprovider protocol, with a fast / deep toggle, code-enforced swift pathdetective forensic inspection (manifests, spotlight dates, installed app & launchagent matching, ecosystem store recognition), and clickable stage in collector , reveal in finder , and approve & run command sheets with verified safe / amber review guardrails. - ✨ smart clean & dusty apps discovery : tier 1 safe clean (stale caches, apfs local snapshots, finder trash), tier 2 review (orphaned app support, large installers), and dusty apps & stale downloads (30d / 90d / 6m threshold pill, no size minimum on downloads) with spotlight last-used tracking. - ⚙️ under the hood : zero-dependency machealthcore swift package (protectedvaultguard, diskscanner, collectortrashservice, dustyitemscanner, pathdetective, guidedcommandvalidator, guidedcommandrunner, agycliprovider), 14 passing swift testing suites, glossary.md + adrs, and automated .app bundling (scripts/package-app.sh).",
+      "commitsOnDate": 12,
+      "commits": [
+        {
+          "hash": "0b3f72a",
+          "timestamp": "2026-12-13T21:59:51+00:00",
+          "timeLabel": "21:59",
+          "subject": "Fix stuck Smart Clean sheet and record Advisor glossary and ADRs — v1.0.0 [fix/app]"
+        },
+        {
+          "hash": "e50387d",
+          "timestamp": "2026-12-13T22:00:30+00:00",
+          "timeLabel": "22:00",
+          "subject": "Add DustyItemScanner for unused apps and stale downloads — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "141e6e3",
+          "timestamp": "2026-12-13T22:01:17+00:00",
+          "timeLabel": "22:01",
+          "subject": "Add code-enforced PathDetective forensic inspector — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "f7ab7fb",
+          "timestamp": "2026-12-13T22:02:07+00:00",
+          "timeLabel": "22:02",
+          "subject": "Add GuidedActions validator, parser, and command runner — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "ad0f78d",
+          "timestamp": "2026-12-13T22:03:29+00:00",
+          "timeLabel": "22:03",
+          "subject": "Add AdvisorProvider and AgyCLIProvider NDJSON bridge — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "80c88b4",
+          "timestamp": "2026-12-13T22:03:57+00:00",
+          "timeLabel": "22:03",
+          "subject": "Add AdvisorViewModel, AdvisorDrawerView, and CommandApprovalSheet — v1.0.0 [feat/app]"
+        },
+        {
+          "hash": "8d3aa98",
+          "timestamp": "2026-12-13T22:04:59+00:00",
+          "timeLabel": "22:04",
+          "subject": "Wire Advisor drawer, contextual Ask buttons, and Dusty Apps UI — v1.0.0 [feat/app]"
+        },
+        {
+          "hash": "c8fea5a",
+          "timestamp": "2026-12-13T22:11:42+00:00",
+          "timeLabel": "22:11",
+          "subject": "Harden command validator, PathDetective vault gate, and process cancellation — v1.0.0 [fix/core-app]"
+        },
+        {
+          "hash": "d61fc99",
+          "timestamp": "2026-12-13T22:26:53+00:00",
+          "timeLabel": "22:26",
+          "subject": "Initial commit"
+        },
+        {
+          "hash": "f22ca82",
+          "timestamp": "2026-12-13T22:30:34+00:00",
+          "timeLabel": "22:30",
+          "subject": "Release Mac Health stable with Space Map and Gemini Advisor — v1.0.0 [release/app]"
+        },
+        {
+          "hash": "fac41fb",
+          "timestamp": "2026-12-13T22:30:51+00:00",
+          "timeLabel": "22:30",
+          "subject": "Integrate initial GitHub README — v1.0.0 [chore/git]"
+        },
+        {
+          "hash": "458f7e3",
+          "timestamp": "2026-12-13T22:36:10+00:00",
+          "timeLabel": "22:36",
+          "subject": "Add Space Map Attach-to-Advisor, context menus, and polish — v1.1.0 [feat/app]"
+        }
+      ],
+      "orderIndex": 1
     },
     {
       "id": "cinema-chronicle-2026-12-12-v2-0-0-0",
@@ -1062,6 +1164,108 @@
         }
       ],
       "orderIndex": 5
+    },
+    {
+      "id": "mac-health-2026-12-12-v1-0-0-beta-2-2",
+      "projectSlug": "mac-health",
+      "projectName": "Mac Health",
+      "projectAccent": "#0F766E",
+      "projectIcon": "/icons/mac-health.png",
+      "version": "v1.0.0 BETA 2",
+      "versionNumeric": [
+        1,
+        0,
+        0
+      ],
+      "isBeta": true,
+      "tier": "minor",
+      "title": "Mole Pastel Shell & DaisyDisk Space Map",
+      "date": "2026-12-12",
+      "bodyMarkdown": "The initial dashboard made system vitals and Tier 1–3 cleanup safe and visual, but it still felt like a dense vertical stack of developer cards—and it couldn't show *which* specific folders or bundles were actually eating gigabytes of disk space. Beta 2 reframed the app around Mole's clean, pastel-accented calmness and DaisyDisk's interactive visual storage breakdown, giving you a tactile way to drill into Home, `/Applications`, and `/Library` and stage clutter safely into a Trash-backed Collector.\n\n- ✨ **Interactive Space Map & Collector Bin**: Added a parallel native Swift `DiskScanner` (treating `.app`/bundles as opaque leaves and skipping symlinks), a 3-ring interactive `SunburstView` synced with a ranked folder list and clickable breadcrumbs, and a drag-or-click Collector Bin that moves staged items to macOS Trash (with an automatic Finder Touch ID fallback for root-owned items).\n- 🎨 **Mole-Inspired Top Pastel Pill Shell**: Replaced the single-scroll layout with a full-width canvas and four color-accented top tabs (**Overview** mint, **Space Map** lavender, **Smart Clean** sky, **Vault** rose) over subtle tab-tinted frosted surfaces.\n- ⚙️ **Under the Hood**: Introduced a centralized `ProtectedVaultGuard` enforcing hard locks across nested bundles, symlinks, and unreadable subdirectories, plus `DiskTreeMutator` for instant post-trash size recalculation and cached sunburst geometry for smooth hover performance.",
+      "wordCount": 206,
+      "searchText": "mac health v1.0.0 beta 2 mole pastel shell & daisydisk space map the initial dashboard made system vitals and tier 1–3 cleanup safe and visual, but it still felt like a dense vertical stack of developer cards—and it couldn't show which specific folders or bundles were actually eating gigabytes of disk space. beta 2 reframed the app around mole's clean, pastel-accented calmness and daisydisk's interactive visual storage breakdown, giving you a tactile way to drill into home, /applications, and /library and stage clutter safely into a trash-backed collector. - ✨ interactive space map & collector bin : added a parallel native swift diskscanner (treating .app/bundles as opaque leaves and skipping symlinks), a 3-ring interactive sunburstview synced with a ranked folder list and clickable breadcrumbs, and a drag-or-click collector bin that moves staged items to macos trash (with an automatic finder touch id fallback for root-owned items). - 🎨 mole-inspired top pastel pill shell : replaced the single-scroll layout with a full-width canvas and four color-accented top tabs ( overview mint, space map lavender, smart clean sky, vault rose) over subtle tab-tinted frosted surfaces. - ⚙️ under the hood : introduced a centralized protectedvaultguard enforcing hard locks across nested bundles, symlinks, and unreadable subdirectories, plus disktreemutator for instant post-trash size recalculation and cached sunburst geometry for smooth hover performance.",
+      "commitsOnDate": 8,
+      "commits": [
+        {
+          "hash": "81f0752",
+          "timestamp": "2026-12-12T01:31:18+00:00",
+          "timeLabel": "01:31",
+          "subject": "Add ProtectedVaultGuard vault lock engine — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "4592308",
+          "timestamp": "2026-12-12T01:31:45+00:00",
+          "timeLabel": "01:31",
+          "subject": "Add DiskNode model and DiskTreeMutator pruning — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "de4c727",
+          "timestamp": "2026-12-12T01:32:24+00:00",
+          "timeLabel": "01:32",
+          "subject": "Add parallel native Swift DiskScanner — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "a7978e0",
+          "timestamp": "2026-12-12T01:33:04+00:00",
+          "timeLabel": "01:33",
+          "subject": "Add CollectorTrashService with Finder admin fallback — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "059f92b",
+          "timestamp": "2026-12-12T01:34:08+00:00",
+          "timeLabel": "01:34",
+          "subject": "Add Mole-inspired pastel pill navigation and tab shell — v1.0.0 [ui/app]"
+        },
+        {
+          "hash": "437c71c",
+          "timestamp": "2026-12-12T01:34:50+00:00",
+          "timeLabel": "01:34",
+          "subject": "Add SpaceMapViewModel and interactive SunburstView — v1.0.0 [feat/app]"
+        },
+        {
+          "hash": "55899d8",
+          "timestamp": "2026-12-12T01:35:23+00:00",
+          "timeLabel": "01:35",
+          "subject": "Add SpaceMapView, Collector Bin, and Finder trash packaging — v1.0.0 [feat/app]"
+        },
+        {
+          "hash": "416e154",
+          "timestamp": "2026-12-12T01:40:49+00:00",
+          "timeLabel": "01:40",
+          "subject": "Harden vault bundle check, sunburst caching, and scan race — v1.0.0 [fix/core-app]"
+        }
+      ],
+      "orderIndex": 2
+    },
+    {
+      "id": "mac-health-2026-12-11-v1-0-0-beta-1-3",
+      "projectSlug": "mac-health",
+      "projectName": "Mac Health",
+      "projectAccent": "#0F766E",
+      "projectIcon": "/icons/mac-health.png",
+      "version": "v1.0.0 BETA 1",
+      "versionNumeric": [
+        1,
+        0,
+        0
+      ],
+      "isBeta": true,
+      "tier": "minor",
+      "title": "Initial Native SwiftUI App from CLI Skill",
+      "date": "2026-12-11",
+      "bodyMarkdown": "Running macOS maintenance through a terminal script is fast, but checking APFS snapshots, swap pressure, and stale caches shouldn't require remembering CLI flags or eyeballing raw terminal output every time your Mac feels sluggish. Beta 1 transformed the `mac-health` Python CLI skill into a dedicated, local-first native SwiftUI Dock app (`~/Applications/Mac Health.app`) with mandatory dry-run confirmation sheets before any file is touched.\n\n- ✨ **Live System Vitals & 3-Tier Cleanup**: Built the core vitals row (APFS storage ring gauge, Memory & Swap card, Uptime/Battery/Adobe Shield status, and Top Memory Consumers), Tier 1 Safe Clean (stale caches, APFS local snapshots, Finder Trash), Tier 2 Review (orphaned Application Support and large Downloads checkboxes), and a read-only Tier 3 Protected Vault card (`iMessage`, Game Saves, Voice Memos, Adobe Shield).\n- 🎨 **Native macOS Dashboard**: Shipped a clean hidden-titlebar SwiftUI window with frosted glass cards and explicit preview/confirmation sheets for every cleanup action.\n- ⚙️ **Under the Hood**: Decoupled `MacHealthCore` (`Codable` audit models, APFS/uptime/swap parsers, async `MacHealthRunner`), added Swift Testing coverage (`MacHealthCoreTests`), and wired `scripts/package-app.sh` to build and sign `~/Applications/Mac Health.app`.",
+      "wordCount": 181,
+      "searchText": "mac health v1.0.0 beta 1 initial native swiftui app from cli skill running macos maintenance through a terminal script is fast, but checking apfs snapshots, swap pressure, and stale caches shouldn't require remembering cli flags or eyeballing raw terminal output every time your mac feels sluggish. beta 1 transformed the mac-health python cli skill into a dedicated, local-first native swiftui dock app ( /applications/mac health.app) with mandatory dry-run confirmation sheets before any file is touched. - ✨ live system vitals & 3-tier cleanup : built the core vitals row (apfs storage ring gauge, memory & swap card, uptime/battery/adobe shield status, and top memory consumers), tier 1 safe clean (stale caches, apfs local snapshots, finder trash), tier 2 review (orphaned application support and large downloads checkboxes), and a read-only tier 3 protected vault card (imessage, game saves, voice memos, adobe shield). - 🎨 native macos dashboard : shipped a clean hidden-titlebar swiftui window with frosted glass cards and explicit preview/confirmation sheets for every cleanup action. - ⚙️ under the hood : decoupled machealthcore (codable audit models, apfs/uptime/swap parsers, async machealthrunner), added swift testing coverage (machealthcoretests), and wired scripts/package-app.sh to build and sign /applications/mac health.app.",
+      "commitsOnDate": 1,
+      "commits": [
+        {
+          "hash": "877fe03",
+          "timestamp": "2026-12-11T23:35:37+00:00",
+          "timeLabel": "23:35",
+          "subject": "feat: initial Mac Health native SwiftUI app"
+        }
+      ],
+      "orderIndex": 3
     },
     {
       "id": "cadence-2026-12-06-v0-1-0-beta-6",
