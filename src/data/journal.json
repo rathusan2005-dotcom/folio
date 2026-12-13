@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T02:40:05.777Z",
+  "generatedAt": "2026-12-13T22:31:02.392Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
@@ -9,18 +9,18 @@
     "releaseCount": 156,
     "milestoneCount": 89,
     "majorCount": 7,
-    "commitCount": 377,
-    "activeDays": 27,
-    "sessionCount": 47,
-    "estimatedHours": 60.8,
+    "commitCount": 389,
+    "activeDays": 28,
+    "sessionCount": 48,
+    "estimatedHours": 62,
     "earliestDate": "2026-07-25",
-    "latestDate": "2026-12-12"
+    "latestDate": "2026-12-13"
   },
   "buildersClock": {
     "hourlyCommits": [
       34,
       33,
-      34,
+      35,
       13,
       29,
       18,
@@ -39,19 +39,38 @@
       4,
       14,
       34,
-      24,
       25,
+      35,
       17
     ],
-    "peakHour": 0,
-    "peakHourCommits": 34,
-    "nightSharePct": 55,
+    "peakHour": 2,
+    "peakHourCommits": 35,
+    "nightSharePct": 57,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 32029,
-    "averageEntryWords": 205
+    "totalDiaryWords": 32219,
+    "averageEntryWords": 207
   },
   "projects": [
+    {
+      "slug": "mac-health",
+      "folderName": "mac-health",
+      "displayName": "Mac Health",
+      "tagline": "Calm native macOS SwiftUI system vitals, storage audit, and safe cleanup.",
+      "accent": "#0F766E",
+      "icon": "/icons/mac-health.png",
+      "latestVersion": "v1.0.0",
+      "latestDate": "2026-12-13",
+      "firstDate": "2026-12-11",
+      "releaseCount": 1,
+      "milestoneCount": 1,
+      "commitCount": 20,
+      "activeDays": 3,
+      "sessionCount": 3,
+      "estimatedHours": 1.4,
+      "hasGit": true,
+      "changelogPath": "mac-health/.agents/CHANGELOG.md"
+    },
     {
       "slug": "cinema-chronicle",
       "folderName": "cinema_chronicle",
@@ -83,31 +102,12 @@
       "firstDate": "2026-12-12",
       "releaseCount": 6,
       "milestoneCount": 4,
-      "commitCount": 7,
+      "commitCount": 8,
       "activeDays": 1,
       "sessionCount": 1,
-      "estimatedHours": 2.3,
+      "estimatedHours": 2.8,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
-    },
-    {
-      "slug": "mac-health",
-      "folderName": "mac-health",
-      "displayName": "Mac Health",
-      "tagline": "Calm native macOS SwiftUI system vitals, storage audit, and safe cleanup.",
-      "accent": "#0F766E",
-      "icon": "/icons/mac-health.png",
-      "latestVersion": "v1.0.0",
-      "latestDate": "2026-12-12",
-      "firstDate": "2026-12-11",
-      "releaseCount": 1,
-      "milestoneCount": 1,
-      "commitCount": 9,
-      "activeDays": 2,
-      "sessionCount": 2,
-      "estimatedHours": 0.7,
-      "hasGit": true,
-      "changelogPath": "mac-health/.agents/CHANGELOG.md"
     },
     {
       "slug": "cadence",
@@ -338,18 +338,26 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 21,
+      "totalCommits": 33,
       "totalReleases": 11,
-      "totalEstimatedHours": 4.3,
-      "activeDays": 3,
+      "totalEstimatedHours": 5.5,
+      "activeDays": 4,
       "projects": [
         {
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 7,
+          "commits": 8,
           "releases": 6,
-          "estimatedHours": 2.3
+          "estimatedHours": 2.8
+        },
+        {
+          "projectSlug": "mac-health",
+          "projectName": "Mac Health",
+          "accent": "#0F766E",
+          "commits": 20,
+          "releases": 1,
+          "estimatedHours": 1.4
         },
         {
           "projectSlug": "cinema-chronicle",
@@ -358,14 +366,6 @@
           "commits": 5,
           "releases": 3,
           "estimatedHours": 1.3
-        },
-        {
-          "projectSlug": "mac-health",
-          "projectName": "Mac Health",
-          "accent": "#0F766E",
-          "commits": 9,
-          "releases": 1,
-          "estimatedHours": 0.7
         },
         {
           "projectSlug": "cadence",
@@ -379,6 +379,96 @@
     }
   ],
   "entries": [
+    {
+      "id": "mac-health-2026-12-13-v1-0-0-0",
+      "projectSlug": "mac-health",
+      "projectName": "Mac Health",
+      "projectAccent": "#0F766E",
+      "projectIcon": "/icons/mac-health.png",
+      "version": "v1.0.0",
+      "versionNumeric": [
+        1,
+        0,
+        0
+      ],
+      "isBeta": false,
+      "tier": "major",
+      "title": "Native SwiftUI Dashboard, Space Map & Gemini Advisor",
+      "date": "2026-12-13",
+      "bodyMarkdown": "Running terminal health scripts works in a pinch, but keeping a Mac lean shouldn't mean memorizing CLI flags, guessing what mystery folders inside `~/Library` belong to, or squinting at raw terminal tables every time storage runs tight. Mac Health v1.0.0 brings the entire `mac-health` workflow into a calm, local-first native macOS SwiftUI desktop app (`~/Applications/Mac Health.app`) built around a strict 3-tier safety model, visual disk exploration, and a read-only Gemini Advisor powered by your existing Google AI Pro subscription.\n\nEvery destructive operation in Mac Health is gated by explicit user previews and a centralized `ProtectedVaultGuard` that mathematically locks personal vaults (`~/Library/Messages`, Minecraft/Terraria/GSE Saves, Voice Memos, and Adobe Shield) across Smart Clean, Space Map, Dusty Items, and Detective Mode. Whether you want a 10-second cache prune, a visual sunburst hunt through gigabytes of space, or a forensic explanation of an unfamiliar store folder with one-click approved cleanup commands, v1.0.0 puts the whole toolkit in one clean Dock window.\n\n- ✨ **Mole-Inspired Top Pastel Pill Shell**: Four color-accented tabs (**Overview** mint, **Space Map** lavender, **Smart Clean** sky, **Vault** rose) with adaptive frosted surfaces, live APFS storage ring, Memory & Swap pressure, Uptime/Battery/Adobe Shield status, and Top Memory Consumers.\n- ✨ **Interactive DaisyDisk-Style Space Map & Collector Bin**: Parallel native Swift scanner (`Home`, `/Applications`, `/Library`, plus custom folder picker) driving a 3-ring interactive sunburst, clickable breadcrumbs, ranked folder/file breakdown, drag-or-click Collector staging, and macOS Trash confirmation with automatic Finder Touch ID fallback for root-owned items.\n- ✨ **Gemini Advisor, Detective Mode & Guided Actions (`⌘J`)**: Slide-over drawer backed by the local `agy` CLI bridge behind a swappable `AdvisorProvider` protocol, with a **Fast / Deep** toggle, code-enforced Swift `PathDetective` forensic inspection (manifests, Spotlight dates, installed app & LaunchAgent matching, ecosystem store recognition), and clickable **Stage in Collector**, **Reveal in Finder**, and **Approve & Run Command** sheets with Verified Safe / Amber Review guardrails.\n- ✨ **Smart Clean & Dusty Apps Discovery**: Tier 1 Safe Clean (stale caches, APFS local snapshots, Finder Trash), Tier 2 Review (orphaned App Support, large installers), and **Dusty Apps & Stale Downloads** (`30d / 90d / 6m` threshold pill, no size minimum on Downloads) with Spotlight last-used tracking.\n- ⚙️ **Under the Hood**: Zero-dependency `MacHealthCore` Swift package (`ProtectedVaultGuard`, `DiskScanner`, `CollectorTrashService`, `DustyItemScanner`, `PathDetective`, `GuidedCommandValidator`, `GuidedCommandRunner`, `AgyCLIProvider`), 14 passing Swift Testing suites, `GLOSSARY.md` + ADRs, and automated `.app` bundling (`scripts/package-app.sh`).",
+      "wordCount": 398,
+      "searchText": "mac health v1.0.0 native swiftui dashboard, space map & gemini advisor running terminal health scripts works in a pinch, but keeping a mac lean shouldn't mean memorizing cli flags, guessing what mystery folders inside /library belong to, or squinting at raw terminal tables every time storage runs tight. mac health v1.0.0 brings the entire mac-health workflow into a calm, local-first native macos swiftui desktop app ( /applications/mac health.app) built around a strict 3-tier safety model, visual disk exploration, and a read-only gemini advisor powered by your existing google ai pro subscription. every destructive operation in mac health is gated by explicit user previews and a centralized protectedvaultguard that mathematically locks personal vaults ( /library/messages, minecraft/terraria/gse saves, voice memos, and adobe shield) across smart clean, space map, dusty items, and detective mode. whether you want a 10-second cache prune, a visual sunburst hunt through gigabytes of space, or a forensic explanation of an unfamiliar store folder with one-click approved cleanup commands, v1.0.0 puts the whole toolkit in one clean dock window. - ✨ mole-inspired top pastel pill shell : four color-accented tabs ( overview mint, space map lavender, smart clean sky, vault rose) with adaptive frosted surfaces, live apfs storage ring, memory & swap pressure, uptime/battery/adobe shield status, and top memory consumers. - ✨ interactive daisydisk-style space map & collector bin : parallel native swift scanner (home, /applications, /library, plus custom folder picker) driving a 3-ring interactive sunburst, clickable breadcrumbs, ranked folder/file breakdown, drag-or-click collector staging, and macos trash confirmation with automatic finder touch id fallback for root-owned items. - ✨ gemini advisor, detective mode & guided actions (⌘j) : slide-over drawer backed by the local agy cli bridge behind a swappable advisorprovider protocol, with a fast / deep toggle, code-enforced swift pathdetective forensic inspection (manifests, spotlight dates, installed app & launchagent matching, ecosystem store recognition), and clickable stage in collector , reveal in finder , and approve & run command sheets with verified safe / amber review guardrails. - ✨ smart clean & dusty apps discovery : tier 1 safe clean (stale caches, apfs local snapshots, finder trash), tier 2 review (orphaned app support, large installers), and dusty apps & stale downloads (30d / 90d / 6m threshold pill, no size minimum on downloads) with spotlight last-used tracking. - ⚙️ under the hood : zero-dependency machealthcore swift package (protectedvaultguard, diskscanner, collectortrashservice, dustyitemscanner, pathdetective, guidedcommandvalidator, guidedcommandrunner, agycliprovider), 14 passing swift testing suites, glossary.md + adrs, and automated .app bundling (scripts/package-app.sh).",
+      "commitsOnDate": 11,
+      "commits": [
+        {
+          "hash": "0b3f72a",
+          "timestamp": "2026-12-13T21:59:51+00:00",
+          "timeLabel": "21:59",
+          "subject": "Fix stuck Smart Clean sheet and record Advisor glossary and ADRs — v1.0.0 [fix/app]"
+        },
+        {
+          "hash": "e50387d",
+          "timestamp": "2026-12-13T22:00:30+00:00",
+          "timeLabel": "22:00",
+          "subject": "Add DustyItemScanner for unused apps and stale downloads — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "141e6e3",
+          "timestamp": "2026-12-13T22:01:17+00:00",
+          "timeLabel": "22:01",
+          "subject": "Add code-enforced PathDetective forensic inspector — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "f7ab7fb",
+          "timestamp": "2026-12-13T22:02:07+00:00",
+          "timeLabel": "22:02",
+          "subject": "Add GuidedActions validator, parser, and command runner — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "ad0f78d",
+          "timestamp": "2026-12-13T22:03:29+00:00",
+          "timeLabel": "22:03",
+          "subject": "Add AdvisorProvider and AgyCLIProvider NDJSON bridge — v1.0.0 [feat/core]"
+        },
+        {
+          "hash": "80c88b4",
+          "timestamp": "2026-12-13T22:03:57+00:00",
+          "timeLabel": "22:03",
+          "subject": "Add AdvisorViewModel, AdvisorDrawerView, and CommandApprovalSheet — v1.0.0 [feat/app]"
+        },
+        {
+          "hash": "8d3aa98",
+          "timestamp": "2026-12-13T22:04:59+00:00",
+          "timeLabel": "22:04",
+          "subject": "Wire Advisor drawer, contextual Ask buttons, and Dusty Apps UI — v1.0.0 [feat/app]"
+        },
+        {
+          "hash": "c8fea5a",
+          "timestamp": "2026-12-13T22:11:42+00:00",
+          "timeLabel": "22:11",
+          "subject": "Harden command validator, PathDetective vault gate, and process cancellation — v1.0.0 [fix/core-app]"
+        },
+        {
+          "hash": "d61fc99",
+          "timestamp": "2026-12-13T22:26:53+00:00",
+          "timeLabel": "22:26",
+          "subject": "Initial commit"
+        },
+        {
+          "hash": "f22ca82",
+          "timestamp": "2026-12-13T22:30:34+00:00",
+          "timeLabel": "22:30",
+          "subject": "Release Mac Health stable with Space Map and Gemini Advisor — v1.0.0 [release/app]"
+        },
+        {
+          "hash": "fac41fb",
+          "timestamp": "2026-12-13T22:30:51+00:00",
+          "timeLabel": "22:30",
+          "subject": "Integrate initial GitHub README — v1.0.0 [chore/git]"
+        }
+      ],
+      "orderIndex": 0
+    },
     {
       "id": "cinema-chronicle-2026-12-12-v2-0-0-0",
       "projectSlug": "cinema-chronicle",
@@ -560,7 +650,7 @@
       "bodyMarkdown": "Every independent builder eventually hits the same quiet problem: your best creative sprints, late-night breakthroughs, and heartfelt dev-diary reflections end up trapped inside separate folders across your hard drive. Months of work—hundreds of commits, tens of thousands of words of prose, and eight distinct apps spanning habits, cinema, music archaeology, shift recovery, and macOS utilities—lived as isolated islands.\n\n**Folio v1.0.0** brings the entire body of work together into one permanent, cross-device scientific coding journal published live on Vercel. Inspired by the calm architectural clarity of Droppy's sticky-rail changelog and the archival gravitas of a bound scientific monograph, Folio turns raw `.agents/CHANGELOG.md` diaries and Git histories into a single living **Volume** you can browse, filter, search, and share from your Mac or iPhone at any moment.\n\nFrom the first `/grill-with-docs` session (`GLOSSARY.md` + `ADR-0001`) through our multi-skill craft polish pass and bespoke 512px Nano Banana 3 icon collection, every detail was engineered to respect the prose first. Nothing is fabricated, nothing is bloated, and every new release shipped in any sibling app automatically flows into the Volume via our workspace-wide Machi sync rule (`npm run publish:journal`).\n\n#### 🌟 Flagship v1.0.0 Capabilities\n\n- ✨ **Unified Local Sync → Static Vercel Pipeline (`scripts/sync.ts`)**: Auto-discovers personal repos across `~/Documents/GitHub/`, respects `folio.projects.json` exclusions and display overrides, preserves Macha dev-diary markdown verbatim, resolves Beta → Stable graduation sorting cleanly, and compiles a zero-latency static `journal.json` manifest ready for Vercel.\n- 🎨 **Scientific Journal × Droppy Sticky-Rail Architecture**: Pairs Archival Paper (light) and Ink Folio (dark, auto-detected via `prefers-color-scheme`) themes with `Source Serif 4`, `Geist`, and `JetBrains Mono` tabular telemetry, Month Chapter dividers, earned Von Restorff emphasis for `Major` landmark releases, and a true sticky left anchor rail pinning each entry's date, title, version, and bespoke squircle emblem.\n- 📊 **Overview Telemetry Dossier**: Opens with a hairline Volume Ledger, an interactive multi-month **Activity Ribbon** with inline per-project breakdowns, clickable **Project Specimens** for all 8 apps, and the **Builder's Clock** revealing your 24-hour circadian commit rhythm, night-owl share, longest streak, and 30,000+ diary words.\n- 🔎 **URL-Synced Slicing, Highlighted Search & Raw Lab Logs**: Filter by multi-select Projects, Release Tiers (`All / Milestones / Major / Beta / Patches`), Activity Ribbon months, `Newest` ↔ `Origin Story` reading order, or live full-text search with inline `<mark>` highlights, smart zero-results suggestions, and collapsible per-entry Raw Commit Drawers.",
       "wordCount": 390,
       "searchText": "folio v1.0.0 the complete coding volume goes live every independent builder eventually hits the same quiet problem: your best creative sprints, late-night breakthroughs, and heartfelt dev-diary reflections end up trapped inside separate folders across your hard drive. months of work—hundreds of commits, tens of thousands of words of prose, and eight distinct apps spanning habits, cinema, music archaeology, shift recovery, and macos utilities—lived as isolated islands. folio v1.0.0 brings the entire body of work together into one permanent, cross-device scientific coding journal published live on vercel. inspired by the calm architectural clarity of droppy's sticky-rail changelog and the archival gravitas of a bound scientific monograph, folio turns raw .agents/changelog.md diaries and git histories into a single living volume you can browse, filter, search, and share from your mac or iphone at any moment. from the first /grill-with-docs session (glossary.md + adr-0001) through our multi-skill craft polish pass and bespoke 512px nano banana 3 icon collection, every detail was engineered to respect the prose first. nothing is fabricated, nothing is bloated, and every new release shipped in any sibling app automatically flows into the volume via our workspace-wide machi sync rule (npm run publish:journal). 🌟 flagship v1.0.0 capabilities - ✨ unified local sync → static vercel pipeline (scripts/sync.ts) : auto-discovers personal repos across /documents/github/, respects folio.projects.json exclusions and display overrides, preserves macha dev-diary markdown verbatim, resolves beta → stable graduation sorting cleanly, and compiles a zero-latency static journal.json manifest ready for vercel. - 🎨 scientific journal × droppy sticky-rail architecture : pairs archival paper (light) and ink folio (dark, auto-detected via prefers-color-scheme) themes with source serif 4, geist, and jetbrains mono tabular telemetry, month chapter dividers, earned von restorff emphasis for major landmark releases, and a true sticky left anchor rail pinning each entry's date, title, version, and bespoke squircle emblem. - 📊 overview telemetry dossier : opens with a hairline volume ledger, an interactive multi-month activity ribbon with inline per-project breakdowns, clickable project specimens for all 8 apps, and the builder's clock revealing your 24-hour circadian commit rhythm, night-owl share, longest streak, and 30,000+ diary words. - 🔎 url-synced slicing, highlighted search & raw lab logs : filter by multi-select projects, release tiers (all / milestones / major / beta / patches), activity ribbon months, newest ↔ origin story reading order, or live full-text search with inline <mark highlights, smart zero-results suggestions, and collapsible per-entry raw commit drawers.",
-      "commitsOnDate": 7,
+      "commitsOnDate": 8,
       "commits": [
         {
           "hash": "0275732",
@@ -602,6 +692,12 @@
           "hash": "21b420a",
           "timestamp": "2026-12-12T02:14:58+00:00",
           "timeLabel": "02:14",
+          "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
+        },
+        {
+          "hash": "bea8046",
+          "timestamp": "2026-12-12T02:40:05+00:00",
+          "timeLabel": "02:40",
           "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
         }
       ],
@@ -626,7 +722,7 @@
       "bodyMarkdown": "A scientific journal shouldn't just list what you built—it should reveal *how* and *when* you build, keep you effortlessly oriented while reading long dev-diary essays, and let you inspect the raw engineering evidence right beneath the narrative. **Folio v0.3.0** unlocks true sticky scrolling on the left metadata rail, introduces the **Builder's Clock** circadian commit specimen, adds an **Origin Story** chronological flip, and embeds collapsible **Raw Commit Logs** directly inside each entry.\n\n- ✨ **True Sticky Anchor Rail**: Replaced root `overflow-x: hidden` with `overflow-x: clip` and removed `content-visibility` layout containment on timeline articles so the left-hand date, title, version, and squircle emblem smoothly pin below the filter bar while scrolling through long entries.\n- 🎨 **The Builder's Clock & Prose Telemetry**: Added a 24-hour Git commit pulse spectrum (`00h–23h`) in the Overview Dossier highlighting peak coding hour (`12:00 AM`), late-night vibecoding share (`53%` between `21:00–05:00`), longest consecutive build streak, and total dev-diary word count (`30,000+` words).\n- ⚙️ **Origin Story Sort & Raw Lab Data Commit Drawer**: Added a URL-synced `Newest` ↔ `Origin Story` reading-order toggle (`?sort=oldest`) to read any project from `v0.1.0` forward like a book, plus a quiet collapsible `N commits` drawer in each entry footer exposing exact commit timestamps, short hashes, and subjects.",
       "wordCount": 208,
       "searchText": "folio v0.3.0 sticky anchor rail fix, builder's clock, origin story & raw commit logs a scientific journal shouldn't just list what you built—it should reveal how and when you build, keep you effortlessly oriented while reading long dev-diary essays, and let you inspect the raw engineering evidence right beneath the narrative. folio v0.3.0 unlocks true sticky scrolling on the left metadata rail, introduces the builder's clock circadian commit specimen, adds an origin story chronological flip, and embeds collapsible raw commit logs directly inside each entry. - ✨ true sticky anchor rail : replaced root overflow-x: hidden with overflow-x: clip and removed content-visibility layout containment on timeline articles so the left-hand date, title, version, and squircle emblem smoothly pin below the filter bar while scrolling through long entries. - 🎨 the builder's clock & prose telemetry : added a 24-hour git commit pulse spectrum (00h–23h) in the overview dossier highlighting peak coding hour (12:00 am), late-night vibecoding share (53% between 21:00–05:00), longest consecutive build streak, and total dev-diary word count (30,000+ words). - ⚙️ origin story sort & raw lab data commit drawer : added a url-synced newest ↔ origin story reading-order toggle (?sort=oldest) to read any project from v0.1.0 forward like a book, plus a quiet collapsible n commits drawer in each entry footer exposing exact commit timestamps, short hashes, and subjects.",
-      "commitsOnDate": 7,
+      "commitsOnDate": 8,
       "commits": [
         {
           "hash": "0275732",
@@ -668,6 +764,12 @@
           "hash": "21b420a",
           "timestamp": "2026-12-12T02:14:58+00:00",
           "timeLabel": "02:14",
+          "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
+        },
+        {
+          "hash": "bea8046",
+          "timestamp": "2026-12-12T02:40:05+00:00",
+          "timeLabel": "02:40",
           "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
         }
       ],
@@ -692,7 +794,7 @@
       "bodyMarkdown": "- Converted the final two 2048×2048 Nano Banana 3 renders (`mac-health.jpeg` and `shirttracker.jpeg`) into uniform 512×512 PNG icons (`mac-health.png`, `shirttracker.png`) and removed the remaining `.jpeg`/`.svg` fallback files.\n- Re-synced `src/data/journal.json` so all 8 tracked projects now ship cohesive 512×512 PNG squircle emblems across the Specimen Ledger, filter chips, and sticky timeline rail.",
       "wordCount": 52,
       "searchText": "folio v0.2.2 complete 8-app nano banana 3 icon collection - converted the final two 2048×2048 nano banana 3 renders (mac-health.jpeg and shirttracker.jpeg) into uniform 512×512 png icons (mac-health.png, shirttracker.png) and removed the remaining .jpeg/.svg fallback files. - re-synced src/data/journal.json so all 8 tracked projects now ship cohesive 512×512 png squircle emblems across the specimen ledger, filter chips, and sticky timeline rail.",
-      "commitsOnDate": 7,
+      "commitsOnDate": 8,
       "commits": [
         {
           "hash": "0275732",
@@ -734,6 +836,12 @@
           "hash": "21b420a",
           "timestamp": "2026-12-12T02:14:58+00:00",
           "timeLabel": "02:14",
+          "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
+        },
+        {
+          "hash": "bea8046",
+          "timestamp": "2026-12-12T02:40:05+00:00",
+          "timeLabel": "02:40",
           "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
         }
       ],
@@ -758,7 +866,7 @@
       "bodyMarkdown": "- Converted newly added 2048×2048 Nano Banana 3 icon renders (`cadence.jpeg`, `cinema-chronicle.jpeg`, `demo-tapes.jpeg`, `sonic-chronicle.jpeg`) into uniform 512×512 PNG assets mapped to canonical project slugs (`cadence.png`, `cinema-chronicle.png`, `spring-cleaning.png`, `sonic-chronicle.png`) and removed duplicate `.jpeg`/obsolete `.svg` files.\n- Updated Demo Tapes' project accent in `folio.projects.json` to cobalt-indigo (`#3B5BDB`) to harmonize with its new cassette icon.\n- Extended `scripts/sync.ts` icon resolver to accept `.png`, `.webp`, `.jpeg`, `.jpg`, and `.svg` automatically in priority order.",
       "wordCount": 70,
       "searchText": "folio v0.2.1 unified nano banana 3 app icon pipeline - converted newly added 2048×2048 nano banana 3 icon renders (cadence.jpeg, cinema-chronicle.jpeg, demo-tapes.jpeg, sonic-chronicle.jpeg) into uniform 512×512 png assets mapped to canonical project slugs (cadence.png, cinema-chronicle.png, spring-cleaning.png, sonic-chronicle.png) and removed duplicate .jpeg/obsolete .svg files. - updated demo tapes' project accent in folio.projects.json to cobalt-indigo ( 3b5bdb) to harmonize with its new cassette icon. - extended scripts/sync.ts icon resolver to accept .png, .webp, .jpeg, .jpg, and .svg automatically in priority order.",
-      "commitsOnDate": 7,
+      "commitsOnDate": 8,
       "commits": [
         {
           "hash": "0275732",
@@ -800,6 +908,12 @@
           "hash": "21b420a",
           "timestamp": "2026-12-12T02:14:58+00:00",
           "timeLabel": "02:14",
+          "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
+        },
+        {
+          "hash": "bea8046",
+          "timestamp": "2026-12-12T02:40:05+00:00",
+          "timeLabel": "02:40",
           "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
         }
       ],
@@ -824,7 +938,7 @@
       "bodyMarkdown": "A first draft that already looks good still has subtle edges that only surface when you put real reading, searching, and mobile thumb ergonomics under a microscope. **Folio v0.2.0** tightens the entire reading and filtering loop across URL persistence, search clarity, temporal orientation, dark-mode optical balance, and accessible telemetry—turning a strong prototype into an effortless daily reference.\n\n- ✨ **URL-Synced Slicing & Highlighted Search**: Active Project chips, Release Tiers, Activity Ribbon months, and search queries now sync live with the URL (`?project=...&tier=...&month=...&q=...`) so filtered views survive refreshes and share cleanly. Searching now highlights exact matches inline across titles and prose (automatically expanding folded matches) and offers smart zero-results recovery with clickable archive suggestions.\n- 🎨 **Month Chapter Dividers, Landmark Emphasis & Mobile Ergonomics**: Added quiet archival Month Chapter dividers between coding eras, earned Von Restorff tinting and headline scale for `Major` (`vX.0.0`) landmark releases, horizontal scroll-edge fades with `≥44px` touch hitboxes on mobile, system `prefers-color-scheme` dark-mode auto-detection, smooth `180ms` theme transitions, and calibrated dark-mode icon luminance.\n- ⚙️ **Accessible Telemetry & Modular Components**: Enhanced the Activity Ribbon with an inline per-project breakdown legend on hover/focus (so color is never the sole encoder), added an `aria-live=\"polite\"` filter count announcer, and split `FolioShell` into clean focused modules (`VolumeHeader`, `FilterBar`, `TimelineEntry`).",
       "wordCount": 211,
       "searchText": "folio v0.2.0 the craft & wayfinding polish pass a first draft that already looks good still has subtle edges that only surface when you put real reading, searching, and mobile thumb ergonomics under a microscope. folio v0.2.0 tightens the entire reading and filtering loop across url persistence, search clarity, temporal orientation, dark-mode optical balance, and accessible telemetry—turning a strong prototype into an effortless daily reference. - ✨ url-synced slicing & highlighted search : active project chips, release tiers, activity ribbon months, and search queries now sync live with the url (?project=...&tier=...&month=...&q=...) so filtered views survive refreshes and share cleanly. searching now highlights exact matches inline across titles and prose (automatically expanding folded matches) and offers smart zero-results recovery with clickable archive suggestions. - 🎨 month chapter dividers, landmark emphasis & mobile ergonomics : added quiet archival month chapter dividers between coding eras, earned von restorff tinting and headline scale for major (vx.0.0) landmark releases, horizontal scroll-edge fades with ≥44px touch hitboxes on mobile, system prefers-color-scheme dark-mode auto-detection, smooth 180ms theme transitions, and calibrated dark-mode icon luminance. - ⚙️ accessible telemetry & modular components : enhanced the activity ribbon with an inline per-project breakdown legend on hover/focus (so color is never the sole encoder), added an aria-live=\"polite\" filter count announcer, and split folioshell into clean focused modules (volumeheader, filterbar, timelineentry).",
-      "commitsOnDate": 7,
+      "commitsOnDate": 8,
       "commits": [
         {
           "hash": "0275732",
@@ -866,6 +980,12 @@
           "hash": "21b420a",
           "timestamp": "2026-12-12T02:14:58+00:00",
           "timeLabel": "02:14",
+          "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
+        },
+        {
+          "hash": "bea8046",
+          "timestamp": "2026-12-12T02:40:05+00:00",
+          "timeLabel": "02:40",
           "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
         }
       ],
@@ -890,7 +1010,7 @@
       "bodyMarkdown": "Every vibecoded app had its own rich dev diary, version milestones, and late-night build sprints—scattered across disconnected folders in `~/Documents/GitHub/`. **Folio** brings the entire body of work under one archival roof so you can trace every evolution chronologically, slice by project or release tier, and see the real rhythm of your coding eras from any device on Vercel.\n\n- ✨ **Local Sync → Static Manifest Pipeline**: Built `scripts/sync.ts` backed by `folio.projects.json` to auto-scan `~/Documents/GitHub/`, parse every Macha dev diary verbatim, infer approximate hands-on hours via Git commit-session clustering (`~est.`), and compile a zero-latency static `journal.json` ready for Vercel.\n- 🎨 **Scientific Journal × Droppy Architecture**: Combined Droppy's signature sticky-left anchor rail, morphing squircle app icons, and swipeable capsule filters with an archival editorial reading experience (Archival Paper light mode + Ink Folio dark mode, serif headings, and tabular monospace telemetry).\n- ⚙️ **Overview Telemetry & Specimen Index**: Added a Volume Ledger summary, clickable Project Specimen cards, and a multi-project Chronological Activity Ribbon to visualize coding eras at a glance.",
       "wordCount": 173,
       "searchText": "folio v0.1.0 the scientific coding journal foundation every vibecoded app had its own rich dev diary, version milestones, and late-night build sprints—scattered across disconnected folders in /documents/github/. folio brings the entire body of work under one archival roof so you can trace every evolution chronologically, slice by project or release tier, and see the real rhythm of your coding eras from any device on vercel. - ✨ local sync → static manifest pipeline : built scripts/sync.ts backed by folio.projects.json to auto-scan /documents/github/, parse every macha dev diary verbatim, infer approximate hands-on hours via git commit-session clustering ( est.), and compile a zero-latency static journal.json ready for vercel. - 🎨 scientific journal × droppy architecture : combined droppy's signature sticky-left anchor rail, morphing squircle app icons, and swipeable capsule filters with an archival editorial reading experience (archival paper light mode + ink folio dark mode, serif headings, and tabular monospace telemetry). - ⚙️ overview telemetry & specimen index : added a volume ledger summary, clickable project specimen cards, and a multi-project chronological activity ribbon to visualize coding eras at a glance.",
-      "commitsOnDate": 7,
+      "commitsOnDate": 8,
       "commits": [
         {
           "hash": "0275732",
@@ -933,39 +1053,15 @@
           "timestamp": "2026-12-12T02:14:58+00:00",
           "timeLabel": "02:14",
           "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
+        },
+        {
+          "hash": "bea8046",
+          "timestamp": "2026-12-12T02:40:05+00:00",
+          "timeLabel": "02:40",
+          "subject": "Sync Volume manifest — 2026-12-12 [data/sync]"
         }
       ],
       "orderIndex": 5
-    },
-    {
-      "id": "mac-health-2026-12-11-v1-0-0-0",
-      "projectSlug": "mac-health",
-      "projectName": "Mac Health",
-      "projectAccent": "#0F766E",
-      "projectIcon": "/icons/mac-health.png",
-      "version": "v1.0.0",
-      "versionNumeric": [
-        1,
-        0,
-        0
-      ],
-      "isBeta": false,
-      "tier": "major",
-      "title": "Initial Native SwiftUI Dashboard",
-      "date": "2026-12-11",
-      "bodyMarkdown": "Running terminal health audits works great in a pinch, but checking APFS snapshots, swap pressure, and stale caches shouldn't require remembering CLI flags or parsing raw terminal tables every time your Mac feels sluggish. Mac Health v1.0.0 brings the `mac-health` Python CLI engine into a native, local-first macOS SwiftUI desktop app (`~/Applications/Mac Health.app`), built around a clear 3-tier safety model so you can reclaim gigabytes with confidence and zero risk to personal vaults.\n\n- ✨ **Live System Vitals**: Glanceable top row featuring an APFS Storage ring gauge, Memory & Swap pressure card, Uptime/Battery/Adobe Shield status card, and a Top Memory Consumers grid.\n- ✨ **Tier 1 (Safe to Clean)**: One-click dry-run previews and confirmation sheets before applying cleanup for Stale Caches, Local APFS Snapshots, and Finder Trash.\n- ✨ **Tier 2 (Review Before Removing)**: Checkbox-driven inspection and confirmation sheets for Orphaned Application Support folders and Large Downloads.\n- ✨ **Tier 3 (Protected Vault)**: Read-only lock card explicitly safeguarding iMessage History (`~/Library/Messages`), Game Saves (`minecraft`, `Terraria`, `GSE Saves`), Voice Memos, and Adobe Shield (`DT.BlockAdobe.sh`).\n- ⚙️ **Under the Hood**: Decoupled `MacHealthCore` Swift package with `Codable` models, APFS/uptime/swap parsers, async `Process` execution (`MacHealthRunner`), `MacHealthCoreTests` Swift Testing suite, and a one-command release bundler (`scripts/package-app.sh`).",
-      "wordCount": 208,
-      "searchText": "mac health v1.0.0 initial native swiftui dashboard running terminal health audits works great in a pinch, but checking apfs snapshots, swap pressure, and stale caches shouldn't require remembering cli flags or parsing raw terminal tables every time your mac feels sluggish. mac health v1.0.0 brings the mac-health python cli engine into a native, local-first macos swiftui desktop app ( /applications/mac health.app), built around a clear 3-tier safety model so you can reclaim gigabytes with confidence and zero risk to personal vaults. - ✨ live system vitals : glanceable top row featuring an apfs storage ring gauge, memory & swap pressure card, uptime/battery/adobe shield status card, and a top memory consumers grid. - ✨ tier 1 (safe to clean) : one-click dry-run previews and confirmation sheets before applying cleanup for stale caches, local apfs snapshots, and finder trash. - ✨ tier 2 (review before removing) : checkbox-driven inspection and confirmation sheets for orphaned application support folders and large downloads. - ✨ tier 3 (protected vault) : read-only lock card explicitly safeguarding imessage history ( /library/messages), game saves (minecraft, terraria, gse saves), voice memos, and adobe shield (dt.blockadobe.sh). - ⚙️ under the hood : decoupled machealthcore swift package with codable models, apfs/uptime/swap parsers, async process execution (machealthrunner), machealthcoretests swift testing suite, and a one-command release bundler (scripts/package-app.sh).",
-      "commitsOnDate": 1,
-      "commits": [
-        {
-          "hash": "877fe03",
-          "timestamp": "2026-12-11T23:35:37+00:00",
-          "timeLabel": "23:35",
-          "subject": "feat: initial Mac Health native SwiftUI app"
-        }
-      ],
-      "orderIndex": 0
     },
     {
       "id": "cadence-2026-12-06-v0-1-0-beta-6",

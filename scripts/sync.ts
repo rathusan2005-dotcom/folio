@@ -56,6 +56,32 @@ function titleCase(folder: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+function parseBetaBuild(versionStr: string): number {
+  const match = versionStr.match(/\b(?:beta|alpha|rc)\s*(\d+)\b/i);
+  return match ? Number.parseInt(match[1], 10) : 0;
+}
+
+function compareSameProjectEntriesDesc(
+  a: { versionNumeric: [number, number, number]; isBeta: boolean; version: string; orderIndex: number },
+  b: { versionNumeric: [number, number, number]; isBeta: boolean; version: string; orderIndex: number }
+): number {
+  if (a.versionNumeric[0] !== b.versionNumeric[0]) {
+    return b.versionNumeric[0] - a.versionNumeric[0];
+  }
+  if (a.versionNumeric[1] !== b.versionNumeric[1]) {
+    return b.versionNumeric[1] - a.versionNumeric[1];
+  }
+  if (a.isBeta !== b.isBeta) {
+    return a.isBeta ? 1 : -1; // Graduated stable vX.Y.0 beats vX.Y.0 BETA N / vX.Y.Z BETA
+  }
+  if (a.versionNumeric[2] !== b.versionNumeric[2]) {
+    return b.versionNumeric[2] - a.versionNumeric[2];
+  }
+  const betaDiff = parseBetaBuild(b.version) - parseBetaBuild(a.version);
+  if (betaDiff !== 0) return betaDiff;
+  return a.orderIndex - b.orderIndex;
+}
+
 function parseSemver(versionStr: string): {
   numeric: [number, number, number];
   isBeta: boolean;
@@ -213,7 +239,7 @@ function parseChangelogFile(
       dashParts.length > 1 ? dashParts.slice(1).join(" — ").trim() : withoutDate;
 
     const versionMatch = leftPart.match(
-      /(v\d+\.\d+(?:\.\d+)?(?:\s+(?:BETA|ALPHA|RC\d*))?)/i
+      /(v\d+\.\d+(?:\.\d+)?(?:\s+(?:BETA|ALPHA|RC)(?:\s*\d+)?)?)/i
     );
     const version = versionMatch
       ? versionMatch[1].replace(/\s+/g, " ").trim()
@@ -603,19 +629,7 @@ function main() {
     // Sort this project's entries newest-first to read latest version & bounds
     const sortedProjectEntries = [...entries].sort((a, b) => {
       if (a.date !== b.date) return b.date.localeCompare(a.date);
-      if (a.versionNumeric[0] !== b.versionNumeric[0]) {
-        return b.versionNumeric[0] - a.versionNumeric[0];
-      }
-      if (a.versionNumeric[1] !== b.versionNumeric[1]) {
-        return b.versionNumeric[1] - a.versionNumeric[1];
-      }
-      if (a.isBeta !== b.isBeta) {
-        return a.isBeta ? 1 : -1; // Graduated stable vX.Y.0 beats vX.Y.Z BETA
-      }
-      if (a.versionNumeric[2] !== b.versionNumeric[2]) {
-        return b.versionNumeric[2] - a.versionNumeric[2];
-      }
-      return a.orderIndex - b.orderIndex;
+      return compareSameProjectEntriesDesc(a, b);
     });
 
     const allDatesForProject = [
@@ -698,19 +712,7 @@ function main() {
   allEntries.sort((a, b) => {
     if (a.date !== b.date) return b.date.localeCompare(a.date);
     if (a.projectSlug === b.projectSlug) {
-      if (a.versionNumeric[0] !== b.versionNumeric[0]) {
-        return b.versionNumeric[0] - a.versionNumeric[0];
-      }
-      if (a.versionNumeric[1] !== b.versionNumeric[1]) {
-        return b.versionNumeric[1] - a.versionNumeric[1];
-      }
-      if (a.isBeta !== b.isBeta) {
-        return a.isBeta ? 1 : -1;
-      }
-      if (a.versionNumeric[2] !== b.versionNumeric[2]) {
-        return b.versionNumeric[2] - a.versionNumeric[2];
-      }
-      return a.orderIndex - b.orderIndex;
+      return compareSameProjectEntriesDesc(a, b);
     }
     return a.projectName.localeCompare(b.projectName);
   });
