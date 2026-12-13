@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:36:13.251Z",
+  "generatedAt": "2026-12-13T22:36:21.954Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
@@ -9,10 +9,10 @@
     "releaseCount": 159,
     "milestoneCount": 92,
     "majorCount": 7,
-    "commitCount": 391,
+    "commitCount": 393,
     "activeDays": 28,
     "sessionCount": 49,
-    "estimatedHours": 62.3,
+    "estimatedHours": 62.4,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-13"
   },
@@ -40,11 +40,11 @@
       14,
       34,
       25,
-      37,
+      39,
       17
     ],
     "peakHour": 22,
-    "peakHourCommits": 37,
+    "peakHourCommits": 39,
     "nightSharePct": 57,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
@@ -64,10 +64,10 @@
       "firstDate": "2026-12-12",
       "releaseCount": 6,
       "milestoneCount": 4,
-      "commitCount": 9,
+      "commitCount": 10,
       "activeDays": 2,
       "sessionCount": 2,
-      "estimatedHours": 3,
+      "estimatedHours": 3.1,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -83,7 +83,7 @@
       "firstDate": "2026-12-11",
       "releaseCount": 4,
       "milestoneCount": 4,
-      "commitCount": 21,
+      "commitCount": 22,
       "activeDays": 3,
       "sessionCount": 3,
       "estimatedHours": 1.5,
@@ -338,16 +338,16 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 35,
+      "totalCommits": 37,
       "totalReleases": 14,
-      "totalEstimatedHours": 5.8,
+      "totalEstimatedHours": 5.9,
       "activeDays": 4,
       "projects": [
         {
           "projectSlug": "mac-health",
           "projectName": "Mac Health",
           "accent": "#0F766E",
-          "commits": 21,
+          "commits": 22,
           "releases": 4,
           "estimatedHours": 1.5
         },
@@ -355,9 +355,9 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 9,
+          "commits": 10,
           "releases": 6,
-          "estimatedHours": 3
+          "estimatedHours": 3.1
         },
         {
           "projectSlug": "cinema-chronicle",
@@ -398,7 +398,7 @@
       "bodyMarkdown": "One-click Quick Ask (✨) is great when you just want a fast verdict on a mystery folder, but often you already know what you want to ask—like whether a 14 GB cache is tied to a specific project or if an old app left background daemons behind. Mac Health v1.1.0 adds direct **Attach to Advisor** controls across Space Map rows, Sunburst slices, and Dusty Apps so the Advisor drawer locks onto your exact file or folder in Detective Mode and focuses the prompt box for your own custom question.\n\n- ✨ **Attach to Advisor & Right-Click Context Menus**: Added dedicated `Attach to Advisor` (`+` bubble) buttons alongside 1-click Quick Ask (✨) on Space Map rows and Dusty items, plus right-click context menus on both **Sunburst slices** and **Space Map rows** (`Attach to Advisor`, `Quick Ask Advisor`, `Stage in Collector`, `Reveal in Finder`).\n- 🎨 **Smooth Chat Focus & Streaming Polish**: Attaching a folder automatically focuses the Advisor prompt box with a contextual placeholder (`Ask about <name>…`), hides partial `<guided` tags mid-stream, and auto-closes the Collector staged popover when emptied.\n- ⚙️ **Under the Hood**: Hardened `ConfirmationSheet` row identity and `.interactiveDismissDisabled` during active cleans, preserved failed Dusty selections on partial Trash errors, refreshed Space Map automatically after approved Guided Commands succeed, and replaced the hardcoded `\"Macintosh HD\"` label with the live macOS boot volume name.",
       "wordCount": 228,
       "searchText": "mac health v1.1.0 space map attach-to-advisor & context menus one-click quick ask (✨) is great when you just want a fast verdict on a mystery folder, but often you already know what you want to ask—like whether a 14 gb cache is tied to a specific project or if an old app left background daemons behind. mac health v1.1.0 adds direct attach to advisor controls across space map rows, sunburst slices, and dusty apps so the advisor drawer locks onto your exact file or folder in detective mode and focuses the prompt box for your own custom question. - ✨ attach to advisor & right-click context menus : added dedicated attach to advisor (+ bubble) buttons alongside 1-click quick ask (✨) on space map rows and dusty items, plus right-click context menus on both sunburst slices and space map rows (attach to advisor, quick ask advisor, stage in collector, reveal in finder). - 🎨 smooth chat focus & streaming polish : attaching a folder automatically focuses the advisor prompt box with a contextual placeholder (ask about <name …), hides partial <guided tags mid-stream, and auto-closes the collector staged popover when emptied. - ⚙️ under the hood : hardened confirmationsheet row identity and .interactivedismissdisabled during active cleans, preserved failed dusty selections on partial trash errors, refreshed space map automatically after approved guided commands succeed, and replaced the hardcoded \"macintosh hd\" label with the live macos boot volume name.",
-      "commitsOnDate": 12,
+      "commitsOnDate": 13,
       "commits": [
         {
           "hash": "0b3f72a",
@@ -471,6 +471,12 @@
           "timestamp": "2026-12-13T22:36:10+00:00",
           "timeLabel": "22:36",
           "subject": "Add Space Map Attach-to-Advisor, context menus, and polish — v1.1.0 [feat/app]"
+        },
+        {
+          "hash": "c43f316",
+          "timestamp": "2026-12-13T22:36:20+00:00",
+          "timeLabel": "22:36",
+          "subject": "Backfill v1.0.0 Beta 1 and Beta 2 archive entries [docs/changelog]"
         }
       ],
       "orderIndex": 0
@@ -494,7 +500,7 @@
       "bodyMarkdown": "Running terminal health scripts works in a pinch, but keeping a Mac lean shouldn't mean memorizing CLI flags, guessing what mystery folders inside `~/Library` belong to, or squinting at raw terminal tables every time storage runs tight. Mac Health v1.0.0 brings the entire `mac-health` workflow into a calm, local-first native macOS SwiftUI desktop app (`~/Applications/Mac Health.app`) built around a strict 3-tier safety model, visual disk exploration, and a read-only Gemini Advisor powered by your existing Google AI Pro subscription.\n\nEvery destructive operation in Mac Health is gated by explicit user previews and a centralized `ProtectedVaultGuard` that mathematically locks personal vaults (`~/Library/Messages`, Minecraft/Terraria/GSE Saves, Voice Memos, and Adobe Shield) across Smart Clean, Space Map, Dusty Items, and Detective Mode. Whether you want a 10-second cache prune, a visual sunburst hunt through gigabytes of space, or a forensic explanation of an unfamiliar store folder with one-click approved cleanup commands, v1.0.0 puts the whole toolkit in one clean Dock window.\n\n- ✨ **Mole-Inspired Top Pastel Pill Shell**: Four color-accented tabs (**Overview** mint, **Space Map** lavender, **Smart Clean** sky, **Vault** rose) with adaptive frosted surfaces, live APFS storage ring, Memory & Swap pressure, Uptime/Battery/Adobe Shield status, and Top Memory Consumers.\n- ✨ **Interactive DaisyDisk-Style Space Map & Collector Bin**: Parallel native Swift scanner (`Home`, `/Applications`, `/Library`, plus custom folder picker) driving a 3-ring interactive sunburst, clickable breadcrumbs, ranked folder/file breakdown, drag-or-click Collector staging, and macOS Trash confirmation with automatic Finder Touch ID fallback for root-owned items.\n- ✨ **Gemini Advisor, Detective Mode & Guided Actions (`⌘J`)**: Slide-over drawer backed by the local `agy` CLI bridge behind a swappable `AdvisorProvider` protocol, with a **Fast / Deep** toggle, code-enforced Swift `PathDetective` forensic inspection (manifests, Spotlight dates, installed app & LaunchAgent matching, ecosystem store recognition), and clickable **Stage in Collector**, **Reveal in Finder**, and **Approve & Run Command** sheets with Verified Safe / Amber Review guardrails.\n- ✨ **Smart Clean & Dusty Apps Discovery**: Tier 1 Safe Clean (stale caches, APFS local snapshots, Finder Trash), Tier 2 Review (orphaned App Support, large installers), and **Dusty Apps & Stale Downloads** (`30d / 90d / 6m` threshold pill, no size minimum on Downloads) with Spotlight last-used tracking.\n- ⚙️ **Under the Hood**: Zero-dependency `MacHealthCore` Swift package (`ProtectedVaultGuard`, `DiskScanner`, `CollectorTrashService`, `DustyItemScanner`, `PathDetective`, `GuidedCommandValidator`, `GuidedCommandRunner`, `AgyCLIProvider`), 14 passing Swift Testing suites, `GLOSSARY.md` + ADRs, and automated `.app` bundling (`scripts/package-app.sh`).",
       "wordCount": 398,
       "searchText": "mac health v1.0.0 native swiftui dashboard, space map & gemini advisor running terminal health scripts works in a pinch, but keeping a mac lean shouldn't mean memorizing cli flags, guessing what mystery folders inside /library belong to, or squinting at raw terminal tables every time storage runs tight. mac health v1.0.0 brings the entire mac-health workflow into a calm, local-first native macos swiftui desktop app ( /applications/mac health.app) built around a strict 3-tier safety model, visual disk exploration, and a read-only gemini advisor powered by your existing google ai pro subscription. every destructive operation in mac health is gated by explicit user previews and a centralized protectedvaultguard that mathematically locks personal vaults ( /library/messages, minecraft/terraria/gse saves, voice memos, and adobe shield) across smart clean, space map, dusty items, and detective mode. whether you want a 10-second cache prune, a visual sunburst hunt through gigabytes of space, or a forensic explanation of an unfamiliar store folder with one-click approved cleanup commands, v1.0.0 puts the whole toolkit in one clean dock window. - ✨ mole-inspired top pastel pill shell : four color-accented tabs ( overview mint, space map lavender, smart clean sky, vault rose) with adaptive frosted surfaces, live apfs storage ring, memory & swap pressure, uptime/battery/adobe shield status, and top memory consumers. - ✨ interactive daisydisk-style space map & collector bin : parallel native swift scanner (home, /applications, /library, plus custom folder picker) driving a 3-ring interactive sunburst, clickable breadcrumbs, ranked folder/file breakdown, drag-or-click collector staging, and macos trash confirmation with automatic finder touch id fallback for root-owned items. - ✨ gemini advisor, detective mode & guided actions (⌘j) : slide-over drawer backed by the local agy cli bridge behind a swappable advisorprovider protocol, with a fast / deep toggle, code-enforced swift pathdetective forensic inspection (manifests, spotlight dates, installed app & launchagent matching, ecosystem store recognition), and clickable stage in collector , reveal in finder , and approve & run command sheets with verified safe / amber review guardrails. - ✨ smart clean & dusty apps discovery : tier 1 safe clean (stale caches, apfs local snapshots, finder trash), tier 2 review (orphaned app support, large installers), and dusty apps & stale downloads (30d / 90d / 6m threshold pill, no size minimum on downloads) with spotlight last-used tracking. - ⚙️ under the hood : zero-dependency machealthcore swift package (protectedvaultguard, diskscanner, collectortrashservice, dustyitemscanner, pathdetective, guidedcommandvalidator, guidedcommandrunner, agycliprovider), 14 passing swift testing suites, glossary.md + adrs, and automated .app bundling (scripts/package-app.sh).",
-      "commitsOnDate": 12,
+      "commitsOnDate": 13,
       "commits": [
         {
           "hash": "0b3f72a",
@@ -567,6 +573,12 @@
           "timestamp": "2026-12-13T22:36:10+00:00",
           "timeLabel": "22:36",
           "subject": "Add Space Map Attach-to-Advisor, context menus, and polish — v1.1.0 [feat/app]"
+        },
+        {
+          "hash": "c43f316",
+          "timestamp": "2026-12-13T22:36:20+00:00",
+          "timeLabel": "22:36",
+          "subject": "Backfill v1.0.0 Beta 1 and Beta 2 archive entries [docs/changelog]"
         }
       ],
       "orderIndex": 1
