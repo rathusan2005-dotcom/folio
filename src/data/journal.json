@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-14T22:29:27.931Z",
+  "generatedAt": "2026-12-14T22:29:42.003Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 164,
-    "milestoneCount": 97,
-    "majorCount": 9,
-    "commitCount": 406,
+    "releaseCount": 165,
+    "milestoneCount": 98,
+    "majorCount": 10,
+    "commitCount": 408,
     "activeDays": 29,
-    "sessionCount": 53,
-    "estimatedHours": 65.9,
+    "sessionCount": 54,
+    "estimatedHours": 66.4,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-14"
   },
@@ -40,16 +40,16 @@
       18,
       35,
       29,
-      43,
+      45,
       17
     ],
     "peakHour": 22,
-    "peakHourCommits": 43,
-    "nightSharePct": 57,
+    "peakHourCommits": 45,
+    "nightSharePct": 58,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 34119,
-    "averageEntryWords": 208
+    "totalDiaryWords": 34525,
+    "averageEntryWords": 209
   },
   "projects": [
     {
@@ -102,12 +102,31 @@
       "firstDate": "2026-12-12",
       "releaseCount": 6,
       "milestoneCount": 4,
-      "commitCount": 14,
+      "commitCount": 15,
       "activeDays": 3,
       "sessionCount": 3,
-      "estimatedHours": 4.2,
+      "estimatedHours": 4.4,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
+    },
+    {
+      "slug": "spring-cleaning",
+      "folderName": "spring-cleaning",
+      "displayName": "Demo Tapes",
+      "tagline": "Standalone macOS + iPhone Apple Music playlist curator & demo-tape workflow.",
+      "accent": "#3B5BDB",
+      "icon": "/icons/spring-cleaning.png",
+      "latestVersion": "v1.0.0",
+      "latestDate": "2026-12-14",
+      "firstDate": "2026-11-15",
+      "releaseCount": 2,
+      "milestoneCount": 2,
+      "commitCount": 1,
+      "activeDays": 2,
+      "sessionCount": 1,
+      "estimatedHours": 0.3,
+      "hasGit": true,
+      "changelogPath": "spring-cleaning/.agents/CHANGELOG.md"
     },
     {
       "slug": "cinema-chronicle",
@@ -127,25 +146,6 @@
       "estimatedHours": 3,
       "hasGit": true,
       "changelogPath": "cinema_chronicle/.agents/CHANGELOG.md"
-    },
-    {
-      "slug": "spring-cleaning",
-      "folderName": "spring-cleaning",
-      "displayName": "Demo Tapes",
-      "tagline": "Standalone macOS + iPhone Apple Music playlist curator & demo-tape workflow.",
-      "accent": "#3B5BDB",
-      "icon": "/icons/spring-cleaning.png",
-      "latestVersion": "v0.1.0 BETA",
-      "latestDate": "2026-11-15",
-      "firstDate": "2026-11-15",
-      "releaseCount": 1,
-      "milestoneCount": 1,
-      "commitCount": 0,
-      "activeDays": 1,
-      "sessionCount": 0,
-      "estimatedHours": 0,
-      "hasGit": false,
-      "changelogPath": "spring-cleaning/.agents/CHANGELOG.md"
     },
     {
       "slug": "sonic-chronicle",
@@ -338,9 +338,9 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 50,
-      "totalReleases": 19,
-      "totalEstimatedHours": 9.5,
+      "totalCommits": 52,
+      "totalReleases": 20,
+      "totalEstimatedHours": 10,
       "activeDays": 5,
       "projects": [
         {
@@ -355,9 +355,9 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 14,
+          "commits": 15,
           "releases": 6,
-          "estimatedHours": 4.2
+          "estimatedHours": 4.4
         },
         {
           "projectSlug": "cinema-chronicle",
@@ -373,6 +373,14 @@
           "accent": "#D9265A",
           "commits": 1,
           "releases": 2,
+          "estimatedHours": 0.3
+        },
+        {
+          "projectSlug": "spring-cleaning",
+          "projectName": "Demo Tapes",
+          "accent": "#3B5BDB",
+          "commits": 1,
+          "releases": 1,
           "estimatedHours": 0.3
         }
       ]
@@ -405,6 +413,36 @@
           "timestamp": "2026-12-14T22:29:22+00:00",
           "timeLabel": "22:29",
           "subject": "Graduate Cadence to stable v1.0.0 with Swift bridge and Liquid Glass remote — v1.0.0 [release]"
+        }
+      ],
+      "orderIndex": 0
+    },
+    {
+      "id": "spring-cleaning-2026-12-14-v1-0-0-0",
+      "projectSlug": "spring-cleaning",
+      "projectName": "Demo Tapes",
+      "projectAccent": "#3B5BDB",
+      "projectIcon": "/icons/spring-cleaning.png",
+      "version": "v1.0.0",
+      "versionNumeric": [
+        1,
+        0,
+        0
+      ],
+      "isBeta": false,
+      "tier": "major",
+      "title": "Official Stable Launch",
+      "date": "2026-12-14",
+      "bodyMarkdown": "What started inside `sonic_chronicle` as a seasonal Spring Cleaning script has grown into its own dedicated, standalone macOS and iPhone utility: **📼 Demo Tapes v1.0.0**. Built specifically around how playlists actually evolve over time, Demo Tapes separates experimental discovery from refined rotation so pruning a bloated playlist never feels destructive—and promoting a breakout track feels effortless.\n\nAcross the `v0.1.0 BETA` cycle, the core curation architecture came together around three pillars. First, pairing 7 of the 11 core Apple Music playlists with `<Playlist> (Demo Tape)` twins makes it safe to experiment: adding a song to a refined playlist automatically cascades it into its Demo Tape twin, while demoting a track in Debloat mode preserves it in the Demo Tape archive rather than erasing your musical history. Second, the local `history.json` mutation ledger turns every promote, demote, and add action into durable curator context that survives playlist rebuilds. Third, serving the entire experience over `0.0.0.0:8765` turns an iPhone on the same LAN into a fast, thumb-friendly remote control for `Music.app` on your Mac.\n\nBefore graduating to `v1.0.0`, we ran an end-to-end verification pass across the HTTP server, `data.js` rendering, `📼 Demo Mode` toggles, `📜 Curator History` filtering, and the `390x844` iPhone portrait layout—confirming zero console errors and zero horizontal overflow across all three mobile tabs. With the repository now initialized and pushed to GitHub (`demo-tapes`), Demo Tapes officially graduates from beta to a rock-solid daily driver ready for `v1.1.0` enhancements.\n\n- ✨ **Demo Tape & Refined Workflow**: Full support for 11 core playlists (7 with `(Demo Tape)` twins), `📼 Demo Mode: ON/OFF` targeting, `⬆` one-click promote pills from `📼 Demo-Only (Promotable)`, and automatic cascading into Demo Tape twins on refined additions.\n- 📜 **Curator History Ledger**: Persistent, gitignored `history.json` tracking every add, demote, demo, and library-delete event—surfaced via the `📜 Curator History` candidate pool, inline `📜` ledger badges, and the `📜 Added via Curator` filter chip.\n- 📱 **iPhone Home Screen Web App & Sleep Curator**: Responsive `<= 820px` 3-tab mobile switcher (`📂 Filters` | `🎵 Tracks` | `🧺 Queue`), swipeable filter chips, zero horizontal overflow, plus dedicated `🌙 Sleep` curation (`sleep.html`) for building 50%-capped sleep playlists.\n- ⚙️ **Direct `Music.app` JXA Bridge & Safety Guards**: Threading HTTP server on `0.0.0.0:8765` executing `osascript` JXA scripts with emoji ZWJ (`\\u200d`) normalization, an explicit `JXA_APPLY_TRASH` safeguard that refuses to delete from `(Demo Tape)` playlists, and zero-duplication reads from `../sonic_chronicle/Apple Music Activity/`.",
+      "wordCount": 406,
+      "searchText": "demo tapes v1.0.0 official stable launch what started inside sonic chronicle as a seasonal spring cleaning script has grown into its own dedicated, standalone macos and iphone utility: 📼 demo tapes v1.0.0 . built specifically around how playlists actually evolve over time, demo tapes separates experimental discovery from refined rotation so pruning a bloated playlist never feels destructive—and promoting a breakout track feels effortless. across the v0.1.0 beta cycle, the core curation architecture came together around three pillars. first, pairing 7 of the 11 core apple music playlists with <playlist (demo tape) twins makes it safe to experiment: adding a song to a refined playlist automatically cascades it into its demo tape twin, while demoting a track in debloat mode preserves it in the demo tape archive rather than erasing your musical history. second, the local history.json mutation ledger turns every promote, demote, and add action into durable curator context that survives playlist rebuilds. third, serving the entire experience over 0.0.0.0:8765 turns an iphone on the same lan into a fast, thumb-friendly remote control for music.app on your mac. before graduating to v1.0.0, we ran an end-to-end verification pass across the http server, data.js rendering, 📼 demo mode toggles, 📜 curator history filtering, and the 390x844 iphone portrait layout—confirming zero console errors and zero horizontal overflow across all three mobile tabs. with the repository now initialized and pushed to github (demo-tapes), demo tapes officially graduates from beta to a rock-solid daily driver ready for v1.1.0 enhancements. - ✨ demo tape & refined workflow : full support for 11 core playlists (7 with (demo tape) twins), 📼 demo mode: on/off targeting, ⬆ one-click promote pills from 📼 demo-only (promotable), and automatic cascading into demo tape twins on refined additions. - 📜 curator history ledger : persistent, gitignored history.json tracking every add, demote, demo, and library-delete event—surfaced via the 📜 curator history candidate pool, inline 📜 ledger badges, and the 📜 added via curator filter chip. - 📱 iphone home screen web app & sleep curator : responsive <= 820px 3-tab mobile switcher (📂 filters | 🎵 tracks | 🧺 queue), swipeable filter chips, zero horizontal overflow, plus dedicated 🌙 sleep curation (sleep.html) for building 50%-capped sleep playlists. - ⚙️ direct music.app jxa bridge & safety guards : threading http server on 0.0.0.0:8765 executing osascript jxa scripts with emoji zwj (\\u200d) normalization, an explicit jxa apply trash safeguard that refuses to delete from (demo tape) playlists, and zero-duplication reads from ../sonic chronicle/apple music activity/.",
+      "commitsOnDate": 1,
+      "commits": [
+        {
+          "hash": "9a74b59",
+          "timestamp": "2026-12-14T22:29:37+00:00",
+          "timeLabel": "22:29",
+          "subject": "Graduate Demo Tapes to official stable launch — v1.0.0 [release]"
         }
       ],
       "orderIndex": 0
@@ -1621,7 +1659,7 @@
       "orderIndex": 7
     },
     {
-      "id": "spring-cleaning-2026-11-15-v0-1-0-beta-0",
+      "id": "spring-cleaning-2026-11-15-v0-1-0-beta-1",
       "projectSlug": "spring-cleaning",
       "projectName": "Demo Tapes",
       "projectAccent": "#3B5BDB",
@@ -1641,7 +1679,7 @@
       "searchText": "demo tapes v0.1.0 beta standalone project spin-out spun out from sonic chronicle/spring-cleaning/ into its own lightweight, standalone macos + iphone apple music playlist curator. - ✨ demo tape workflow : auto-cascading refined additions, 📼 demo mode, ⬆ promote pills, and jxa apply trash (demo tape) protection. - 📜 curator history : local history.json mutation ledger with 📜 curator history pool and filter chips. - 📱 iphone web app ui : responsive <= 820px 3-tab layout and ios home screen meta tags.",
       "commitsOnDate": 0,
       "commits": [],
-      "orderIndex": 0
+      "orderIndex": 1
     },
     {
       "id": "cadence-2026-11-10-v0-1-0-beta-2",
