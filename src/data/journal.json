@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-14T22:31:06.569Z",
+  "generatedAt": "2026-12-14T22:35:59.183Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 167,
+    "releaseCount": 168,
     "milestoneCount": 100,
     "majorCount": 11,
-    "commitCount": 413,
+    "commitCount": 415,
     "activeDays": 29,
     "sessionCount": 56,
-    "estimatedHours": 67,
+    "estimatedHours": 67.2,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-14"
   },
@@ -40,15 +40,15 @@
       18,
       35,
       29,
-      50,
+      52,
       17
     ],
     "peakHour": 22,
-    "peakHourCommits": 50,
+    "peakHourCommits": 52,
     "nightSharePct": 58,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 35290,
+    "totalDiaryWords": 35391,
     "averageEntryWords": 211
   },
   "projects": [
@@ -78,15 +78,15 @@
       "tagline": "Zero-latency Apple Music Connect remote bridge from iPhone to macOS.",
       "accent": "#D9265A",
       "icon": "/icons/cadence.png",
-      "latestVersion": "v1.0.0",
+      "latestVersion": "v1.0.1",
       "latestDate": "2026-12-14",
       "firstDate": "2026-11-09",
-      "releaseCount": 8,
+      "releaseCount": 9,
       "milestoneCount": 8,
-      "commitCount": 12,
+      "commitCount": 13,
       "activeDays": 5,
       "sessionCount": 3,
-      "estimatedHours": 1.6,
+      "estimatedHours": 1.7,
       "hasGit": true,
       "changelogPath": "cadence/.agents/CHANGELOG.md"
     },
@@ -121,10 +121,10 @@
       "firstDate": "2026-12-12",
       "releaseCount": 6,
       "milestoneCount": 4,
-      "commitCount": 17,
+      "commitCount": 18,
       "activeDays": 3,
       "sessionCount": 3,
-      "estimatedHours": 4.4,
+      "estimatedHours": 4.5,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -338,9 +338,9 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 57,
-      "totalReleases": 22,
-      "totalEstimatedHours": 10.6,
+      "totalCommits": 59,
+      "totalReleases": 23,
+      "totalEstimatedHours": 10.8,
       "activeDays": 5,
       "projects": [
         {
@@ -355,9 +355,9 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 17,
+          "commits": 18,
           "releases": 6,
-          "estimatedHours": 4.4
+          "estimatedHours": 4.5
         },
         {
           "projectSlug": "cinema-chronicle",
@@ -371,9 +371,9 @@
           "projectSlug": "cadence",
           "projectName": "Cadence",
           "accent": "#D9265A",
-          "commits": 1,
-          "releases": 2,
-          "estimatedHours": 0.3
+          "commits": 2,
+          "releases": 3,
+          "estimatedHours": 0.4
         },
         {
           "projectSlug": "spring-cleaning",
@@ -434,7 +434,43 @@
       "orderIndex": 0
     },
     {
-      "id": "cadence-2026-12-14-v1-0-0-0",
+      "id": "cadence-2026-12-14-v1-0-1-0",
+      "projectSlug": "cadence",
+      "projectName": "Cadence",
+      "projectAccent": "#D9265A",
+      "projectIcon": "/icons/cadence.png",
+      "version": "v1.0.1",
+      "versionNumeric": [
+        1,
+        0,
+        1
+      ],
+      "isBeta": false,
+      "tier": "patch",
+      "title": "Artwork Fallbacks & Zero-Wait Cold Start",
+      "date": "2026-12-14",
+      "bodyMarkdown": "- 🖼️ **Non-Library & Streaming Artwork Fix (`src/engine/bridge.js`, `server.js`)**: `getArtwork()` now checks `Music.app`'s active `current track` before scanning library tracks, fixing missing artwork on Apple Music Autoplay, Radio, and non-library songs.\n- 🔎 **iTunes Search API Fallback (`600×600`)**: When `Music.app` has no locally cached artwork (`NO_ART`), Cadence resolves track/album metadata and fetches high-resolution `600×600` cover art from `itunes.apple.com` (never caching `null`), while `/api/artwork` drops `max-age=3600` on SVG fallbacks to `no-cache`.\n- ⚡ **Zero-Wait Cold Start & Stale-While-Revalidate**: `getPlaylists()` now uses a 5-minute TTL with stale-while-revalidate + in-flight request deduplication, and `server.js` pre-warms `getState()` and `getPlaylists()` on boot.",
+      "wordCount": 101,
+      "searchText": "cadence v1.0.1 artwork fallbacks & zero-wait cold start - 🖼️ non-library & streaming artwork fix (src/engine/bridge.js, server.js) : getartwork() now checks music.app's active current track before scanning library tracks, fixing missing artwork on apple music autoplay, radio, and non-library songs. - 🔎 itunes search api fallback (600×600) : when music.app has no locally cached artwork (no art), cadence resolves track/album metadata and fetches high-resolution 600×600 cover art from itunes.apple.com (never caching null), while /api/artwork drops max-age=3600 on svg fallbacks to no-cache. - ⚡ zero-wait cold start & stale-while-revalidate : getplaylists() now uses a 5-minute ttl with stale-while-revalidate + in-flight request deduplication, and server.js pre-warms getstate() and getplaylists() on boot.",
+      "commitsOnDate": 2,
+      "commits": [
+        {
+          "hash": "d53c83e",
+          "timestamp": "2026-12-14T22:29:22+00:00",
+          "timeLabel": "22:29",
+          "subject": "Graduate Cadence to stable v1.0.0 with Swift bridge and Liquid Glass remote — v1.0.0 [release]"
+        },
+        {
+          "hash": "bb3d9fb",
+          "timestamp": "2026-12-14T22:35:58+00:00",
+          "timeLabel": "22:35",
+          "subject": "Fix missing artwork fallbacks and cold-start playlist latency — v1.0.1 [fix/engine]"
+        }
+      ],
+      "orderIndex": 0
+    },
+    {
+      "id": "cadence-2026-12-14-v1-0-0-1",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -452,16 +488,22 @@
       "bodyMarkdown": "Cadence officially graduates from its seven-milestone beta cycle to **v1.0.0**—a complete, zero-latency Apple Music Connect companion for macOS and iOS. Built from the ground up to give iPhone users effortless couch-side control over Mac-bound Hi-Fi audio without ever hijacking phone speakers or requiring fragile assistive-access permissions, Cadence bridges `Music.app` directly to Safari and iOS Home Screen PWAs over your local network.\n\nWhat began as a fast JXA feasibility experiment rapidly evolved into a rock-solid native macOS engine paired with an Apple-grade mobile interface. Over the beta cycle, Cadence conquered every major friction point of remote `Music.app` automation: eliminating 52-second playlist loads with batched Apple Events (~200ms), preserving native Up Next queues through the hidden `Cadence Up Next` rotation session, and ultimately replacing repeated `osascript` spawning with a single persistent Swift helper to keep long-uptime Macs completely free of `launchservicesd` ASN exhaustion.\n\nOn the iPhone side, Cadence pairs 60fps scrubber interpolation and instant WebSocket state sync with an edge-to-edge Liquid Glass aesthetic. Full-bleed album artwork melts seamlessly into a WCAG-aware contrast header, while a swipeable Now Playing sheet, pinned playlists, folder hierarchy, smart priority queue, and swipe-to-skip gestures turn your phone into a dedicated hardware-feel remote.\n\n- 🛡️ **Persistent Native Swift Bridge (`src/engine/music-bridge.swift`, `bridge.js`)**: Single long-lived Swift helper using in-process `OSAKit`, Darwin `libproc` process probing, and `DistributedNotificationCenter` (`com.apple.Music.playerInfo`), eliminating `osascript` polling and preventing macOS `launchservicesd` 32-bit `LSASN` overflow.\n- ⚡ **Idle-Gated Real-Time Server (`src/server/server.js`)**: Native HTTP + `ws` server on port `4000` with atomic `STATE_UPDATE` broadcasts, event-driven `playerInfo` pushes, zero idle polling when no clients are connected, and instant JPEG/2×2 mosaic artwork streaming.\n- 🎨 **Apple Liquid Glass Mobile Remote (`src/client/`)**: Top ~41% full-bleed hero with live bottom-edge RGB sampling and deterministic WCAG `#ffffff`/`#000000` contrast, linear spring physics, swipeable Now Playing sheet, 60fps scrubber, and swipe-to-skip gestures.\n- 📚 **Native Library, Album & Playlist Playback**: Folder-grouped playlists, pinned favorites, 3-row recent albums grid, and `Cadence Up Next` bulk-slice rotation inside `\"random playlist\"` for sub-second tap-to-play while keeping native Shuffle, Repeat, and Next/Prev intact.\n- 🧾 **Smart Priority Queue & iOS PWA Packaging**: Priority Up Next queue with auto-advance, strict zero-`<audio>` phone audio isolation, Home Screen manifest/icons, bounce locks, and instant unlock reconnection.",
       "wordCount": 370,
       "searchText": "cadence v1.0.0 stable v1 launch: native swift bridge, liquid glass remote & smart queue cadence officially graduates from its seven-milestone beta cycle to v1.0.0 —a complete, zero-latency apple music connect companion for macos and ios. built from the ground up to give iphone users effortless couch-side control over mac-bound hi-fi audio without ever hijacking phone speakers or requiring fragile assistive-access permissions, cadence bridges music.app directly to safari and ios home screen pwas over your local network. what began as a fast jxa feasibility experiment rapidly evolved into a rock-solid native macos engine paired with an apple-grade mobile interface. over the beta cycle, cadence conquered every major friction point of remote music.app automation: eliminating 52-second playlist loads with batched apple events ( 200ms), preserving native up next queues through the hidden cadence up next rotation session, and ultimately replacing repeated osascript spawning with a single persistent swift helper to keep long-uptime macs completely free of launchservicesd asn exhaustion. on the iphone side, cadence pairs 60fps scrubber interpolation and instant websocket state sync with an edge-to-edge liquid glass aesthetic. full-bleed album artwork melts seamlessly into a wcag-aware contrast header, while a swipeable now playing sheet, pinned playlists, folder hierarchy, smart priority queue, and swipe-to-skip gestures turn your phone into a dedicated hardware-feel remote. - 🛡️ persistent native swift bridge (src/engine/music-bridge.swift, bridge.js) : single long-lived swift helper using in-process osakit, darwin libproc process probing, and distributednotificationcenter (com.apple.music.playerinfo), eliminating osascript polling and preventing macos launchservicesd 32-bit lsasn overflow. - ⚡ idle-gated real-time server (src/server/server.js) : native http + ws server on port 4000 with atomic state update broadcasts, event-driven playerinfo pushes, zero idle polling when no clients are connected, and instant jpeg/2×2 mosaic artwork streaming. - 🎨 apple liquid glass mobile remote (src/client/) : top 41% full-bleed hero with live bottom-edge rgb sampling and deterministic wcag ffffff/ 000000 contrast, linear spring physics, swipeable now playing sheet, 60fps scrubber, and swipe-to-skip gestures. - 📚 native library, album & playlist playback : folder-grouped playlists, pinned favorites, 3-row recent albums grid, and cadence up next bulk-slice rotation inside \"random playlist\" for sub-second tap-to-play while keeping native shuffle, repeat, and next/prev intact. - 🧾 smart priority queue & ios pwa packaging : priority up next queue with auto-advance, strict zero-<audio phone audio isolation, home screen manifest/icons, bounce locks, and instant unlock reconnection.",
-      "commitsOnDate": 1,
+      "commitsOnDate": 2,
       "commits": [
         {
           "hash": "d53c83e",
           "timestamp": "2026-12-14T22:29:22+00:00",
           "timeLabel": "22:29",
           "subject": "Graduate Cadence to stable v1.0.0 with Swift bridge and Liquid Glass remote — v1.0.0 [release]"
+        },
+        {
+          "hash": "bb3d9fb",
+          "timestamp": "2026-12-14T22:35:58+00:00",
+          "timeLabel": "22:35",
+          "subject": "Fix missing artwork fallbacks and cold-start playlist latency — v1.0.1 [fix/engine]"
         }
       ],
-      "orderIndex": 0
+      "orderIndex": 1
     },
     {
       "id": "spring-cleaning-2026-12-14-v1-0-0-0",
@@ -1718,7 +1760,7 @@
       "orderIndex": 7
     },
     {
-      "id": "cadence-2026-12-06-v0-1-0-beta-7",
+      "id": "cadence-2026-12-06-v0-1-0-beta-8",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -1738,7 +1780,7 @@
       "searchText": "cadence v0.1.0 beta persistent native swift bridge & launchservices asn fix - 🔧 eliminated osascript polling (src/engine/music-bridge.swift, bridge.js) : replaced per-poll osascript and pgrep spawning with a single persistent swift helper using in-process osakit, darwin libproc process probing, and distributednotificationcenter (com.apple.music.playerinfo), preventing macos launchservicesd 32-bit lsasn overflow on long uptimes. - 💤 idle-gated event-driven ticker (src/server/server.js) : background state ticker now runs only while websocket clients are connected or the priority queue is non-empty, with instant push updates on playerinfo notifications and zero polling while idle.",
       "commitsOnDate": 0,
       "commits": [],
-      "orderIndex": 7
+      "orderIndex": 8
     },
     {
       "id": "spring-cleaning-2026-11-15-v0-1-0-beta-1",
@@ -1764,7 +1806,7 @@
       "orderIndex": 1
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-2",
+      "id": "cadence-2026-11-10-v0-1-0-beta-3",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -1833,10 +1875,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-3",
+      "id": "cadence-2026-11-10-v0-1-0-beta-4",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -1905,10 +1947,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-4",
+      "id": "cadence-2026-11-10-v0-1-0-beta-5",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -1977,10 +2019,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-5",
+      "id": "cadence-2026-11-10-v0-1-0-beta-6",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -2049,10 +2091,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 6
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-6",
+      "id": "cadence-2026-11-10-v0-1-0-beta-7",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -2121,10 +2163,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 6
+      "orderIndex": 7
     },
     {
-      "id": "cadence-2026-11-09-v0-1-0-beta-1",
+      "id": "cadence-2026-11-09-v0-1-0-beta-2",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -2157,7 +2199,7 @@
           "subject": "Document complete functional blueprint and button-by-button spec — v0.1.0 BETA [docs/spec]"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 2
     },
     {
       "id": "cinema-chronicle-2026-11-01-v0-4-0-beta-3",
