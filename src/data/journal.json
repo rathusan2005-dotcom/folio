@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-14T21:23:58.309Z",
+  "generatedAt": "2026-12-14T21:41:46.680Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 161,
-    "milestoneCount": 94,
+    "releaseCount": 162,
+    "milestoneCount": 95,
     "majorCount": 7,
-    "commitCount": 400,
+    "commitCount": 402,
     "activeDays": 29,
-    "sessionCount": 51,
-    "estimatedHours": 63.7,
+    "sessionCount": 52,
+    "estimatedHours": 64.2,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-14"
   },
@@ -39,7 +39,7 @@
       4,
       18,
       35,
-      26,
+      28,
       40,
       17
     ],
@@ -48,7 +48,7 @@
     "nightSharePct": 57,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 33218,
+    "totalDiaryWords": 33307,
     "averageEntryWords": 206
   },
   "projects": [
@@ -59,15 +59,15 @@
       "tagline": "Calm native macOS SwiftUI system vitals, storage audit, and safe cleanup.",
       "accent": "#0F766E",
       "icon": "/icons/mac-health.png",
-      "latestVersion": "v2.0.0 BETA 2",
+      "latestVersion": "v2.0.0 BETA 3",
       "latestDate": "2026-12-14",
       "firstDate": "2026-12-11",
-      "releaseCount": 6,
-      "milestoneCount": 6,
-      "commitCount": 28,
+      "releaseCount": 7,
+      "milestoneCount": 7,
+      "commitCount": 29,
       "activeDays": 4,
       "sessionCount": 5,
-      "estimatedHours": 2.8,
+      "estimatedHours": 3.1,
       "hasGit": true,
       "changelogPath": "mac-health/.agents/CHANGELOG.md"
     },
@@ -79,14 +79,14 @@
       "accent": "#1C4ED8",
       "icon": "/icons/folio.png",
       "latestVersion": "v1.0.0",
-      "latestDate": "2026-12-13",
+      "latestDate": "2026-12-14",
       "firstDate": "2026-12-12",
       "releaseCount": 6,
       "milestoneCount": 4,
-      "commitCount": 11,
-      "activeDays": 2,
-      "sessionCount": 2,
-      "estimatedHours": 3.1,
+      "commitCount": 12,
+      "activeDays": 3,
+      "sessionCount": 3,
+      "estimatedHours": 3.3,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -338,26 +338,26 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 44,
-      "totalReleases": 16,
-      "totalEstimatedHours": 7.2,
+      "totalCommits": 46,
+      "totalReleases": 17,
+      "totalEstimatedHours": 7.7,
       "activeDays": 5,
       "projects": [
         {
           "projectSlug": "mac-health",
           "projectName": "Mac Health",
           "accent": "#0F766E",
-          "commits": 28,
-          "releases": 6,
-          "estimatedHours": 2.8
+          "commits": 29,
+          "releases": 7,
+          "estimatedHours": 3.1
         },
         {
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 11,
+          "commits": 12,
           "releases": 6,
-          "estimatedHours": 3.1
+          "estimatedHours": 3.3
         },
         {
           "projectSlug": "cinema-chronicle",
@@ -380,7 +380,73 @@
   ],
   "entries": [
     {
-      "id": "mac-health-2026-12-14-v2-0-0-beta-2-2",
+      "id": "mac-health-2026-12-14-v2-0-0-beta-3-2",
+      "projectSlug": "mac-health",
+      "projectName": "Mac Health",
+      "projectAccent": "#0F766E",
+      "projectIcon": "/icons/mac-health.png",
+      "version": "v2.0.0 BETA 3",
+      "versionNumeric": [
+        2,
+        0,
+        0
+      ],
+      "isBeta": true,
+      "tier": "minor",
+      "title": "Collector Performance Fix & Instant Icon Tooltips",
+      "date": "2026-12-14",
+      "bodyMarkdown": "- **Eliminated Collector Freeze & Stuck Drag Previews**: Replaced recursive $O(N)$ `DiskNode` `Equatable`/`Hashable` diffs with shallow `revision` UUID equality, added $O(1)$ `stagedPaths` lookup and prefix-pruned `stageByPath` lookup in `SpaceMapViewModel`, removed synchronous hover DFS in `SunburstView`/`TreemapView`, added compact capsule `.draggable` previews, and isolated `CollectorBinDockView` so the purple-rose glow animates at 60fps without re-diffing the 100k+ node tree.\n- **Instant Floating Icon Tooltips (`HoverTooltip.swift`)**: Added an unclipped non-activating `NSPanel` tooltip presenter (~110ms hover delay) and `ActionIconButton` controls across Space Map rows, Dusty rows, Collector popover, and header actions.",
+      "wordCount": 89,
+      "searchText": "mac health v2.0.0 beta 3 collector performance fix & instant icon tooltips - eliminated collector freeze & stuck drag previews : replaced recursive $o(n)$ disknode equatable/hashable diffs with shallow revision uuid equality, added $o(1)$ stagedpaths lookup and prefix-pruned stagebypath lookup in spacemapviewmodel, removed synchronous hover dfs in sunburstview/treemapview, added compact capsule .draggable previews, and isolated collectorbindockview so the purple-rose glow animates at 60fps without re-diffing the 100k+ node tree. - instant floating icon tooltips (hovertooltip.swift) : added an unclipped non-activating nspanel tooltip presenter ( 110ms hover delay) and actioniconbutton controls across space map rows, dusty rows, collector popover, and header actions.",
+      "commitsOnDate": 7,
+      "commits": [
+        {
+          "hash": "91d6705",
+          "timestamp": "2026-12-14T19:37:06+00:00",
+          "timeLabel": "19:37",
+          "subject": "Add custom macOS AppIcon.icns and v2 roadmap notes — v2.0.0 BETA 1 [ui/app]"
+        },
+        {
+          "hash": "1e0d6fe",
+          "timestamp": "2026-12-14T19:37:47+00:00",
+          "timeLabel": "19:37",
+          "subject": "Add squarified TreemapLayout engine with nested bento sub-tiles — v2.0.0 BETA 1 [feat/core]"
+        },
+        {
+          "hash": "de4df7e",
+          "timestamp": "2026-12-14T19:41:07+00:00",
+          "timeLabel": "19:41",
+          "subject": "Overhaul UI to Mole x Liquid Glass v2 design with nested Treemap and animated Collector glow — v2.0.0 BETA 1 [ui/app]"
+        },
+        {
+          "hash": "a6b1c41",
+          "timestamp": "2026-12-14T19:46:57+00:00",
+          "timeLabel": "19:46",
+          "subject": "Fix Treemap hit-testing, Collector glow animation, and Light Mode contrast — v2.0.0 BETA 1 [fix/app]"
+        },
+        {
+          "hash": "410048b",
+          "timestamp": "2026-12-14T20:45:25+00:00",
+          "timeLabel": "20:45",
+          "subject": "Polish startup caching, skeleton UI, checkboxes, and button hover states — v2.0.0 BETA 1 [fix/app]"
+        },
+        {
+          "hash": "9d30e86",
+          "timestamp": "2026-12-14T21:23:55+00:00",
+          "timeLabel": "21:23",
+          "subject": "Bump to v2.0.0 BETA 2 with strict beta cadence rule and changelog — v2.0.0 BETA 2 [docs/release]"
+        },
+        {
+          "hash": "1ee823a",
+          "timestamp": "2026-12-14T21:41:40+00:00",
+          "timeLabel": "21:41",
+          "subject": "Fix Collector Bin freeze and add instant hover tooltips — v2.0.0 BETA 3 [fix/app]"
+        }
+      ],
+      "orderIndex": 2
+    },
+    {
+      "id": "mac-health-2026-12-14-v2-0-0-beta-2-3",
       "projectSlug": "mac-health",
       "projectName": "Mac Health",
       "projectAccent": "#0F766E",
@@ -398,7 +464,7 @@
       "bodyMarkdown": "- **True Header Centering**: Replaced `HStack` spacers in `ContentView.topHeaderBar` with a layered `ZStack` so the floating Top Pastel Pill Bar sits geometrically dead-center regardless of title/button width differences.\n- **Instant Cached Startup & Skeleton UI**: Added local `~/Library/Caches/com.rath.MacHealth/last-audit.json` persistence in `MacHealthViewModel` so subsequent launches render the previous scan immediately beneath a subtle live-refresh banner, plus a pulsing `OverviewSkeletonView` for cold launches with no cache yet.\n- **Smart Clean Checkboxes & Button Hover Polish**: Fixed the Dusty Apps & Tier 2 checkbox hitbox (`28×28` `.contentShape(Rectangle())` + row-body click toggle + border hover highlight), added glow/lift hover states to `SoftPastelButtonStyle` and header pills, and swapped the missing macOS 14 SF Symbol on **Ask Advisor** to `wand.and.stars`.",
       "wordCount": 117,
       "searchText": "mac health v2.0.0 beta 2 startup caching, skeleton ui, checkboxes & hover polish - true header centering : replaced hstack spacers in contentview.topheaderbar with a layered zstack so the floating top pastel pill bar sits geometrically dead-center regardless of title/button width differences. - instant cached startup & skeleton ui : added local /library/caches/com.rath.machealth/last-audit.json persistence in machealthviewmodel so subsequent launches render the previous scan immediately beneath a subtle live-refresh banner, plus a pulsing overviewskeletonview for cold launches with no cache yet. - smart clean checkboxes & button hover polish : fixed the dusty apps & tier 2 checkbox hitbox (28×28 .contentshape(rectangle()) + row-body click toggle + border hover highlight), added glow/lift hover states to softpastelbuttonstyle and header pills, and swapped the missing macos 14 sf symbol on ask advisor to wand.and.stars.",
-      "commitsOnDate": 6,
+      "commitsOnDate": 7,
       "commits": [
         {
           "hash": "91d6705",
@@ -435,12 +501,18 @@
           "timestamp": "2026-12-14T21:23:55+00:00",
           "timeLabel": "21:23",
           "subject": "Bump to v2.0.0 BETA 2 with strict beta cadence rule and changelog — v2.0.0 BETA 2 [docs/release]"
+        },
+        {
+          "hash": "1ee823a",
+          "timestamp": "2026-12-14T21:41:40+00:00",
+          "timeLabel": "21:41",
+          "subject": "Fix Collector Bin freeze and add instant hover tooltips — v2.0.0 BETA 3 [fix/app]"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
-      "id": "mac-health-2026-12-14-v2-0-0-beta-1-3",
+      "id": "mac-health-2026-12-14-v2-0-0-beta-1-4",
       "projectSlug": "mac-health",
       "projectName": "Mac Health",
       "projectAccent": "#0F766E",
@@ -458,7 +530,7 @@
       "bodyMarkdown": "`v1.1.0` nailed the core safety and Gemini Advisor mechanics, but the interface still carried flat uniform cards and raw system checkboxes that felt more like a developer utility than an inviting Mac app. Beta 1 brings the entire **Mole × DaisyDisk × Liquid Glass** visual overhaul to life across adaptive Light and Dark modes, pairs the Sunburst with a GrandPerspective-style nested pastel Treemap, and introduces a custom macOS app icon.\n\n- ✨ **Luminous Hero Overview & Real macOS Icons**: Redesigned Overview around an iridescent mint-lavender-sky hero card with a segmented pastel APFS donut ring, bold SF Pro Rounded free-space readout, an amber vertical-bar waveform meter in Memory & Swap, a `Shield OK` system card, and a Top Memory Apps strip displaying real application icons via `AppIconCache`.\n- ✨ **Nested Pastel Treemap & Collector Glow**: Added a squarified `TreemapLayout` engine and interactive `TreemapView` (nested folder bento cards, hover tooltips, drag-to-Collector, right-click Advisor menus) alongside a `Sunburst | Treemap` switcher, plus upgraded Collector Bin 2.0 with mini staged file icons and demand-started spinning purple-rose add bursts & mint-lavender cleanse sweeps.\n- 🎨 **Sculptural Smart Clean, Adaptive Contrast & Custom Icon**: Replaced dense Tier 1 rows with three pastel bento hero tiles (`Stale Caches`, `APFS Snapshots`, `Finder Trash`), redesigned Dusty Apps & Tier 2 rows with real file icons and pastel age pills, added WCAG-AA darkened Light Mode ink (`MacHealthPalette.readableAccent`), rendered inline Markdown in the Advisor drawer, and bundled `Resources/AppIcon.icns` into `~/Applications/Mac Health.app`.\n- ⚙️ **Under the Hood**: Added `TreemapLayoutTests` (area conservation, non-overlap, nested inset bounds, extreme size skew) and synced `CFBundleShortVersionString` + `CFBundleIconFile` in `scripts/package-app.sh`.",
       "wordCount": 267,
       "searchText": "mac health v2.0.0 beta 1 mole × liquid glass overhaul, nested treemap & custom icon v1.1.0 nailed the core safety and gemini advisor mechanics, but the interface still carried flat uniform cards and raw system checkboxes that felt more like a developer utility than an inviting mac app. beta 1 brings the entire mole × daisydisk × liquid glass visual overhaul to life across adaptive light and dark modes, pairs the sunburst with a grandperspective-style nested pastel treemap, and introduces a custom macos app icon. - ✨ luminous hero overview & real macos icons : redesigned overview around an iridescent mint-lavender-sky hero card with a segmented pastel apfs donut ring, bold sf pro rounded free-space readout, an amber vertical-bar waveform meter in memory & swap, a shield ok system card, and a top memory apps strip displaying real application icons via appiconcache. - ✨ nested pastel treemap & collector glow : added a squarified treemaplayout engine and interactive treemapview (nested folder bento cards, hover tooltips, drag-to-collector, right-click advisor menus) alongside a sunburst | treemap switcher, plus upgraded collector bin 2.0 with mini staged file icons and demand-started spinning purple-rose add bursts & mint-lavender cleanse sweeps. - 🎨 sculptural smart clean, adaptive contrast & custom icon : replaced dense tier 1 rows with three pastel bento hero tiles (stale caches, apfs snapshots, finder trash), redesigned dusty apps & tier 2 rows with real file icons and pastel age pills, added wcag-aa darkened light mode ink (machealthpalette.readableaccent), rendered inline markdown in the advisor drawer, and bundled resources/appicon.icns into /applications/mac health.app. - ⚙️ under the hood : added treemaplayouttests (area conservation, non-overlap, nested inset bounds, extreme size skew) and synced cfbundleshortversionstring + cfbundleiconfile in scripts/package-app.sh.",
-      "commitsOnDate": 6,
+      "commitsOnDate": 7,
       "commits": [
         {
           "hash": "91d6705",
@@ -495,9 +567,15 @@
           "timestamp": "2026-12-14T21:23:55+00:00",
           "timeLabel": "21:23",
           "subject": "Bump to v2.0.0 BETA 2 with strict beta cadence rule and changelog — v2.0.0 BETA 2 [docs/release]"
+        },
+        {
+          "hash": "1ee823a",
+          "timestamp": "2026-12-14T21:41:40+00:00",
+          "timeLabel": "21:41",
+          "subject": "Fix Collector Bin freeze and add instant hover tooltips — v2.0.0 BETA 3 [fix/app]"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
       "id": "mac-health-2026-12-13-v1-1-0-0",
@@ -1298,7 +1376,7 @@
       "orderIndex": 5
     },
     {
-      "id": "mac-health-2026-12-12-v1-0-0-beta-2-4",
+      "id": "mac-health-2026-12-12-v1-0-0-beta-2-5",
       "projectSlug": "mac-health",
       "projectName": "Mac Health",
       "projectAccent": "#0F766E",
@@ -1367,10 +1445,10 @@
           "subject": "Harden vault bundle check, sunburst caching, and scan race — v1.0.0 [fix/core-app]"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
-      "id": "mac-health-2026-12-11-v1-0-0-beta-1-5",
+      "id": "mac-health-2026-12-11-v1-0-0-beta-1-6",
       "projectSlug": "mac-health",
       "projectName": "Mac Health",
       "projectAccent": "#0F766E",
@@ -1397,7 +1475,7 @@
           "subject": "feat: initial Mac Health native SwiftUI app"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 6
     },
     {
       "id": "cadence-2026-12-06-v0-1-0-beta-6",
