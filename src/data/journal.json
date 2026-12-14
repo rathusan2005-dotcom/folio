@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-14T22:30:13.661Z",
+  "generatedAt": "2026-12-14T22:31:06.569Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 166,
-    "milestoneCount": 99,
+    "releaseCount": 167,
+    "milestoneCount": 100,
     "majorCount": 11,
-    "commitCount": 411,
+    "commitCount": 413,
     "activeDays": 29,
-    "sessionCount": 55,
-    "estimatedHours": 66.7,
+    "sessionCount": 56,
+    "estimatedHours": 67,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-14"
   },
@@ -40,18 +40,37 @@
       18,
       35,
       29,
-      48,
+      50,
       17
     ],
     "peakHour": 22,
-    "peakHourCommits": 48,
+    "peakHourCommits": 50,
     "nightSharePct": 58,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 34876,
-    "averageEntryWords": 210
+    "totalDiaryWords": 35290,
+    "averageEntryWords": 211
   },
   "projects": [
+    {
+      "slug": "atomic-flow",
+      "folderName": "atomic flow",
+      "displayName": "Atomic Flow",
+      "tagline": "Identity-based habit architecture, iOS Live Activities, and atmosphere engine.",
+      "accent": "#4F46E5",
+      "icon": "/icons/atomic-flow.png",
+      "latestVersion": "v8.1.0",
+      "latestDate": "2026-12-14",
+      "firstDate": "2026-07-25",
+      "releaseCount": 128,
+      "milestoneCount": 67,
+      "commitCount": 276,
+      "activeDays": 12,
+      "sessionCount": 26,
+      "estimatedHours": 40.8,
+      "hasGit": true,
+      "changelogPath": "atomic flow/.agents/CHANGELOG.md"
+    },
     {
       "slug": "cadence",
       "folderName": "cadence",
@@ -102,7 +121,7 @@
       "firstDate": "2026-12-12",
       "releaseCount": 6,
       "milestoneCount": 4,
-      "commitCount": 16,
+      "commitCount": 17,
       "activeDays": 3,
       "sessionCount": 3,
       "estimatedHours": 4.4,
@@ -184,25 +203,6 @@
       "estimatedHours": 8.6,
       "hasGit": true,
       "changelogPath": "shirttracker/.agents/CHANGELOG.md"
-    },
-    {
-      "slug": "atomic-flow",
-      "folderName": "atomic flow",
-      "displayName": "Atomic Flow",
-      "tagline": "Identity-based habit architecture, iOS Live Activities, and atmosphere engine.",
-      "accent": "#4F46E5",
-      "icon": "/icons/atomic-flow.png",
-      "latestVersion": "v8.0.0",
-      "latestDate": "2026-08-10",
-      "firstDate": "2026-07-25",
-      "releaseCount": 127,
-      "milestoneCount": 66,
-      "commitCount": 275,
-      "activeDays": 11,
-      "sessionCount": 25,
-      "estimatedHours": 40.5,
-      "hasGit": true,
-      "changelogPath": "atomic flow/.agents/CHANGELOG.md"
     }
   ],
   "activityByMonth": [
@@ -338,9 +338,9 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 55,
-      "totalReleases": 21,
-      "totalEstimatedHours": 10.3,
+      "totalCommits": 57,
+      "totalReleases": 22,
+      "totalEstimatedHours": 10.6,
       "activeDays": 5,
       "projects": [
         {
@@ -355,7 +355,7 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 16,
+          "commits": 17,
           "releases": 6,
           "estimatedHours": 4.4
         },
@@ -384,6 +384,14 @@
           "estimatedHours": 0.3
         },
         {
+          "projectSlug": "atomic-flow",
+          "projectName": "Atomic Flow",
+          "accent": "#4F46E5",
+          "commits": 1,
+          "releases": 1,
+          "estimatedHours": 0.3
+        },
+        {
           "projectSlug": "sonic-chronicle",
           "projectName": "Sonic Chronicle",
           "accent": "#B47A1E",
@@ -395,6 +403,36 @@
     }
   ],
   "entries": [
+    {
+      "id": "atomic-flow-2026-12-14-v8-1-0-0",
+      "projectSlug": "atomic-flow",
+      "projectName": "Atomic Flow",
+      "projectAccent": "#4F46E5",
+      "projectIcon": "/icons/atomic-flow.png",
+      "version": "v8.1.0",
+      "versionNumeric": [
+        8,
+        1,
+        0
+      ],
+      "isBeta": false,
+      "tier": "minor",
+      "title": "Vite Engine Modularization, Performance Overhaul & Apple Liquid Glass Visual Refresh",
+      "date": "2026-12-14",
+      "bodyMarkdown": "> **The Why:** Feature freeze in `v8.0.0` proved Atomic Flow had every habit mechanic it needed—but years of rapid iteration inside a single 13,940-line `index.html` monolith had quietly accumulated invisible friction: 58 `transition: all` rules, stacked `backdrop-filter` blurs, a layout-thrashing filter glider loop, a 1.2-second completion persistence race condition, UTC-vs-local recurring reset drift, and scattered emoji UI chrome that kept the interface just short of native Apple craft.\n>\n> `v8.1.0` is our deep foundation and visual craft pass—re-architecting the entire codebase into a modular Vite + Vitest engine while keeping a zero-CORS single-file root `index.html` for GitHub Pages, macOS desktop, and iOS WebViews, and elevating every pixel to feel like a native Apple Liquid Glass app.\n\n- ✨ **Unified SF-Symbols SVG Icon System & Calm Card Hierarchy**: Replaced UI chrome emojis across the brand squircle, command header, live Cloud Sync status indicator, Momentum strip, semantic energy filter orbs, toolbar actions, task cards, Victory Hall trophy emblem, Rest Banner, Trash Bin, and Brain Dump FAB with a crisp 1.85px-stroke SVG icon library (`src/js/core/icons.js`). Secondary task card utilities (`Crown`, `Edit`, `Trash`) now rest softly at low opacity on desktop and reveal cleanly on hover/focus, paired with a custom animated SVG checkmark.\n- 🎨 **100% Native Apple SF Pro Typography, Frosted-Ceramic Texture & 4-Step Dark Elevation**: Removed external Google Fonts in favor of pure native Apple `SF Pro Display` / `SF Pro Text` / `SF Mono` with tighter optical tracking and tabular numerals across all counters and timers. Added a subtle inline-SVG micro-grain surface texture, tightened the Header + Momentum strip to pull Identity Pillars higher above the fold, rebalanced all four palettes (`Chai`, `Terracotta`, `Cocoa`, `Midnight`) to WCAG AA+ contrast with crisp 4-step dark-mode elevation, fixed the dark-mode Brain Dump FAB, and perfected single-row iPhone 16 Pro (`393px`) header and momentum ergonomics.\n- ⚙️ **Vite Single-File Architecture, Vitest Suite & Zero-Stutter Engine**: Split the 13,940-line monolith into 8 CSS layers (`src/styles/`) and modular ES domains (`src/js/core/` + `src/js/app/`) backed by 14 Vitest unit tests (`tests/core.test.js`) and `vite-plugin-singlefile` (~24% smaller raw bundle, ~12% smaller gzip). Purged all 58 `transition: all` and 12 static `will-change` leaks, upgraded the energy filter glider to GPU `translate3d()`, added system-level `prefers-reduced-motion` + `document.hidden` particle pausing, coalesced `persist()` with `pagehide`/`beforeunload` flushes, unified canonical state serialization across `localStorage` and Supabase (fixing remote theme-sync mismatches, WebSocket channel leaks, and `highlightTaskId: null` clearing), fixed local-midnight recurring resets and exact subtask history removal, and fixed Stage 1 Zen timer drift and 2-Finger Duel timer leaks.",
+      "wordCount": 414,
+      "searchText": "atomic flow v8.1.0 vite engine modularization, performance overhaul & apple liquid glass visual refresh the why: feature freeze in v8.0.0 proved atomic flow had every habit mechanic it needed—but years of rapid iteration inside a single 13,940-line index.html monolith had quietly accumulated invisible friction: 58 transition: all rules, stacked backdrop-filter blurs, a layout-thrashing filter glider loop, a 1.2-second completion persistence race condition, utc-vs-local recurring reset drift, and scattered emoji ui chrome that kept the interface just short of native apple craft. v8.1.0 is our deep foundation and visual craft pass—re-architecting the entire codebase into a modular vite + vitest engine while keeping a zero-cors single-file root index.html for github pages, macos desktop, and ios webviews, and elevating every pixel to feel like a native apple liquid glass app. - ✨ unified sf-symbols svg icon system & calm card hierarchy : replaced ui chrome emojis across the brand squircle, command header, live cloud sync status indicator, momentum strip, semantic energy filter orbs, toolbar actions, task cards, victory hall trophy emblem, rest banner, trash bin, and brain dump fab with a crisp 1.85px-stroke svg icon library (src/js/core/icons.js). secondary task card utilities (crown, edit, trash) now rest softly at low opacity on desktop and reveal cleanly on hover/focus, paired with a custom animated svg checkmark. - 🎨 100% native apple sf pro typography, frosted-ceramic texture & 4-step dark elevation : removed external google fonts in favor of pure native apple sf pro display / sf pro text / sf mono with tighter optical tracking and tabular numerals across all counters and timers. added a subtle inline-svg micro-grain surface texture, tightened the header + momentum strip to pull identity pillars higher above the fold, rebalanced all four palettes (chai, terracotta, cocoa, midnight) to wcag aa+ contrast with crisp 4-step dark-mode elevation, fixed the dark-mode brain dump fab, and perfected single-row iphone 16 pro (393px) header and momentum ergonomics. - ⚙️ vite single-file architecture, vitest suite & zero-stutter engine : split the 13,940-line monolith into 8 css layers (src/styles/) and modular es domains (src/js/core/ + src/js/app/) backed by 14 vitest unit tests (tests/core.test.js) and vite-plugin-singlefile ( 24% smaller raw bundle, 12% smaller gzip). purged all 58 transition: all and 12 static will-change leaks, upgraded the energy filter glider to gpu translate3d(), added system-level prefers-reduced-motion + document.hidden particle pausing, coalesced persist() with pagehide/beforeunload flushes, unified canonical state serialization across localstorage and supabase (fixing remote theme-sync mismatches, websocket channel leaks, and highlighttaskid: null clearing), fixed local-midnight recurring resets and exact subtask history removal, and fixed stage 1 zen timer drift and 2-finger duel timer leaks.",
+      "commitsOnDate": 1,
+      "commits": [
+        {
+          "hash": "6ab5da6",
+          "timestamp": "2026-12-14T22:30:55+00:00",
+          "timeLabel": "22:30",
+          "subject": "Vite engine modularization, performance overhaul & Apple Liquid Glass refresh — v8.1.0 [feat/ui]"
+        }
+      ],
+      "orderIndex": 0
+    },
     {
       "id": "cadence-2026-12-14-v1-0-0-0",
       "projectSlug": "cadence",
@@ -2932,7 +2970,7 @@
       "orderIndex": 0
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-0-0",
+      "id": "atomic-flow-2026-08-10-v8-0-0-1",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -3403,10 +3441,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 0
+      "orderIndex": 1
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-10-beta-50",
+      "id": "atomic-flow-2026-08-10-v8-0-10-beta-51",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -3877,10 +3915,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 50
+      "orderIndex": 51
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-9-beta-51",
+      "id": "atomic-flow-2026-08-10-v8-0-9-beta-52",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -4351,10 +4389,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 51
+      "orderIndex": 52
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-8-beta-52",
+      "id": "atomic-flow-2026-08-10-v8-0-8-beta-53",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -4825,10 +4863,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 52
+      "orderIndex": 53
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-7-beta-53",
+      "id": "atomic-flow-2026-08-10-v8-0-7-beta-54",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -5299,10 +5337,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 53
+      "orderIndex": 54
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-6-beta-54",
+      "id": "atomic-flow-2026-08-10-v8-0-6-beta-55",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -5773,10 +5811,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 54
+      "orderIndex": 55
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-5-beta-55",
+      "id": "atomic-flow-2026-08-10-v8-0-5-beta-56",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -6247,10 +6285,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 55
+      "orderIndex": 56
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-4-beta-89",
+      "id": "atomic-flow-2026-08-10-v8-0-4-beta-90",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -6721,10 +6759,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 89
+      "orderIndex": 90
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-3-beta-90",
+      "id": "atomic-flow-2026-08-10-v8-0-3-beta-91",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -7195,10 +7233,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 90
+      "orderIndex": 91
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-2-beta-91",
+      "id": "atomic-flow-2026-08-10-v8-0-2-beta-92",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -7669,10 +7707,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 91
+      "orderIndex": 92
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-1-beta-92",
+      "id": "atomic-flow-2026-08-10-v8-0-1-beta-93",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -8143,10 +8181,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 92
+      "orderIndex": 93
     },
     {
-      "id": "atomic-flow-2026-08-10-v8-0-0-beta-93",
+      "id": "atomic-flow-2026-08-10-v8-0-0-beta-94",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -8617,10 +8655,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 93
+      "orderIndex": 94
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-8-2-beta-56",
+      "id": "atomic-flow-2026-08-10-v7-8-2-beta-57",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -9091,10 +9129,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 56
+      "orderIndex": 57
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-8-1-beta-57",
+      "id": "atomic-flow-2026-08-10-v7-8-1-beta-58",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -9565,10 +9603,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 57
+      "orderIndex": 58
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-8-0-beta-58",
+      "id": "atomic-flow-2026-08-10-v7-8-0-beta-59",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -10039,10 +10077,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 58
+      "orderIndex": 59
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-7-1-1",
+      "id": "atomic-flow-2026-08-10-v7-7-1-2",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -10513,10 +10551,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 2
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-7-0-2",
+      "id": "atomic-flow-2026-08-10-v7-7-0-3",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -10987,10 +11025,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-6-0-3",
+      "id": "atomic-flow-2026-08-10-v7-6-0-4",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -11461,10 +11499,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-6-6-beta-59",
+      "id": "atomic-flow-2026-08-10-v7-6-6-beta-60",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -11935,10 +11973,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 59
+      "orderIndex": 60
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-6-5-beta-60",
+      "id": "atomic-flow-2026-08-10-v7-6-5-beta-61",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -12409,10 +12447,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 60
+      "orderIndex": 61
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-6-4-beta-61",
+      "id": "atomic-flow-2026-08-10-v7-6-4-beta-62",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -12883,10 +12921,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 61
+      "orderIndex": 62
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-6-3-beta-62",
+      "id": "atomic-flow-2026-08-10-v7-6-3-beta-63",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -13357,10 +13395,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 62
+      "orderIndex": 63
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-6-2-beta-63",
+      "id": "atomic-flow-2026-08-10-v7-6-2-beta-64",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -13831,10 +13869,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 63
+      "orderIndex": 64
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-6-1-beta-64",
+      "id": "atomic-flow-2026-08-10-v7-6-1-beta-65",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -14305,10 +14343,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 64
+      "orderIndex": 65
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-6-0-beta-65",
+      "id": "atomic-flow-2026-08-10-v7-6-0-beta-66",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -14779,10 +14817,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 65
+      "orderIndex": 66
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-5-2-4",
+      "id": "atomic-flow-2026-08-10-v7-5-2-5",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -15253,10 +15291,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-5-1-5",
+      "id": "atomic-flow-2026-08-10-v7-5-1-6",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -15727,10 +15765,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 6
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-5-0-6",
+      "id": "atomic-flow-2026-08-10-v7-5-0-7",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -16201,10 +16239,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 6
+      "orderIndex": 7
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-5-4-beta-66",
+      "id": "atomic-flow-2026-08-10-v7-5-4-beta-67",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -16675,10 +16713,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 66
+      "orderIndex": 67
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-5-3-beta-67",
+      "id": "atomic-flow-2026-08-10-v7-5-3-beta-68",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -17149,10 +17187,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 67
+      "orderIndex": 68
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-5-2-beta-68",
+      "id": "atomic-flow-2026-08-10-v7-5-2-beta-69",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -17623,10 +17661,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 68
+      "orderIndex": 69
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-5-1-beta-69",
+      "id": "atomic-flow-2026-08-10-v7-5-1-beta-70",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -18097,10 +18135,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 69
+      "orderIndex": 70
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-5-0-beta-70",
+      "id": "atomic-flow-2026-08-10-v7-5-0-beta-71",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -18571,10 +18609,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 70
+      "orderIndex": 71
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-4-0-7",
+      "id": "atomic-flow-2026-08-10-v7-4-0-8",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -19045,10 +19083,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 7
+      "orderIndex": 8
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-4-4-beta-71",
+      "id": "atomic-flow-2026-08-10-v7-4-4-beta-72",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -19519,10 +19557,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 71
+      "orderIndex": 72
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-4-3-beta-72",
+      "id": "atomic-flow-2026-08-10-v7-4-3-beta-73",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -19993,10 +20031,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 72
+      "orderIndex": 73
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-4-2-beta-73",
+      "id": "atomic-flow-2026-08-10-v7-4-2-beta-74",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -20467,10 +20505,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 73
+      "orderIndex": 74
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-4-1-beta-74",
+      "id": "atomic-flow-2026-08-10-v7-4-1-beta-75",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -20941,10 +20979,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 74
+      "orderIndex": 75
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-4-0-beta-75",
+      "id": "atomic-flow-2026-08-10-v7-4-0-beta-76",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -21415,10 +21453,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 75
+      "orderIndex": 76
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-0-8",
+      "id": "atomic-flow-2026-08-10-v7-3-0-9",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -21889,10 +21927,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 8
+      "orderIndex": 9
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-23-beta-76",
+      "id": "atomic-flow-2026-08-10-v7-3-23-beta-77",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -22363,10 +22401,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 76
+      "orderIndex": 77
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-22-beta-77",
+      "id": "atomic-flow-2026-08-10-v7-3-22-beta-78",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -22837,10 +22875,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 77
+      "orderIndex": 78
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-21-beta-78",
+      "id": "atomic-flow-2026-08-10-v7-3-21-beta-79",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -23311,10 +23349,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 78
+      "orderIndex": 79
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-20-beta-79",
+      "id": "atomic-flow-2026-08-10-v7-3-20-beta-80",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -23785,10 +23823,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 79
+      "orderIndex": 80
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-19-beta-80",
+      "id": "atomic-flow-2026-08-10-v7-3-19-beta-81",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -24259,10 +24297,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 80
+      "orderIndex": 81
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-18-beta-81",
+      "id": "atomic-flow-2026-08-10-v7-3-18-beta-82",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -24733,10 +24771,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 81
+      "orderIndex": 82
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-17-beta-82",
+      "id": "atomic-flow-2026-08-10-v7-3-17-beta-83",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -25207,10 +25245,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 82
+      "orderIndex": 83
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-16-beta-83",
+      "id": "atomic-flow-2026-08-10-v7-3-16-beta-84",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -25681,10 +25719,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 83
+      "orderIndex": 84
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-15-beta-84",
+      "id": "atomic-flow-2026-08-10-v7-3-15-beta-85",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -26155,10 +26193,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 84
+      "orderIndex": 85
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-14-beta-85",
+      "id": "atomic-flow-2026-08-10-v7-3-14-beta-86",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -26629,10 +26667,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 85
+      "orderIndex": 86
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-13-beta-86",
+      "id": "atomic-flow-2026-08-10-v7-3-13-beta-87",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -27103,10 +27141,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 86
+      "orderIndex": 87
     },
     {
-      "id": "atomic-flow-2026-08-10-v7-3-12-beta-87",
+      "id": "atomic-flow-2026-08-10-v7-3-12-beta-88",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -27577,10 +27615,10 @@
           "subject": "Move v8 BETA entries to correct section, rewrite README for v8.0.0 — v8.0.0 [docs]"
         }
       ],
-      "orderIndex": 87
+      "orderIndex": 88
     },
     {
-      "id": "atomic-flow-2026-08-09-v7-3-11-beta-88",
+      "id": "atomic-flow-2026-08-09-v7-3-11-beta-89",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -27607,10 +27645,10 @@
           "subject": "Fix unclosed theme-modal tags causing downstream modal freeze — v7.3.11 BETA [fix/critical]"
         }
       ],
-      "orderIndex": 88
+      "orderIndex": 89
     },
     {
-      "id": "atomic-flow-2026-08-06-v7-3-10-beta-94",
+      "id": "atomic-flow-2026-08-06-v7-3-10-beta-95",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -27643,10 +27681,10 @@
           "subject": "Add v7.3.10 BETA changelog: backdrop-filter compositor stale-layer fix — v7.3.10 BETA [docs]"
         }
       ],
-      "orderIndex": 94
+      "orderIndex": 95
     },
     {
-      "id": "atomic-flow-2026-08-05-v7-3-9-beta-95",
+      "id": "atomic-flow-2026-08-05-v7-3-9-beta-96",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -27835,10 +27873,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 95
+      "orderIndex": 96
     },
     {
-      "id": "atomic-flow-2026-08-05-v7-3-8-beta-96",
+      "id": "atomic-flow-2026-08-05-v7-3-8-beta-97",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -28027,10 +28065,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 96
+      "orderIndex": 97
     },
     {
-      "id": "atomic-flow-2026-08-05-v7-3-7-beta-97",
+      "id": "atomic-flow-2026-08-05-v7-3-7-beta-98",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -28219,10 +28257,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 97
+      "orderIndex": 98
     },
     {
-      "id": "atomic-flow-2026-08-05-v7-3-6-beta-98",
+      "id": "atomic-flow-2026-08-05-v7-3-6-beta-99",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -28411,10 +28449,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 98
+      "orderIndex": 99
     },
     {
-      "id": "atomic-flow-2026-08-05-v7-3-5-beta-99",
+      "id": "atomic-flow-2026-08-05-v7-3-5-beta-100",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -28603,10 +28641,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 99
+      "orderIndex": 100
     },
     {
-      "id": "atomic-flow-2026-08-05-v7-2-0-9",
+      "id": "atomic-flow-2026-08-05-v7-2-0-10",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -28795,10 +28833,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 9
+      "orderIndex": 10
     },
     {
-      "id": "atomic-flow-2026-08-05-v7-2-5-beta-104",
+      "id": "atomic-flow-2026-08-05-v7-2-5-beta-105",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -28987,10 +29025,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 104
+      "orderIndex": 105
     },
     {
-      "id": "atomic-flow-2026-08-05-v0-1-0-100",
+      "id": "atomic-flow-2026-08-05-v0-1-0-101",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -29179,10 +29217,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 100
+      "orderIndex": 101
     },
     {
-      "id": "atomic-flow-2026-08-05-v0-1-0-101",
+      "id": "atomic-flow-2026-08-05-v0-1-0-102",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -29371,10 +29409,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 101
+      "orderIndex": 102
     },
     {
-      "id": "atomic-flow-2026-08-05-v0-1-0-102",
+      "id": "atomic-flow-2026-08-05-v0-1-0-103",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -29563,10 +29601,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 102
+      "orderIndex": 103
     },
     {
-      "id": "atomic-flow-2026-08-05-v0-1-0-103",
+      "id": "atomic-flow-2026-08-05-v0-1-0-104",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -29755,10 +29793,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 103
+      "orderIndex": 104
     },
     {
-      "id": "atomic-flow-2026-08-05-v0-1-0-105",
+      "id": "atomic-flow-2026-08-05-v0-1-0-106",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -29947,10 +29985,10 @@
           "subject": "Strip opacity transition from modal-overlay — snap-visible fix — v7.3.9 BETA [fix/ui]"
         }
       ],
-      "orderIndex": 105
+      "orderIndex": 106
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-8-10",
+      "id": "atomic-flow-2026-08-04-v7-1-8-11",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -30145,10 +30183,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 10
+      "orderIndex": 11
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-7-11",
+      "id": "atomic-flow-2026-08-04-v7-1-7-12",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -30343,10 +30381,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 11
+      "orderIndex": 12
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-6-12",
+      "id": "atomic-flow-2026-08-04-v7-1-6-13",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -30541,10 +30579,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 12
+      "orderIndex": 13
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-5-13",
+      "id": "atomic-flow-2026-08-04-v7-1-5-14",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -30739,10 +30777,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 13
+      "orderIndex": 14
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-4-14",
+      "id": "atomic-flow-2026-08-04-v7-1-4-15",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -30937,10 +30975,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 14
+      "orderIndex": 15
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-3-15",
+      "id": "atomic-flow-2026-08-04-v7-1-3-16",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -31135,10 +31173,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 15
+      "orderIndex": 16
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-2-16",
+      "id": "atomic-flow-2026-08-04-v7-1-2-17",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -31333,10 +31371,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 16
+      "orderIndex": 17
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-1-17",
+      "id": "atomic-flow-2026-08-04-v7-1-1-18",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -31531,10 +31569,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 17
+      "orderIndex": 18
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-0-18",
+      "id": "atomic-flow-2026-08-04-v7-1-0-19",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -31729,10 +31767,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 18
+      "orderIndex": 19
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-0-19",
+      "id": "atomic-flow-2026-08-04-v7-1-0-20",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -31927,10 +31965,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 19
+      "orderIndex": 20
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-4-beta-108",
+      "id": "atomic-flow-2026-08-04-v7-1-4-beta-109",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -32125,10 +32163,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 108
+      "orderIndex": 109
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-3-beta-109",
+      "id": "atomic-flow-2026-08-04-v7-1-3-beta-110",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -32323,10 +32361,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 109
+      "orderIndex": 110
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-2-beta-110",
+      "id": "atomic-flow-2026-08-04-v7-1-2-beta-111",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -32521,10 +32559,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 110
+      "orderIndex": 111
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-1-1-beta-111",
+      "id": "atomic-flow-2026-08-04-v7-1-1-beta-112",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -32719,10 +32757,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 111
+      "orderIndex": 112
     },
     {
-      "id": "atomic-flow-2026-08-04-v7-0-0-20",
+      "id": "atomic-flow-2026-08-04-v7-0-0-21",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -32917,10 +32955,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 20
+      "orderIndex": 21
     },
     {
-      "id": "atomic-flow-2026-08-04-v6-0-0-21",
+      "id": "atomic-flow-2026-08-04-v6-0-0-22",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -33115,10 +33153,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 21
+      "orderIndex": 22
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-106",
+      "id": "atomic-flow-2026-08-04-v0-1-0-107",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -33313,10 +33351,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 106
+      "orderIndex": 107
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-107",
+      "id": "atomic-flow-2026-08-04-v0-1-0-108",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -33511,10 +33549,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 107
+      "orderIndex": 108
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-112",
+      "id": "atomic-flow-2026-08-04-v0-1-0-113",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -33709,10 +33747,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 112
+      "orderIndex": 113
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-113",
+      "id": "atomic-flow-2026-08-04-v0-1-0-114",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -33907,10 +33945,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 113
+      "orderIndex": 114
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-114",
+      "id": "atomic-flow-2026-08-04-v0-1-0-115",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -34105,10 +34143,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 114
+      "orderIndex": 115
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-115",
+      "id": "atomic-flow-2026-08-04-v0-1-0-116",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -34303,10 +34341,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 115
+      "orderIndex": 116
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-116",
+      "id": "atomic-flow-2026-08-04-v0-1-0-117",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -34501,10 +34539,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 116
+      "orderIndex": 117
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-117",
+      "id": "atomic-flow-2026-08-04-v0-1-0-118",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -34699,10 +34737,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 117
+      "orderIndex": 118
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-118",
+      "id": "atomic-flow-2026-08-04-v0-1-0-119",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -34897,10 +34935,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 118
+      "orderIndex": 119
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-119",
+      "id": "atomic-flow-2026-08-04-v0-1-0-120",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35095,10 +35133,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 119
+      "orderIndex": 120
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-120",
+      "id": "atomic-flow-2026-08-04-v0-1-0-121",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35293,10 +35331,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 120
+      "orderIndex": 121
     },
     {
-      "id": "atomic-flow-2026-08-04-v0-1-0-121",
+      "id": "atomic-flow-2026-08-04-v0-1-0-122",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35491,10 +35529,10 @@
           "subject": "feat(ios): v7.1.12 - Finalized Native Animated Loading Screen & Automatic Boot Transitions"
         }
       ],
-      "orderIndex": 121
+      "orderIndex": 122
     },
     {
-      "id": "atomic-flow-2026-08-03-v6-0-0-beta-126",
+      "id": "atomic-flow-2026-08-03-v6-0-0-beta-127",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35557,10 +35595,10 @@
           "subject": "Fix text alignment & clamp calculation, round card boxes & circular icon buttons — v6.0.3 BETA"
         }
       ],
-      "orderIndex": 126
+      "orderIndex": 127
     },
     {
-      "id": "atomic-flow-2026-08-03-v0-1-0-22",
+      "id": "atomic-flow-2026-08-03-v0-1-0-23",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35623,10 +35661,10 @@
           "subject": "Fix text alignment & clamp calculation, round card boxes & circular icon buttons — v6.0.3 BETA"
         }
       ],
-      "orderIndex": 22
+      "orderIndex": 23
     },
     {
-      "id": "atomic-flow-2026-08-03-v0-1-0-23",
+      "id": "atomic-flow-2026-08-03-v0-1-0-24",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35689,10 +35727,10 @@
           "subject": "Fix text alignment & clamp calculation, round card boxes & circular icon buttons — v6.0.3 BETA"
         }
       ],
-      "orderIndex": 23
+      "orderIndex": 24
     },
     {
-      "id": "atomic-flow-2026-08-03-v0-1-0-122",
+      "id": "atomic-flow-2026-08-03-v0-1-0-123",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35755,10 +35793,10 @@
           "subject": "Fix text alignment & clamp calculation, round card boxes & circular icon buttons — v6.0.3 BETA"
         }
       ],
-      "orderIndex": 122
+      "orderIndex": 123
     },
     {
-      "id": "atomic-flow-2026-08-03-v0-1-0-123",
+      "id": "atomic-flow-2026-08-03-v0-1-0-124",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35821,10 +35859,10 @@
           "subject": "Fix text alignment & clamp calculation, round card boxes & circular icon buttons — v6.0.3 BETA"
         }
       ],
-      "orderIndex": 123
+      "orderIndex": 124
     },
     {
-      "id": "atomic-flow-2026-08-03-v0-1-0-124",
+      "id": "atomic-flow-2026-08-03-v0-1-0-125",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35887,10 +35925,10 @@
           "subject": "Fix text alignment & clamp calculation, round card boxes & circular icon buttons — v6.0.3 BETA"
         }
       ],
-      "orderIndex": 124
+      "orderIndex": 125
     },
     {
-      "id": "atomic-flow-2026-08-03-v0-1-0-125",
+      "id": "atomic-flow-2026-08-03-v0-1-0-126",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -35953,10 +35991,10 @@
           "subject": "Fix text alignment & clamp calculation, round card boxes & circular icon buttons — v6.0.3 BETA"
         }
       ],
-      "orderIndex": 125
+      "orderIndex": 126
     },
     {
-      "id": "atomic-flow-2026-07-30-v0-1-0-24",
+      "id": "atomic-flow-2026-07-30-v0-1-0-25",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -36091,10 +36129,10 @@
           "subject": "Reorganize view mode glider and collapsible pillars as minor updates — v5.7.30"
         }
       ],
-      "orderIndex": 24
+      "orderIndex": 25
     },
     {
-      "id": "atomic-flow-2026-07-30-v0-1-0-25",
+      "id": "atomic-flow-2026-07-30-v0-1-0-26",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -36229,10 +36267,10 @@
           "subject": "Reorganize view mode glider and collapsible pillars as minor updates — v5.7.30"
         }
       ],
-      "orderIndex": 25
+      "orderIndex": 26
     },
     {
-      "id": "atomic-flow-2026-07-30-v0-1-0-26",
+      "id": "atomic-flow-2026-07-30-v0-1-0-27",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -36367,10 +36405,10 @@
           "subject": "Reorganize view mode glider and collapsible pillars as minor updates — v5.7.30"
         }
       ],
-      "orderIndex": 26
+      "orderIndex": 27
     },
     {
-      "id": "atomic-flow-2026-07-30-v0-1-0-27",
+      "id": "atomic-flow-2026-07-30-v0-1-0-28",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -36505,10 +36543,10 @@
           "subject": "Reorganize view mode glider and collapsible pillars as minor updates — v5.7.30"
         }
       ],
-      "orderIndex": 27
+      "orderIndex": 28
     },
     {
-      "id": "atomic-flow-2026-07-30-v0-1-0-28",
+      "id": "atomic-flow-2026-07-30-v0-1-0-29",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -36643,10 +36681,10 @@
           "subject": "Reorganize view mode glider and collapsible pillars as minor updates — v5.7.30"
         }
       ],
-      "orderIndex": 28
+      "orderIndex": 29
     },
     {
-      "id": "atomic-flow-2026-07-30-v0-1-0-29",
+      "id": "atomic-flow-2026-07-30-v0-1-0-30",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -36781,10 +36819,10 @@
           "subject": "Reorganize view mode glider and collapsible pillars as minor updates — v5.7.30"
         }
       ],
-      "orderIndex": 29
+      "orderIndex": 30
     },
     {
-      "id": "atomic-flow-2026-07-30-v0-1-0-30",
+      "id": "atomic-flow-2026-07-30-v0-1-0-31",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -36919,10 +36957,10 @@
           "subject": "Reorganize view mode glider and collapsible pillars as minor updates — v5.7.30"
         }
       ],
-      "orderIndex": 30
+      "orderIndex": 31
     },
     {
-      "id": "atomic-flow-2026-07-30-v0-1-0-31",
+      "id": "atomic-flow-2026-07-30-v0-1-0-32",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -37057,10 +37095,10 @@
           "subject": "Reorganize view mode glider and collapsible pillars as minor updates — v5.7.30"
         }
       ],
-      "orderIndex": 31
+      "orderIndex": 32
     },
     {
-      "id": "atomic-flow-2026-07-29-v0-1-0-32",
+      "id": "atomic-flow-2026-07-29-v0-1-0-33",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -37141,10 +37179,10 @@
           "subject": "Create comprehensive README documentation for Atomic Flow"
         }
       ],
-      "orderIndex": 32
+      "orderIndex": 33
     },
     {
-      "id": "atomic-flow-2026-07-28-v0-1-0-33",
+      "id": "atomic-flow-2026-07-28-v0-1-0-34",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -37345,10 +37383,10 @@
           "subject": "Add 1-click JSON backup and restore alongside Web Audio haptic soundscape engine"
         }
       ],
-      "orderIndex": 33
+      "orderIndex": 34
     },
     {
-      "id": "atomic-flow-2026-07-28-v0-1-0-34",
+      "id": "atomic-flow-2026-07-28-v0-1-0-35",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -37549,10 +37587,10 @@
           "subject": "Add 1-click JSON backup and restore alongside Web Audio haptic soundscape engine"
         }
       ],
-      "orderIndex": 34
+      "orderIndex": 35
     },
     {
-      "id": "atomic-flow-2026-07-28-v0-1-0-35",
+      "id": "atomic-flow-2026-07-28-v0-1-0-36",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -37753,10 +37791,10 @@
           "subject": "Add 1-click JSON backup and restore alongside Web Audio haptic soundscape engine"
         }
       ],
-      "orderIndex": 35
+      "orderIndex": 36
     },
     {
-      "id": "atomic-flow-2026-07-28-v0-1-0-36",
+      "id": "atomic-flow-2026-07-28-v0-1-0-37",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -37957,10 +37995,10 @@
           "subject": "Add 1-click JSON backup and restore alongside Web Audio haptic soundscape engine"
         }
       ],
-      "orderIndex": 36
+      "orderIndex": 37
     },
     {
-      "id": "atomic-flow-2026-07-28-v0-1-0-37",
+      "id": "atomic-flow-2026-07-28-v0-1-0-38",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -38161,10 +38199,10 @@
           "subject": "Add 1-click JSON backup and restore alongside Web Audio haptic soundscape engine"
         }
       ],
-      "orderIndex": 37
+      "orderIndex": 38
     },
     {
-      "id": "atomic-flow-2026-07-28-v0-1-0-38",
+      "id": "atomic-flow-2026-07-28-v0-1-0-39",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -38365,10 +38403,10 @@
           "subject": "Add 1-click JSON backup and restore alongside Web Audio haptic soundscape engine"
         }
       ],
-      "orderIndex": 38
+      "orderIndex": 39
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-39",
+      "id": "atomic-flow-2026-07-26-v0-1-0-40",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -38611,10 +38649,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 39
+      "orderIndex": 40
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-40",
+      "id": "atomic-flow-2026-07-26-v0-1-0-41",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -38857,10 +38895,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 40
+      "orderIndex": 41
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-41",
+      "id": "atomic-flow-2026-07-26-v0-1-0-42",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -39103,10 +39141,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 41
+      "orderIndex": 42
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-42",
+      "id": "atomic-flow-2026-07-26-v0-1-0-43",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -39349,10 +39387,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 42
+      "orderIndex": 43
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-43",
+      "id": "atomic-flow-2026-07-26-v0-1-0-44",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -39595,10 +39633,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 43
+      "orderIndex": 44
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-44",
+      "id": "atomic-flow-2026-07-26-v0-1-0-45",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -39841,10 +39879,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 44
+      "orderIndex": 45
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-45",
+      "id": "atomic-flow-2026-07-26-v0-1-0-46",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -40087,10 +40125,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 45
+      "orderIndex": 46
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-46",
+      "id": "atomic-flow-2026-07-26-v0-1-0-47",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -40333,10 +40371,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 46
+      "orderIndex": 47
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-47",
+      "id": "atomic-flow-2026-07-26-v0-1-0-48",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -40579,10 +40617,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 47
+      "orderIndex": 48
     },
     {
-      "id": "atomic-flow-2026-07-26-v0-1-0-48",
+      "id": "atomic-flow-2026-07-26-v0-1-0-49",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -40825,10 +40863,10 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 48
+      "orderIndex": 49
     },
     {
-      "id": "atomic-flow-2026-07-25-v0-1-0-49",
+      "id": "atomic-flow-2026-07-25-v0-1-0-50",
       "projectSlug": "atomic-flow",
       "projectName": "Atomic Flow",
       "projectAccent": "#4F46E5",
@@ -41071,7 +41109,7 @@
           "subject": "Update ROADMAP.md"
         }
       ],
-      "orderIndex": 49
+      "orderIndex": 50
     }
   ]
 }
