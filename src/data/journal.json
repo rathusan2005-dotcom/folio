@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-14T22:45:16.326Z",
+  "generatedAt": "2026-12-14T22:57:07.071Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 169,
-    "milestoneCount": 101,
+    "releaseCount": 170,
+    "milestoneCount": 102,
     "majorCount": 11,
-    "commitCount": 417,
+    "commitCount": 419,
     "activeDays": 29,
     "sessionCount": 56,
-    "estimatedHours": 67.4,
+    "estimatedHours": 67.8,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-14"
   },
@@ -40,15 +40,15 @@
       18,
       35,
       29,
-      54,
+      56,
       17
     ],
     "peakHour": 22,
-    "peakHourCommits": 54,
+    "peakHourCommits": 56,
     "nightSharePct": 59,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 35599,
+    "totalDiaryWords": 35830,
     "averageEntryWords": 211
   },
   "projects": [
@@ -78,15 +78,15 @@
       "tagline": "Zero-latency Apple Music Connect remote bridge from iPhone to macOS.",
       "accent": "#D9265A",
       "icon": "/icons/cadence.png",
-      "latestVersion": "v1.1.0",
+      "latestVersion": "v1.2.0",
       "latestDate": "2026-12-14",
       "firstDate": "2026-11-09",
-      "releaseCount": 10,
-      "milestoneCount": 9,
-      "commitCount": 14,
+      "releaseCount": 11,
+      "milestoneCount": 10,
+      "commitCount": 15,
       "activeDays": 5,
       "sessionCount": 3,
-      "estimatedHours": 1.9,
+      "estimatedHours": 2.1,
       "hasGit": true,
       "changelogPath": "cadence/.agents/CHANGELOG.md"
     },
@@ -121,10 +121,10 @@
       "firstDate": "2026-12-12",
       "releaseCount": 6,
       "milestoneCount": 4,
-      "commitCount": 19,
+      "commitCount": 20,
       "activeDays": 3,
       "sessionCount": 3,
-      "estimatedHours": 4.5,
+      "estimatedHours": 4.7,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -338,9 +338,9 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 61,
-      "totalReleases": 24,
-      "totalEstimatedHours": 10.9,
+      "totalCommits": 63,
+      "totalReleases": 25,
+      "totalEstimatedHours": 11.3,
       "activeDays": 5,
       "projects": [
         {
@@ -355,17 +355,17 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 19,
+          "commits": 20,
           "releases": 6,
-          "estimatedHours": 4.5
+          "estimatedHours": 4.7
         },
         {
           "projectSlug": "cadence",
           "projectName": "Cadence",
           "accent": "#D9265A",
-          "commits": 3,
-          "releases": 4,
-          "estimatedHours": 0.5
+          "commits": 4,
+          "releases": 5,
+          "estimatedHours": 0.7
         },
         {
           "projectSlug": "cinema-chronicle",
@@ -434,7 +434,55 @@
       "orderIndex": 0
     },
     {
-      "id": "cadence-2026-12-14-v1-1-0-0",
+      "id": "cadence-2026-12-14-v1-2-0-0",
+      "projectSlug": "cadence",
+      "projectName": "Cadence",
+      "projectAccent": "#D9265A",
+      "projectIcon": "/icons/cadence.png",
+      "version": "v1.2.0",
+      "versionNumeric": [
+        1,
+        2,
+        0
+      ],
+      "isBeta": false,
+      "tier": "minor",
+      "title": "Obsidian Liquid Glass Visual Upgrade",
+      "date": "2026-12-14",
+      "bodyMarkdown": "Cadence **v1.2.0** unifies the entire mobile remote around a crisp, dark obsidian (`#0b0c10`) Liquid Glass design language—eliminating visual clutter across Library, Playlist/Album Detail, Queue, and the interactive sheets while keeping Apple Red (`#fa2d48`) as the signature active accent and leaving Now Playing's full-bleed top-half artwork hero + adaptive accent fade completely intact.\n\nEvery workspace surface was tightened for iPhone ergonomics and scannability: Pinned Playlists now carry direct floating Play/Unpin controls, Recently Added switches to a clean single-row rounded-square album carousel, Playlist Detail showcases a floating `210px` rounded-square cover over an atmospheric top wash, and Queue gains a dedicated header with live Now Playing progress.\n\n- ✨ **Library & Detail Refresh (`src/client/index.html`, `app.js`, `style.css`)**: Minimal SVG brand mark, emoji-free editorial shelf headings, Pinned bento cards with floating Play/Star buttons, horizontal square-tile Recently Added row, inline playlist track counts (`Name (count)`), and centered `210px` rounded-square Detail covers over an atmospheric radial glow.\n- 🎨 **Now Playing, Queue & Sheet Polish (`queue.js`, `style.css`)**: Left-aligned Now Playing track metadata, Apple Red frosted active Shuffle/Repeat states, dark frosted output trigger pill, bold Queue header with frosted `Clear` pill and live mini progress bar, and artwork-headed Track Actions (`Play Next` / `Play Later`) + tight `(Active)` Audio Output rows.\n- ⚙️ **Preserved Behavioral Invariants**: Retained full-bleed top-half Now Playing hero fade, auto-hiding `Connected` pill (reappearing on disconnect), and zero `<audio>` phone isolation.",
+      "wordCount": 231,
+      "searchText": "cadence v1.2.0 obsidian liquid glass visual upgrade cadence v1.2.0 unifies the entire mobile remote around a crisp, dark obsidian ( 0b0c10) liquid glass design language—eliminating visual clutter across library, playlist/album detail, queue, and the interactive sheets while keeping apple red ( fa2d48) as the signature active accent and leaving now playing's full-bleed top-half artwork hero + adaptive accent fade completely intact. every workspace surface was tightened for iphone ergonomics and scannability: pinned playlists now carry direct floating play/unpin controls, recently added switches to a clean single-row rounded-square album carousel, playlist detail showcases a floating 210px rounded-square cover over an atmospheric top wash, and queue gains a dedicated header with live now playing progress. - ✨ library & detail refresh (src/client/index.html, app.js, style.css) : minimal svg brand mark, emoji-free editorial shelf headings, pinned bento cards with floating play/star buttons, horizontal square-tile recently added row, inline playlist track counts (name (count)), and centered 210px rounded-square detail covers over an atmospheric radial glow. - 🎨 now playing, queue & sheet polish (queue.js, style.css) : left-aligned now playing track metadata, apple red frosted active shuffle/repeat states, dark frosted output trigger pill, bold queue header with frosted clear pill and live mini progress bar, and artwork-headed track actions (play next / play later) + tight (active) audio output rows. - ⚙️ preserved behavioral invariants : retained full-bleed top-half now playing hero fade, auto-hiding connected pill (reappearing on disconnect), and zero <audio phone isolation.",
+      "commitsOnDate": 4,
+      "commits": [
+        {
+          "hash": "d53c83e",
+          "timestamp": "2026-12-14T22:29:22+00:00",
+          "timeLabel": "22:29",
+          "subject": "Graduate Cadence to stable v1.0.0 with Swift bridge and Liquid Glass remote — v1.0.0 [release]"
+        },
+        {
+          "hash": "bb3d9fb",
+          "timestamp": "2026-12-14T22:35:58+00:00",
+          "timeLabel": "22:35",
+          "subject": "Fix missing artwork fallbacks and cold-start playlist latency — v1.0.1 [fix/engine]"
+        },
+        {
+          "hash": "446ebc8",
+          "timestamp": "2026-12-14T22:45:15+00:00",
+          "timeLabel": "22:45",
+          "subject": "Add AirPlay and CoreAudio output device switcher — v1.1.0 [feat/audio]"
+        },
+        {
+          "hash": "f8be7f1",
+          "timestamp": "2026-12-14T22:57:06+00:00",
+          "timeLabel": "22:57",
+          "subject": "Upgrade mobile remote to Obsidian Liquid Glass visual style — v1.2.0 [ui/polish]"
+        }
+      ],
+      "orderIndex": 0
+    },
+    {
+      "id": "cadence-2026-12-14-v1-1-0-1",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -452,7 +500,7 @@
       "bodyMarkdown": "Controlling playback from the couch only solves half the friction if you still have to walk over to your Mac to switch between MacBook speakers, AirPods, a USB DAC, or your living room AirPlay TV. Cadence **v1.1.0** brings full output routing right into the mobile Now Playing sheet—requiring zero iOS permissions and zero extra macOS accessibility prompts.\n\nBy pairing `CoreAudio` device switching directly inside the persistent Swift helper with `Music.app`'s native AirPlay device controls, the iPhone remote acts as a unified hardware-feel audio router over your local Wi-Fi.\n\n- ✨ **Unified Output Picker (`src/client/index.html`, `app.js`)**: Added an AirPlay/output pill directly beneath the Now Playing volume slider that opens a Liquid Glass picker listing both **Mac Outputs** (Built-in, Bluetooth, USB, HDMI, Virtual) and **AirPlay** targets (HomePods, TVs) with instant active checkmarks and toast feedback.\n- 🎨 **Adaptive Liquid Glass Sheet (`src/client/style.css`)**: Styled the trigger pill to follow the artwork hero's WCAG foreground color, highlights red when routing via external AirPlay, and opens a 48pt touch-target frosted sheet above Now Playing with live refresh spin feedback.\n- ⚙️ **Native CoreAudio + AirPlay Bridge (`music-bridge.swift`, `bridge.js`, `server.js`)**: Linked `CoreAudio` into `music-bridge.swift` (`getAudioOutputs` / `setAudioOutput`), added `Music.app` AirPlay enumeration & safe `computer`-target fallback in `bridge.js`, and exposed `GET`/`POST /api/outputs`.",
       "wordCount": 208,
       "searchText": "cadence v1.1.0 airplay & mac audio output switcher controlling playback from the couch only solves half the friction if you still have to walk over to your mac to switch between macbook speakers, airpods, a usb dac, or your living room airplay tv. cadence v1.1.0 brings full output routing right into the mobile now playing sheet—requiring zero ios permissions and zero extra macos accessibility prompts. by pairing coreaudio device switching directly inside the persistent swift helper with music.app's native airplay device controls, the iphone remote acts as a unified hardware-feel audio router over your local wi-fi. - ✨ unified output picker (src/client/index.html, app.js) : added an airplay/output pill directly beneath the now playing volume slider that opens a liquid glass picker listing both mac outputs (built-in, bluetooth, usb, hdmi, virtual) and airplay targets (homepods, tvs) with instant active checkmarks and toast feedback. - 🎨 adaptive liquid glass sheet (src/client/style.css) : styled the trigger pill to follow the artwork hero's wcag foreground color, highlights red when routing via external airplay, and opens a 48pt touch-target frosted sheet above now playing with live refresh spin feedback. - ⚙️ native coreaudio + airplay bridge (music-bridge.swift, bridge.js, server.js) : linked coreaudio into music-bridge.swift (getaudiooutputs / setaudiooutput), added music.app airplay enumeration & safe computer-target fallback in bridge.js, and exposed get/post /api/outputs.",
-      "commitsOnDate": 3,
+      "commitsOnDate": 4,
       "commits": [
         {
           "hash": "d53c83e",
@@ -471,12 +519,18 @@
           "timestamp": "2026-12-14T22:45:15+00:00",
           "timeLabel": "22:45",
           "subject": "Add AirPlay and CoreAudio output device switcher — v1.1.0 [feat/audio]"
+        },
+        {
+          "hash": "f8be7f1",
+          "timestamp": "2026-12-14T22:57:06+00:00",
+          "timeLabel": "22:57",
+          "subject": "Upgrade mobile remote to Obsidian Liquid Glass visual style — v1.2.0 [ui/polish]"
         }
       ],
-      "orderIndex": 0
+      "orderIndex": 1
     },
     {
-      "id": "cadence-2026-12-14-v1-0-1-1",
+      "id": "cadence-2026-12-14-v1-0-1-2",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -494,7 +548,7 @@
       "bodyMarkdown": "- 🖼️ **Non-Library & Streaming Artwork Fix (`src/engine/bridge.js`, `server.js`)**: `getArtwork()` now checks `Music.app`'s active `current track` before scanning library tracks, fixing missing artwork on Apple Music Autoplay, Radio, and non-library songs.\n- 🔎 **iTunes Search API Fallback (`600×600`)**: When `Music.app` has no locally cached artwork (`NO_ART`), Cadence resolves track/album metadata and fetches high-resolution `600×600` cover art from `itunes.apple.com` (never caching `null`), while `/api/artwork` drops `max-age=3600` on SVG fallbacks to `no-cache`.\n- ⚡ **Zero-Wait Cold Start & Stale-While-Revalidate**: `getPlaylists()` now uses a 5-minute TTL with stale-while-revalidate + in-flight request deduplication, and `server.js` pre-warms `getState()` and `getPlaylists()` on boot.",
       "wordCount": 101,
       "searchText": "cadence v1.0.1 artwork fallbacks & zero-wait cold start - 🖼️ non-library & streaming artwork fix (src/engine/bridge.js, server.js) : getartwork() now checks music.app's active current track before scanning library tracks, fixing missing artwork on apple music autoplay, radio, and non-library songs. - 🔎 itunes search api fallback (600×600) : when music.app has no locally cached artwork (no art), cadence resolves track/album metadata and fetches high-resolution 600×600 cover art from itunes.apple.com (never caching null), while /api/artwork drops max-age=3600 on svg fallbacks to no-cache. - ⚡ zero-wait cold start & stale-while-revalidate : getplaylists() now uses a 5-minute ttl with stale-while-revalidate + in-flight request deduplication, and server.js pre-warms getstate() and getplaylists() on boot.",
-      "commitsOnDate": 3,
+      "commitsOnDate": 4,
       "commits": [
         {
           "hash": "d53c83e",
@@ -513,12 +567,18 @@
           "timestamp": "2026-12-14T22:45:15+00:00",
           "timeLabel": "22:45",
           "subject": "Add AirPlay and CoreAudio output device switcher — v1.1.0 [feat/audio]"
+        },
+        {
+          "hash": "f8be7f1",
+          "timestamp": "2026-12-14T22:57:06+00:00",
+          "timeLabel": "22:57",
+          "subject": "Upgrade mobile remote to Obsidian Liquid Glass visual style — v1.2.0 [ui/polish]"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 2
     },
     {
-      "id": "cadence-2026-12-14-v1-0-0-2",
+      "id": "cadence-2026-12-14-v1-0-0-3",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -536,7 +596,7 @@
       "bodyMarkdown": "Cadence officially graduates from its seven-milestone beta cycle to **v1.0.0**—a complete, zero-latency Apple Music Connect companion for macOS and iOS. Built from the ground up to give iPhone users effortless couch-side control over Mac-bound Hi-Fi audio without ever hijacking phone speakers or requiring fragile assistive-access permissions, Cadence bridges `Music.app` directly to Safari and iOS Home Screen PWAs over your local network.\n\nWhat began as a fast JXA feasibility experiment rapidly evolved into a rock-solid native macOS engine paired with an Apple-grade mobile interface. Over the beta cycle, Cadence conquered every major friction point of remote `Music.app` automation: eliminating 52-second playlist loads with batched Apple Events (~200ms), preserving native Up Next queues through the hidden `Cadence Up Next` rotation session, and ultimately replacing repeated `osascript` spawning with a single persistent Swift helper to keep long-uptime Macs completely free of `launchservicesd` ASN exhaustion.\n\nOn the iPhone side, Cadence pairs 60fps scrubber interpolation and instant WebSocket state sync with an edge-to-edge Liquid Glass aesthetic. Full-bleed album artwork melts seamlessly into a WCAG-aware contrast header, while a swipeable Now Playing sheet, pinned playlists, folder hierarchy, smart priority queue, and swipe-to-skip gestures turn your phone into a dedicated hardware-feel remote.\n\n- 🛡️ **Persistent Native Swift Bridge (`src/engine/music-bridge.swift`, `bridge.js`)**: Single long-lived Swift helper using in-process `OSAKit`, Darwin `libproc` process probing, and `DistributedNotificationCenter` (`com.apple.Music.playerInfo`), eliminating `osascript` polling and preventing macOS `launchservicesd` 32-bit `LSASN` overflow.\n- ⚡ **Idle-Gated Real-Time Server (`src/server/server.js`)**: Native HTTP + `ws` server on port `4000` with atomic `STATE_UPDATE` broadcasts, event-driven `playerInfo` pushes, zero idle polling when no clients are connected, and instant JPEG/2×2 mosaic artwork streaming.\n- 🎨 **Apple Liquid Glass Mobile Remote (`src/client/`)**: Top ~41% full-bleed hero with live bottom-edge RGB sampling and deterministic WCAG `#ffffff`/`#000000` contrast, linear spring physics, swipeable Now Playing sheet, 60fps scrubber, and swipe-to-skip gestures.\n- 📚 **Native Library, Album & Playlist Playback**: Folder-grouped playlists, pinned favorites, 3-row recent albums grid, and `Cadence Up Next` bulk-slice rotation inside `\"random playlist\"` for sub-second tap-to-play while keeping native Shuffle, Repeat, and Next/Prev intact.\n- 🧾 **Smart Priority Queue & iOS PWA Packaging**: Priority Up Next queue with auto-advance, strict zero-`<audio>` phone audio isolation, Home Screen manifest/icons, bounce locks, and instant unlock reconnection.",
       "wordCount": 370,
       "searchText": "cadence v1.0.0 stable v1 launch: native swift bridge, liquid glass remote & smart queue cadence officially graduates from its seven-milestone beta cycle to v1.0.0 —a complete, zero-latency apple music connect companion for macos and ios. built from the ground up to give iphone users effortless couch-side control over mac-bound hi-fi audio without ever hijacking phone speakers or requiring fragile assistive-access permissions, cadence bridges music.app directly to safari and ios home screen pwas over your local network. what began as a fast jxa feasibility experiment rapidly evolved into a rock-solid native macos engine paired with an apple-grade mobile interface. over the beta cycle, cadence conquered every major friction point of remote music.app automation: eliminating 52-second playlist loads with batched apple events ( 200ms), preserving native up next queues through the hidden cadence up next rotation session, and ultimately replacing repeated osascript spawning with a single persistent swift helper to keep long-uptime macs completely free of launchservicesd asn exhaustion. on the iphone side, cadence pairs 60fps scrubber interpolation and instant websocket state sync with an edge-to-edge liquid glass aesthetic. full-bleed album artwork melts seamlessly into a wcag-aware contrast header, while a swipeable now playing sheet, pinned playlists, folder hierarchy, smart priority queue, and swipe-to-skip gestures turn your phone into a dedicated hardware-feel remote. - 🛡️ persistent native swift bridge (src/engine/music-bridge.swift, bridge.js) : single long-lived swift helper using in-process osakit, darwin libproc process probing, and distributednotificationcenter (com.apple.music.playerinfo), eliminating osascript polling and preventing macos launchservicesd 32-bit lsasn overflow. - ⚡ idle-gated real-time server (src/server/server.js) : native http + ws server on port 4000 with atomic state update broadcasts, event-driven playerinfo pushes, zero idle polling when no clients are connected, and instant jpeg/2×2 mosaic artwork streaming. - 🎨 apple liquid glass mobile remote (src/client/) : top 41% full-bleed hero with live bottom-edge rgb sampling and deterministic wcag ffffff/ 000000 contrast, linear spring physics, swipeable now playing sheet, 60fps scrubber, and swipe-to-skip gestures. - 📚 native library, album & playlist playback : folder-grouped playlists, pinned favorites, 3-row recent albums grid, and cadence up next bulk-slice rotation inside \"random playlist\" for sub-second tap-to-play while keeping native shuffle, repeat, and next/prev intact. - 🧾 smart priority queue & ios pwa packaging : priority up next queue with auto-advance, strict zero-<audio phone audio isolation, home screen manifest/icons, bounce locks, and instant unlock reconnection.",
-      "commitsOnDate": 3,
+      "commitsOnDate": 4,
       "commits": [
         {
           "hash": "d53c83e",
@@ -555,9 +615,15 @@
           "timestamp": "2026-12-14T22:45:15+00:00",
           "timeLabel": "22:45",
           "subject": "Add AirPlay and CoreAudio output device switcher — v1.1.0 [feat/audio]"
+        },
+        {
+          "hash": "f8be7f1",
+          "timestamp": "2026-12-14T22:57:06+00:00",
+          "timeLabel": "22:57",
+          "subject": "Upgrade mobile remote to Obsidian Liquid Glass visual style — v1.2.0 [ui/polish]"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
       "id": "spring-cleaning-2026-12-14-v1-0-0-0",
@@ -1814,7 +1880,7 @@
       "orderIndex": 7
     },
     {
-      "id": "cadence-2026-12-06-v0-1-0-beta-9",
+      "id": "cadence-2026-12-06-v0-1-0-beta-10",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -1834,7 +1900,7 @@
       "searchText": "cadence v0.1.0 beta persistent native swift bridge & launchservices asn fix - 🔧 eliminated osascript polling (src/engine/music-bridge.swift, bridge.js) : replaced per-poll osascript and pgrep spawning with a single persistent swift helper using in-process osakit, darwin libproc process probing, and distributednotificationcenter (com.apple.music.playerinfo), preventing macos launchservicesd 32-bit lsasn overflow on long uptimes. - 💤 idle-gated event-driven ticker (src/server/server.js) : background state ticker now runs only while websocket clients are connected or the priority queue is non-empty, with instant push updates on playerinfo notifications and zero polling while idle.",
       "commitsOnDate": 0,
       "commits": [],
-      "orderIndex": 9
+      "orderIndex": 10
     },
     {
       "id": "spring-cleaning-2026-11-15-v0-1-0-beta-1",
@@ -1860,7 +1926,7 @@
       "orderIndex": 1
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-4",
+      "id": "cadence-2026-11-10-v0-1-0-beta-5",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -1929,10 +1995,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-5",
+      "id": "cadence-2026-11-10-v0-1-0-beta-6",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -2001,10 +2067,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 6
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-6",
+      "id": "cadence-2026-11-10-v0-1-0-beta-7",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -2073,10 +2139,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 6
+      "orderIndex": 7
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-7",
+      "id": "cadence-2026-11-10-v0-1-0-beta-8",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -2145,10 +2211,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 7
+      "orderIndex": 8
     },
     {
-      "id": "cadence-2026-11-10-v0-1-0-beta-8",
+      "id": "cadence-2026-11-10-v0-1-0-beta-9",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -2217,10 +2283,10 @@
           "subject": "Implement touch-first mobile remote with 60fps scrubber sync — v0.1.0 BETA [feat/client]"
         }
       ],
-      "orderIndex": 8
+      "orderIndex": 9
     },
     {
-      "id": "cadence-2026-11-09-v0-1-0-beta-3",
+      "id": "cadence-2026-11-09-v0-1-0-beta-4",
       "projectSlug": "cadence",
       "projectName": "Cadence",
       "projectAccent": "#D9265A",
@@ -2253,7 +2319,7 @@
           "subject": "Document complete functional blueprint and button-by-button spec — v0.1.0 BETA [docs/spec]"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
       "id": "cinema-chronicle-2026-11-01-v0-4-0-beta-3",
