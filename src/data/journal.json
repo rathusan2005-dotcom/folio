@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-14T22:29:42.003Z",
+  "generatedAt": "2026-12-14T22:30:13.661Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 165,
-    "milestoneCount": 98,
-    "majorCount": 10,
-    "commitCount": 408,
+    "releaseCount": 166,
+    "milestoneCount": 99,
+    "majorCount": 11,
+    "commitCount": 411,
     "activeDays": 29,
-    "sessionCount": 54,
-    "estimatedHours": 66.4,
+    "sessionCount": 55,
+    "estimatedHours": 66.7,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-14"
   },
@@ -40,16 +40,16 @@
       18,
       35,
       29,
-      45,
+      48,
       17
     ],
     "peakHour": 22,
-    "peakHourCommits": 45,
+    "peakHourCommits": 48,
     "nightSharePct": 58,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 34525,
-    "averageEntryWords": 209
+    "totalDiaryWords": 34876,
+    "averageEntryWords": 210
   },
   "projects": [
     {
@@ -102,12 +102,31 @@
       "firstDate": "2026-12-12",
       "releaseCount": 6,
       "milestoneCount": 4,
-      "commitCount": 15,
+      "commitCount": 16,
       "activeDays": 3,
       "sessionCount": 3,
       "estimatedHours": 4.4,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
+    },
+    {
+      "slug": "sonic-chronicle",
+      "folderName": "sonic_chronicle",
+      "displayName": "Sonic Chronicle",
+      "tagline": "Music archaeology engine, Relic Vault, and prestige vinyl gatefold archive.",
+      "accent": "#B47A1E",
+      "icon": "/icons/sonic-chronicle.png",
+      "latestVersion": "v1.0.0",
+      "latestDate": "2026-12-14",
+      "firstDate": "2026-10-29",
+      "releaseCount": 6,
+      "milestoneCount": 3,
+      "commitCount": 18,
+      "activeDays": 4,
+      "sessionCount": 7,
+      "estimatedHours": 4.6,
+      "hasGit": true,
+      "changelogPath": "sonic_chronicle/.agents/CHANGELOG.md"
     },
     {
       "slug": "spring-cleaning",
@@ -121,7 +140,7 @@
       "firstDate": "2026-11-15",
       "releaseCount": 2,
       "milestoneCount": 2,
-      "commitCount": 1,
+      "commitCount": 2,
       "activeDays": 2,
       "sessionCount": 1,
       "estimatedHours": 0.3,
@@ -146,25 +165,6 @@
       "estimatedHours": 3,
       "hasGit": true,
       "changelogPath": "cinema_chronicle/.agents/CHANGELOG.md"
-    },
-    {
-      "slug": "sonic-chronicle",
-      "folderName": "sonic_chronicle",
-      "displayName": "Sonic Chronicle",
-      "tagline": "Music archaeology engine, Relic Vault, and prestige vinyl gatefold archive.",
-      "accent": "#B47A1E",
-      "icon": "/icons/sonic-chronicle.png",
-      "latestVersion": "v0.2.1 BETA",
-      "latestDate": "2026-11-04",
-      "firstDate": "2026-10-29",
-      "releaseCount": 5,
-      "milestoneCount": 2,
-      "commitCount": 17,
-      "activeDays": 3,
-      "sessionCount": 6,
-      "estimatedHours": 4.3,
-      "hasGit": true,
-      "changelogPath": "sonic_chronicle/.agents/CHANGELOG.md"
     },
     {
       "slug": "shirttracker",
@@ -338,9 +338,9 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 52,
-      "totalReleases": 20,
-      "totalEstimatedHours": 10,
+      "totalCommits": 55,
+      "totalReleases": 21,
+      "totalEstimatedHours": 10.3,
       "activeDays": 5,
       "projects": [
         {
@@ -355,7 +355,7 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 15,
+          "commits": 16,
           "releases": 6,
           "estimatedHours": 4.4
         },
@@ -379,6 +379,14 @@
           "projectSlug": "spring-cleaning",
           "projectName": "Demo Tapes",
           "accent": "#3B5BDB",
+          "commits": 2,
+          "releases": 1,
+          "estimatedHours": 0.3
+        },
+        {
+          "projectSlug": "sonic-chronicle",
+          "projectName": "Sonic Chronicle",
+          "accent": "#B47A1E",
           "commits": 1,
           "releases": 1,
           "estimatedHours": 0.3
@@ -436,13 +444,19 @@
       "bodyMarkdown": "What started inside `sonic_chronicle` as a seasonal Spring Cleaning script has grown into its own dedicated, standalone macOS and iPhone utility: **📼 Demo Tapes v1.0.0**. Built specifically around how playlists actually evolve over time, Demo Tapes separates experimental discovery from refined rotation so pruning a bloated playlist never feels destructive—and promoting a breakout track feels effortless.\n\nAcross the `v0.1.0 BETA` cycle, the core curation architecture came together around three pillars. First, pairing 7 of the 11 core Apple Music playlists with `<Playlist> (Demo Tape)` twins makes it safe to experiment: adding a song to a refined playlist automatically cascades it into its Demo Tape twin, while demoting a track in Debloat mode preserves it in the Demo Tape archive rather than erasing your musical history. Second, the local `history.json` mutation ledger turns every promote, demote, and add action into durable curator context that survives playlist rebuilds. Third, serving the entire experience over `0.0.0.0:8765` turns an iPhone on the same LAN into a fast, thumb-friendly remote control for `Music.app` on your Mac.\n\nBefore graduating to `v1.0.0`, we ran an end-to-end verification pass across the HTTP server, `data.js` rendering, `📼 Demo Mode` toggles, `📜 Curator History` filtering, and the `390x844` iPhone portrait layout—confirming zero console errors and zero horizontal overflow across all three mobile tabs. With the repository now initialized and pushed to GitHub (`demo-tapes`), Demo Tapes officially graduates from beta to a rock-solid daily driver ready for `v1.1.0` enhancements.\n\n- ✨ **Demo Tape & Refined Workflow**: Full support for 11 core playlists (7 with `(Demo Tape)` twins), `📼 Demo Mode: ON/OFF` targeting, `⬆` one-click promote pills from `📼 Demo-Only (Promotable)`, and automatic cascading into Demo Tape twins on refined additions.\n- 📜 **Curator History Ledger**: Persistent, gitignored `history.json` tracking every add, demote, demo, and library-delete event—surfaced via the `📜 Curator History` candidate pool, inline `📜` ledger badges, and the `📜 Added via Curator` filter chip.\n- 📱 **iPhone Home Screen Web App & Sleep Curator**: Responsive `<= 820px` 3-tab mobile switcher (`📂 Filters` | `🎵 Tracks` | `🧺 Queue`), swipeable filter chips, zero horizontal overflow, plus dedicated `🌙 Sleep` curation (`sleep.html`) for building 50%-capped sleep playlists.\n- ⚙️ **Direct `Music.app` JXA Bridge & Safety Guards**: Threading HTTP server on `0.0.0.0:8765` executing `osascript` JXA scripts with emoji ZWJ (`\\u200d`) normalization, an explicit `JXA_APPLY_TRASH` safeguard that refuses to delete from `(Demo Tape)` playlists, and zero-duplication reads from `../sonic_chronicle/Apple Music Activity/`.",
       "wordCount": 406,
       "searchText": "demo tapes v1.0.0 official stable launch what started inside sonic chronicle as a seasonal spring cleaning script has grown into its own dedicated, standalone macos and iphone utility: 📼 demo tapes v1.0.0 . built specifically around how playlists actually evolve over time, demo tapes separates experimental discovery from refined rotation so pruning a bloated playlist never feels destructive—and promoting a breakout track feels effortless. across the v0.1.0 beta cycle, the core curation architecture came together around three pillars. first, pairing 7 of the 11 core apple music playlists with <playlist (demo tape) twins makes it safe to experiment: adding a song to a refined playlist automatically cascades it into its demo tape twin, while demoting a track in debloat mode preserves it in the demo tape archive rather than erasing your musical history. second, the local history.json mutation ledger turns every promote, demote, and add action into durable curator context that survives playlist rebuilds. third, serving the entire experience over 0.0.0.0:8765 turns an iphone on the same lan into a fast, thumb-friendly remote control for music.app on your mac. before graduating to v1.0.0, we ran an end-to-end verification pass across the http server, data.js rendering, 📼 demo mode toggles, 📜 curator history filtering, and the 390x844 iphone portrait layout—confirming zero console errors and zero horizontal overflow across all three mobile tabs. with the repository now initialized and pushed to github (demo-tapes), demo tapes officially graduates from beta to a rock-solid daily driver ready for v1.1.0 enhancements. - ✨ demo tape & refined workflow : full support for 11 core playlists (7 with (demo tape) twins), 📼 demo mode: on/off targeting, ⬆ one-click promote pills from 📼 demo-only (promotable), and automatic cascading into demo tape twins on refined additions. - 📜 curator history ledger : persistent, gitignored history.json tracking every add, demote, demo, and library-delete event—surfaced via the 📜 curator history candidate pool, inline 📜 ledger badges, and the 📜 added via curator filter chip. - 📱 iphone home screen web app & sleep curator : responsive <= 820px 3-tab mobile switcher (📂 filters | 🎵 tracks | 🧺 queue), swipeable filter chips, zero horizontal overflow, plus dedicated 🌙 sleep curation (sleep.html) for building 50%-capped sleep playlists. - ⚙️ direct music.app jxa bridge & safety guards : threading http server on 0.0.0.0:8765 executing osascript jxa scripts with emoji zwj (\\u200d) normalization, an explicit jxa apply trash safeguard that refuses to delete from (demo tape) playlists, and zero-duplication reads from ../sonic chronicle/apple music activity/.",
-      "commitsOnDate": 1,
+      "commitsOnDate": 2,
       "commits": [
         {
           "hash": "9a74b59",
           "timestamp": "2026-12-14T22:29:37+00:00",
           "timeLabel": "22:29",
           "subject": "Graduate Demo Tapes to official stable launch — v1.0.0 [release]"
+        },
+        {
+          "hash": "df4495f",
+          "timestamp": "2026-12-14T22:30:10+00:00",
+          "timeLabel": "22:30",
+          "subject": "Remove Now Playing Quick-Curate from roadmap and status [docs]"
         }
       ],
       "orderIndex": 0
@@ -734,6 +748,36 @@
         }
       ],
       "orderIndex": 5
+    },
+    {
+      "id": "sonic-chronicle-2026-12-14-v1-0-0-0",
+      "projectSlug": "sonic-chronicle",
+      "projectName": "Sonic Chronicle",
+      "projectAccent": "#B47A1E",
+      "projectIcon": "/icons/sonic-chronicle.png",
+      "version": "v1.0.0",
+      "versionNumeric": [
+        1,
+        0,
+        0
+      ],
+      "isBeta": false,
+      "tier": "major",
+      "title": "The Liquid Archive, 723MB Turbo Ingestion & Four-Chamber Sanctuary",
+      "date": "2026-12-14",
+      "bodyMarkdown": "Sonic Chronicle officially graduates from beta into a full v1.0.0 release, uniting every analytical engine, sensory archaeology tool, and high-speed parser iteration built from `v0.1.0 BETA` through `v0.4.3 BETA` into one self-contained musical intelligence instrument. Designed exclusively as a local-first sanctuary for Rath (@justrath), the entire application runs 100% client-side in the browser with IndexedDB persistence—meaning raw Apple Music archives, custom cleanser rules, and personal emotional liner notes never leave the device.\n\nAcross its beta cycle, Sonic Chronicle evolved from an early exploratory streamgraph into a disciplined **Four-Chamber Architecture** powered by **The Liquid Archive** dual-theme design system. Users can shift effortlessly between OLED Midnight (`#000000`) and Vinyl Archive (`#11100d`) surfaces anchored by editorial serif typography, tabular mono telemetry, and a floating liquid-glass bottom pill dock. Under the hood, the **Smart Sleep Cleanser** isolates genuine waking listening from tens of thousands of overnight sleep-playlist loops, letting real emotional patterns surface without algorithmic marketing fluff.\n\nWith the arrival of the real 723MB+ `Apple Music Play Activity.csv` archive in `v0.3.0`–`v0.4.3 BETA`, the ingestion pipeline was rebuilt and hardened from the ground up. A 4MB chunked streaming parser now processes multi-hundred-megabyte play histories in ~13 seconds while safeguarding Safari WebKit against pattern-mismatch errors and partial chunk aborts, ensuring complete multi-year fidelity from 2018 through 2026.\n\n- ✨ **River of Sound & Dynamic Sonic Currents**: Symmetric Lee Byron streamgraph mapping 8 pure musical currents (separating Tamil Indie Soul/R&B from Tamil Rap & Drill), paired with Top-N saliency controls, resolution granularity, and Emergent Life Eras (Chapters I–IV).\n- 🧠 **Four-Chamber Sanctuary & Psychoanalysis Engine**: Deep emotional profiling across monthly psychoanalysis reports, a Sonic Word Bank, First Contact & Binge Velocity dossiers (7d/14d/30d BVI), and the 24-Hour Circadian Mood Matrix.\n- 🕰️ **On Repeat, The Relic Vault & Audio Previews**: 24-hour hyperfixation loop detection, dormant banger archaeology (>200 days silent), timeline scrubbing with source attribution, and a zero-key 30-second iTunes AAC preview bridge with a floating velvet player.\n- ⚡ **Hardened 723MB Turbo CSV Ingestion & Local Vault**: 4MB chunked streaming resolver, WebKit-safe validation guards, and persistent IndexedDB caching across sessions.",
+      "wordCount": 351,
+      "searchText": "sonic chronicle v1.0.0 the liquid archive, 723mb turbo ingestion & four-chamber sanctuary sonic chronicle officially graduates from beta into a full v1.0.0 release, uniting every analytical engine, sensory archaeology tool, and high-speed parser iteration built from v0.1.0 beta through v0.4.3 beta into one self-contained musical intelligence instrument. designed exclusively as a local-first sanctuary for rath (@justrath), the entire application runs 100% client-side in the browser with indexeddb persistence—meaning raw apple music archives, custom cleanser rules, and personal emotional liner notes never leave the device. across its beta cycle, sonic chronicle evolved from an early exploratory streamgraph into a disciplined four-chamber architecture powered by the liquid archive dual-theme design system. users can shift effortlessly between oled midnight ( 000000) and vinyl archive ( 11100d) surfaces anchored by editorial serif typography, tabular mono telemetry, and a floating liquid-glass bottom pill dock. under the hood, the smart sleep cleanser isolates genuine waking listening from tens of thousands of overnight sleep-playlist loops, letting real emotional patterns surface without algorithmic marketing fluff. with the arrival of the real 723mb+ apple music play activity.csv archive in v0.3.0–v0.4.3 beta, the ingestion pipeline was rebuilt and hardened from the ground up. a 4mb chunked streaming parser now processes multi-hundred-megabyte play histories in 13 seconds while safeguarding safari webkit against pattern-mismatch errors and partial chunk aborts, ensuring complete multi-year fidelity from 2018 through 2026. - ✨ river of sound & dynamic sonic currents : symmetric lee byron streamgraph mapping 8 pure musical currents (separating tamil indie soul/r&b from tamil rap & drill), paired with top-n saliency controls, resolution granularity, and emergent life eras (chapters i–iv). - 🧠 four-chamber sanctuary & psychoanalysis engine : deep emotional profiling across monthly psychoanalysis reports, a sonic word bank, first contact & binge velocity dossiers (7d/14d/30d bvi), and the 24-hour circadian mood matrix. - 🕰️ on repeat, the relic vault & audio previews : 24-hour hyperfixation loop detection, dormant banger archaeology ( 200 days silent), timeline scrubbing with source attribution, and a zero-key 30-second itunes aac preview bridge with a floating velvet player. - ⚡ hardened 723mb turbo csv ingestion & local vault : 4mb chunked streaming resolver, webkit-safe validation guards, and persistent indexeddb caching across sessions.",
+      "commitsOnDate": 1,
+      "commits": [
+        {
+          "hash": "f4ccd06",
+          "timestamp": "2026-12-14T22:30:09+00:00",
+          "timeLabel": "22:30",
+          "subject": "Graduate Sonic Chronicle to stable launch — v1.0.0 [release/v1]"
+        }
+      ],
+      "orderIndex": 0
     },
     {
       "id": "mac-health-2026-12-13-v1-1-0-1",
@@ -2372,7 +2416,7 @@
       "orderIndex": 7
     },
     {
-      "id": "sonic-chronicle-2026-10-29-v0-2-1-beta-0",
+      "id": "sonic-chronicle-2026-10-29-v0-2-1-beta-1",
       "projectSlug": "sonic-chronicle",
       "projectName": "Sonic Chronicle",
       "projectAccent": "#B47A1E",
@@ -2465,10 +2509,10 @@
           "subject": "Add The Relic Vault, iTunes audio preview bridge & IndexedDB storage — v0.2.1 BETA [audio/storage]"
         }
       ],
-      "orderIndex": 0
+      "orderIndex": 1
     },
     {
-      "id": "sonic-chronicle-2026-10-29-v0-2-0-beta-1",
+      "id": "sonic-chronicle-2026-10-29-v0-2-0-beta-2",
       "projectSlug": "sonic-chronicle",
       "projectName": "Sonic Chronicle",
       "projectAccent": "#B47A1E",
@@ -2561,10 +2605,10 @@
           "subject": "Add The Relic Vault, iTunes audio preview bridge & IndexedDB storage — v0.2.1 BETA [audio/storage]"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 2
     },
     {
-      "id": "sonic-chronicle-2026-10-29-v0-1-2-beta-2",
+      "id": "sonic-chronicle-2026-10-29-v0-1-2-beta-3",
       "projectSlug": "sonic-chronicle",
       "projectName": "Sonic Chronicle",
       "projectAccent": "#B47A1E",
@@ -2657,10 +2701,10 @@
           "subject": "Add The Relic Vault, iTunes audio preview bridge & IndexedDB storage — v0.2.1 BETA [audio/storage]"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
-      "id": "sonic-chronicle-2026-10-29-v0-1-1-beta-3",
+      "id": "sonic-chronicle-2026-10-29-v0-1-1-beta-4",
       "projectSlug": "sonic-chronicle",
       "projectName": "Sonic Chronicle",
       "projectAccent": "#B47A1E",
@@ -2753,10 +2797,10 @@
           "subject": "Add The Relic Vault, iTunes audio preview bridge & IndexedDB storage — v0.2.1 BETA [audio/storage]"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
-      "id": "sonic-chronicle-2026-10-29-v0-1-0-beta-4",
+      "id": "sonic-chronicle-2026-10-29-v0-1-0-beta-5",
       "projectSlug": "sonic-chronicle",
       "projectName": "Sonic Chronicle",
       "projectAccent": "#B47A1E",
@@ -2849,7 +2893,7 @@
           "subject": "Add The Relic Vault, iTunes audio preview bridge & IndexedDB storage — v0.2.1 BETA [audio/storage]"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
       "id": "shirttracker-2026-08-23-v1-0-0-0",
