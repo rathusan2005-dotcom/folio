@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-16T10:33:01.651Z",
+  "generatedAt": "2026-12-16T10:37:19.001Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
   "totals": {
     "projectCount": 8,
-    "releaseCount": 171,
-    "milestoneCount": 103,
-    "majorCount": 11,
-    "commitCount": 422,
+    "releaseCount": 172,
+    "milestoneCount": 104,
+    "majorCount": 12,
+    "commitCount": 424,
     "activeDays": 30,
-    "sessionCount": 57,
-    "estimatedHours": 68.2,
+    "sessionCount": 58,
+    "estimatedHours": 68.5,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-16"
   },
@@ -28,7 +28,7 @@
       6,
       3,
       0,
-      4,
+      6,
       10,
       12,
       18,
@@ -45,13 +45,32 @@
     ],
     "peakHour": 22,
     "peakHourCommits": 58,
-    "nightSharePct": 59,
+    "nightSharePct": 58,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 36103,
-    "averageEntryWords": 211
+    "totalDiaryWords": 36580,
+    "averageEntryWords": 213
   },
   "projects": [
+    {
+      "slug": "folio",
+      "folderName": "folio",
+      "displayName": "Folio",
+      "tagline": "Centralized scientific journal & milestone archive across all vibecoded apps.",
+      "accent": "#1C4ED8",
+      "icon": "/icons/folio.png",
+      "latestVersion": "v1.0.0",
+      "latestDate": "2026-12-16",
+      "firstDate": "2026-12-12",
+      "releaseCount": 6,
+      "milestoneCount": 4,
+      "commitCount": 22,
+      "activeDays": 4,
+      "sessionCount": 4,
+      "estimatedHours": 5.1,
+      "hasGit": true,
+      "changelogPath": "folio/.agents/CHANGELOG.md"
+    },
     {
       "slug": "shirttracker",
       "folderName": "shirttracker",
@@ -59,15 +78,15 @@
       "tagline": "Shift logging, earnings calculator, sleep debt correlation, and Liquid Glass shaders.",
       "accent": "#2563EB",
       "icon": "/icons/shirttracker.png",
-      "latestVersion": "v2.0.0 BETA 1",
+      "latestVersion": "v2.0.0",
       "latestDate": "2026-12-16",
       "firstDate": "2026-07-20",
-      "releaseCount": 2,
-      "milestoneCount": 2,
-      "commitCount": 46,
+      "releaseCount": 3,
+      "milestoneCount": 3,
+      "commitCount": 47,
       "activeDays": 5,
       "sessionCount": 8,
-      "estimatedHours": 8.8,
+      "estimatedHours": 8.9,
       "hasGit": true,
       "changelogPath": "shirttracker/.agents/CHANGELOG.md"
     },
@@ -127,25 +146,6 @@
       "estimatedHours": 3.7,
       "hasGit": true,
       "changelogPath": "mac-health/.agents/CHANGELOG.md"
-    },
-    {
-      "slug": "folio",
-      "folderName": "folio",
-      "displayName": "Folio",
-      "tagline": "Centralized scientific journal & milestone archive across all vibecoded apps.",
-      "accent": "#1C4ED8",
-      "icon": "/icons/folio.png",
-      "latestVersion": "v1.0.0",
-      "latestDate": "2026-12-14",
-      "firstDate": "2026-12-12",
-      "releaseCount": 6,
-      "milestoneCount": 4,
-      "commitCount": 21,
-      "activeDays": 3,
-      "sessionCount": 3,
-      "estimatedHours": 4.9,
-      "hasGit": true,
-      "changelogPath": "folio/.agents/CHANGELOG.md"
     },
     {
       "slug": "sonic-chronicle",
@@ -338,9 +338,9 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 66,
-      "totalReleases": 26,
-      "totalEstimatedHours": 11.8,
+      "totalCommits": 68,
+      "totalReleases": 27,
+      "totalEstimatedHours": 12,
       "activeDays": 6,
       "projects": [
         {
@@ -355,9 +355,9 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 21,
+          "commits": 22,
           "releases": 6,
-          "estimatedHours": 4.9
+          "estimatedHours": 5.1
         },
         {
           "projectSlug": "cadence",
@@ -376,6 +376,14 @@
           "estimatedHours": 1.3
         },
         {
+          "projectSlug": "shirttracker",
+          "projectName": "Shift Tracker",
+          "accent": "#2563EB",
+          "commits": 2,
+          "releases": 2,
+          "estimatedHours": 0.3
+        },
+        {
           "projectSlug": "spring-cleaning",
           "projectName": "Demo Tapes",
           "accent": "#3B5BDB",
@@ -387,14 +395,6 @@
           "projectSlug": "atomic-flow",
           "projectName": "Atomic Flow",
           "accent": "#4F46E5",
-          "commits": 1,
-          "releases": 1,
-          "estimatedHours": 0.3
-        },
-        {
-          "projectSlug": "shirttracker",
-          "projectName": "Shift Tracker",
-          "accent": "#2563EB",
           "commits": 1,
           "releases": 1,
           "estimatedHours": 0.3
@@ -412,7 +412,43 @@
   ],
   "entries": [
     {
-      "id": "shirttracker-2026-12-16-v2-0-0-beta-1-1",
+      "id": "shirttracker-2026-12-16-v2-0-0-0",
+      "projectSlug": "shirttracker",
+      "projectName": "Shift Tracker",
+      "projectAccent": "#2563EB",
+      "projectIcon": "/icons/shirttracker.png",
+      "version": "v2.0.0",
+      "versionNumeric": [
+        2,
+        0,
+        0
+      ],
+      "isBeta": false,
+      "tier": "major",
+      "title": "The 60fps Liquid Glass Reinvention",
+      "date": "2026-12-16",
+      "bodyMarkdown": "Welcome to **Shift Tracker v2.0.0**—a milestone evolution of the very first vibe-coded app in the workspace! When Shift Tracker originally launched at v1.0.0, it proved that a personal hours-and-earnings utility could look like a piece of interactive art, pairing frosted Apple-inspired liquid glassmorphism with customizable luminous ray and starburst backgrounds. Over time, though, real-world use revealed the classic first-project growing pains: stacked DOM blur animations dragged frame rates to a crawl, flaky browser notifications fought platform limits, and early feature experiments like sleep debt, burnout scores, and shift streaks crowded out the simple daily flow of logging hours and checking pay.\n\nShift Tracker v2.0.0 is a celebration of sharper product taste—trading bloat for speed, clarity, and craft. Rather than bolting on more widgets, we stripped over 600 lines of dead UI and logic to refocus the entire app around what actually matters when you're clocking in and out of part-time shifts. The main dashboard now breathes with just three crisp cards—**Dashboard**, **Log Shift**, and **History**—while **Milestones & Badges** step cleanly into **Stats HQ** alongside your duration trends, calendar heatmap, and CSV exports. And because your first ever vibe-coded build deserves to live on, the untouched v1.0.0 original is preserved right beside v2.0.0 as a nostalgic **`legacy.html` time capsule** accessible with one tap from Settings.\n\nUnder the hood, v2.0.0 replaces the old DOM-heavy visual effects with a purpose-built, half-resolution `<canvas>` background engine. Instead of forcing the browser to recompute Gaussian blurs across dozens of `mix-blend-mode: color-dodge` divs on every frame, both **Light Rays** and **Starburst** now render through silky, GPU-friendly additive gradients that automatically pause whenever the tab is hidden or Energy Saver / Stealth Mode is active. Paired with an instant `localStorage` cache fallback and live Supabase sync indicator, Shift Tracker now opens immediately with your full shift history intact—even if your cloud database is still waking up.\n\n#### 🌟 v2.0.0 Flagship Breakdown\n\n- 🎨 **60fps Half-Res Canvas Background Engine**: Rebuilt Light Rays and Starburst onto a demand-started `<canvas>` renderer with zero `ctx.shadowBlur` and zero per-frame DOM blur cascades, preserving the exact frosted liquid-glass glow at buttery frame rates.\n- ✨ **Ultra-Clean 3-Card Main View & Live Pay Preview**: Streamlined the core flow down to **Dashboard** (income, hours, contract variance, next milestone progress), **Log Shift** (date, start, end, and a live duration + pay preview pill), and **History**—with sleep, burnout, streaks, notifications, and workplace GPS cleanly removed.\n- 📊 **Refocused Stats HQ**: Moved **Milestones & Badges** into Stats HQ alongside Vacation/Work Segments, Shift Duration Trends, Shift Calendar Frequency, and streamlined CSV export.\n- ⚙️ **Resilient Cloud Sync & Settings Tidy-Up**: Added instant `localStorage` shift caching with a live `● synced` / `offline cache` badge in History, tucked granular visual sliders into a collapsible **`✨ advanced visual tuning`** disclosure, and added the **`🕰️ legacy v1.0.0 ↗`** time capsule launcher.",
+      "wordCount": 477,
+      "searchText": "shift tracker v2.0.0 the 60fps liquid glass reinvention welcome to shift tracker v2.0.0 —a milestone evolution of the very first vibe-coded app in the workspace! when shift tracker originally launched at v1.0.0, it proved that a personal hours-and-earnings utility could look like a piece of interactive art, pairing frosted apple-inspired liquid glassmorphism with customizable luminous ray and starburst backgrounds. over time, though, real-world use revealed the classic first-project growing pains: stacked dom blur animations dragged frame rates to a crawl, flaky browser notifications fought platform limits, and early feature experiments like sleep debt, burnout scores, and shift streaks crowded out the simple daily flow of logging hours and checking pay. shift tracker v2.0.0 is a celebration of sharper product taste—trading bloat for speed, clarity, and craft. rather than bolting on more widgets, we stripped over 600 lines of dead ui and logic to refocus the entire app around what actually matters when you're clocking in and out of part-time shifts. the main dashboard now breathes with just three crisp cards— dashboard , log shift , and history —while milestones & badges step cleanly into stats hq alongside your duration trends, calendar heatmap, and csv exports. and because your first ever vibe-coded build deserves to live on, the untouched v1.0.0 original is preserved right beside v2.0.0 as a nostalgic legacy.html time capsule accessible with one tap from settings. under the hood, v2.0.0 replaces the old dom-heavy visual effects with a purpose-built, half-resolution <canvas background engine. instead of forcing the browser to recompute gaussian blurs across dozens of mix-blend-mode: color-dodge divs on every frame, both light rays and starburst now render through silky, gpu-friendly additive gradients that automatically pause whenever the tab is hidden or energy saver / stealth mode is active. paired with an instant localstorage cache fallback and live supabase sync indicator, shift tracker now opens immediately with your full shift history intact—even if your cloud database is still waking up. 🌟 v2.0.0 flagship breakdown - 🎨 60fps half-res canvas background engine : rebuilt light rays and starburst onto a demand-started <canvas renderer with zero ctx.shadowblur and zero per-frame dom blur cascades, preserving the exact frosted liquid-glass glow at buttery frame rates. - ✨ ultra-clean 3-card main view & live pay preview : streamlined the core flow down to dashboard (income, hours, contract variance, next milestone progress), log shift (date, start, end, and a live duration + pay preview pill), and history —with sleep, burnout, streaks, notifications, and workplace gps cleanly removed. - 📊 refocused stats hq : moved milestones & badges into stats hq alongside vacation/work segments, shift duration trends, shift calendar frequency, and streamlined csv export. - ⚙️ resilient cloud sync & settings tidy-up : added instant localstorage shift caching with a live ● synced / offline cache badge in history, tucked granular visual sliders into a collapsible ✨ advanced visual tuning disclosure, and added the 🕰️ legacy v1.0.0 ↗ time capsule launcher.",
+      "commitsOnDate": 2,
+      "commits": [
+        {
+          "hash": "6d48be1",
+          "timestamp": "2026-12-16T10:32:51+00:00",
+          "timeLabel": "10:32",
+          "subject": "Streamline Shift Tracker with 60fps canvas engine & legacy time capsule — v2.0.0 BETA 1 [feat/v2]"
+        },
+        {
+          "hash": "a8eb472",
+          "timestamp": "2026-12-16T10:37:16+00:00",
+          "timeLabel": "10:37",
+          "subject": "Graduate Shift Tracker to v2.0.0 official release — v2.0.0 [release/stable]"
+        }
+      ],
+      "orderIndex": 0
+    },
+    {
+      "id": "shirttracker-2026-12-16-v2-0-0-beta-1-2",
       "projectSlug": "shirttracker",
       "projectName": "Shift Tracker",
       "projectAccent": "#2563EB",
@@ -430,16 +466,22 @@
       "bodyMarkdown": "Shift Tracker was the very first vibe-coded project in the workspace—packed with gorgeous liquid glassmorphism and animated backgrounds, but weighed down by early feature creep and heavy DOM blur animations that tanked frame rates. `v2.0.0 BETA 1` refocuses the entire experience on what actually matters day-to-day for part-time shifts: effortlessly logging hours, seeing earnings at a glance, and keeping the signature visual vibe running at a buttery 60fps.\n\nInstead of fighting flaky browser notifications or maintaining gimmicky sleep/streak widgets that weren't pulling their weight, we trimmed over 600 lines of dead UI and logic—while preserving the untouched `v1.0.0` build as a nostalgic `legacy.html` time capsule right inside Settings.\n\n- ✨ **Focused 3-Card Dashboard & Live Pay Preview**: Main view is now purely **Dashboard** (income, hours, contract variance, milestone bar), **Log Shift** (date, start, end + instant live hours/pay preview), and **History**. **Milestones & Badges** now live cleanly inside **Stats HQ** alongside duration trends, calendar frequency, and clean CSV export.\n- 🎨 **60fps Half-Res Canvas Background Engine**: Replaced up to 75 `mix-blend-mode: color-dodge` blurred DOM divs and per-frame `filter: blur()` keyframes with a single demand-started, half-resolution `<canvas>` renderer for both **Light Rays** and **Starburst**—keeping the exact frosted liquid-glass look while eliminating lag and auto-pausing on tab hide, Energy Saver, or Stealth Mode.\n- ⚙️ **Instant Cache, Sync Pill & Legacy Time Capsule**: Added `localStorage` shift caching with a live `● synced` / `offline cache` badge so previous shifts never blank out while Supabase wakes up, tucked advanced visual sliders into a collapsible disclosure, and added a one-click **`legacy v1.0.0 ↗`** button in Settings to revisit the original build anytime.",
       "wordCount": 273,
       "searchText": "shift tracker v2.0.0 beta 1 60fps engine overhaul, streamlined ux & legacy time capsule shift tracker was the very first vibe-coded project in the workspace—packed with gorgeous liquid glassmorphism and animated backgrounds, but weighed down by early feature creep and heavy dom blur animations that tanked frame rates. v2.0.0 beta 1 refocuses the entire experience on what actually matters day-to-day for part-time shifts: effortlessly logging hours, seeing earnings at a glance, and keeping the signature visual vibe running at a buttery 60fps. instead of fighting flaky browser notifications or maintaining gimmicky sleep/streak widgets that weren't pulling their weight, we trimmed over 600 lines of dead ui and logic—while preserving the untouched v1.0.0 build as a nostalgic legacy.html time capsule right inside settings. - ✨ focused 3-card dashboard & live pay preview : main view is now purely dashboard (income, hours, contract variance, milestone bar), log shift (date, start, end + instant live hours/pay preview), and history . milestones & badges now live cleanly inside stats hq alongside duration trends, calendar frequency, and clean csv export. - 🎨 60fps half-res canvas background engine : replaced up to 75 mix-blend-mode: color-dodge blurred dom divs and per-frame filter: blur() keyframes with a single demand-started, half-resolution <canvas renderer for both light rays and starburst —keeping the exact frosted liquid-glass look while eliminating lag and auto-pausing on tab hide, energy saver, or stealth mode. - ⚙️ instant cache, sync pill & legacy time capsule : added localstorage shift caching with a live ● synced / offline cache badge so previous shifts never blank out while supabase wakes up, tucked advanced visual sliders into a collapsible disclosure, and added a one-click legacy v1.0.0 ↗ button in settings to revisit the original build anytime.",
-      "commitsOnDate": 1,
+      "commitsOnDate": 2,
       "commits": [
         {
           "hash": "6d48be1",
           "timestamp": "2026-12-16T10:32:51+00:00",
           "timeLabel": "10:32",
           "subject": "Streamline Shift Tracker with 60fps canvas engine & legacy time capsule — v2.0.0 BETA 1 [feat/v2]"
+        },
+        {
+          "hash": "a8eb472",
+          "timestamp": "2026-12-16T10:37:16+00:00",
+          "timeLabel": "10:37",
+          "subject": "Graduate Shift Tracker to v2.0.0 official release — v2.0.0 [release/stable]"
         }
       ],
-      "orderIndex": 0
+      "orderIndex": 2
     },
     {
       "id": "atomic-flow-2026-12-14-v8-1-0-0",
@@ -3158,7 +3200,7 @@
       "orderIndex": 5
     },
     {
-      "id": "shirttracker-2026-08-23-v1-0-0-0",
+      "id": "shirttracker-2026-08-23-v1-0-0-1",
       "projectSlug": "shirttracker",
       "projectName": "Shift Tracker",
       "projectAccent": "#2563EB",
