@@ -1,14 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   Award,
+  Bookmark,
   Check,
   ChevronDown,
   ChevronUp,
   FlaskConical,
   GitCommitHorizontal,
   Link2,
+  Pin,
   Sparkles,
   Wrench,
 } from "lucide-react";
@@ -61,29 +63,48 @@ function TierBadge({ entry }: { entry: JournalEntry }) {
 interface TimelineEntryProps {
   entry: JournalEntry;
   isActive: boolean;
+  isKeyboardFocused: boolean;
   isCopied: boolean;
+  isStarred: boolean;
+  isPinned: boolean;
+  isExpanded: boolean;
+  commitsOpen: boolean;
   highlightQuery?: string;
   onToggleProject: (slug: string) => void;
+  onToggleStar: (id: string) => void;
+  onToggleExpand: (id: string) => void;
+  onToggleCommits: (id: string) => void;
   onCopyPermalink: (id: string) => void;
 }
 
 export function TimelineEntry({
   entry,
   isActive,
+  isKeyboardFocused,
   isCopied,
+  isStarred,
+  isPinned,
+  isExpanded,
+  commitsOpen,
   highlightQuery,
   onToggleProject,
+  onToggleStar,
+  onToggleExpand,
+  onToggleCommits,
   onCopyPermalink,
 }: TimelineEntryProps) {
-  const [commitsOpen, setCommitsOpen] = useState(false);
   const isLandmark = entry.tier === "major";
 
   return (
     <article
       id={entry.id}
       data-folio-entry-id={entry.id}
-      className={`folio-entry-article scroll-mt-44 py-10 sm:py-12 lg:grid lg:grid-cols-[minmax(230px,4fr)_minmax(0,8fr)] lg:gap-14 ${
+      className={`folio-entry-article scroll-mt-44 py-10 transition-shadow duration-150 sm:py-12 lg:grid lg:grid-cols-[minmax(230px,4fr)_minmax(0,8fr)] lg:gap-14 ${
         isLandmark ? "folio-landmark my-2" : ""
+      } ${
+        isKeyboardFocused
+          ? "rounded-xl ring-1 ring-[var(--accent)]/60 bg-[var(--accent-soft)]/20 -mx-3 px-3 sm:-mx-4 sm:px-4"
+          : ""
       }`}
     >
       {/* Left Column — Sticky Metadata Rail & Squircle Project Emblem */}
@@ -173,15 +194,17 @@ export function TimelineEntry({
           wordCount={entry.wordCount}
           highlightQuery={highlightQuery}
           isLandmark={isLandmark}
+          expanded={isExpanded}
+          onToggleExpand={() => onToggleExpand(entry.id)}
         />
 
         <footer className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-2 font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span>{entry.wordCount.toLocaleString()} words</span>
             {entry.commits && entry.commits.length > 0 && (
               <button
                 type="button"
-                onClick={() => setCommitsOpen((prev) => !prev)}
+                onClick={() => onToggleCommits(entry.id)}
                 aria-expanded={commitsOpen}
                 className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--rule)] bg-[var(--paper-subtle)]/60 px-2.5 text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] cursor-pointer"
               >
@@ -199,23 +222,58 @@ export function TimelineEntry({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => onCopyPermalink(entry.id)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-[11px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            {isCopied ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
-                <span className="text-[var(--accent-ink)]">Link copied</span>
-              </>
+          <div className="flex items-center gap-1">
+            {isPinned ? (
+              <span
+                title="Permanently pinned in folio.projects.json"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 text-[11px] font-medium text-[var(--accent-ink)]"
+              >
+                <Pin className="h-3.5 w-3.5" strokeWidth={2} />
+                <span>Pinned</span>
+              </span>
             ) : (
-              <>
-                <Link2 className="h-3.5 w-3.5" />
-                <span>Permalink</span>
-              </>
+              <button
+                type="button"
+                onClick={() => onToggleStar(entry.id)}
+                aria-pressed={isStarred}
+                aria-label={
+                  isStarred
+                    ? `Remove ${entry.title} from Starred milestones`
+                    : `Star ${entry.title}`
+                }
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-[11px] transition-colors cursor-pointer ${
+                  isStarred
+                    ? "bg-[var(--accent-soft)] font-medium text-[var(--accent-ink)] hover:bg-[var(--accent-soft-hover)]"
+                    : "text-[var(--ink-muted)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
+                }`}
+              >
+                <Bookmark
+                  className="h-3.5 w-3.5"
+                  strokeWidth={1.9}
+                  fill={isStarred ? "currentColor" : "none"}
+                />
+                <span>{isStarred ? "Starred" : "Star"}</span>
+              </button>
             )}
-          </button>
+
+            <button
+              type="button"
+              onClick={() => onCopyPermalink(entry.id)}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-[11px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)] cursor-pointer"
+            >
+              {isCopied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
+                  <span className="text-[var(--accent-ink)]">Link copied</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" />
+                  <span>Permalink</span>
+                </>
+              )}
+            </button>
+          </div>
         </footer>
 
         {commitsOpen && entry.commits && entry.commits.length > 0 && (

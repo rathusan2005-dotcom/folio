@@ -4,6 +4,7 @@ import React from "react";
 import {
   ArrowDownWideNarrow,
   ArrowUpNarrowWide,
+  Bookmark,
   Calendar,
   Layers,
   Search,
@@ -11,7 +12,13 @@ import {
 } from "lucide-react";
 import type { ProjectSummary } from "@/lib/types";
 
-export type TierFilter = "all" | "milestones" | "major" | "beta" | "patch";
+export type TierFilter =
+  | "all"
+  | "milestones"
+  | "major"
+  | "beta"
+  | "patch"
+  | "starred";
 export type SortOrder = "newest" | "oldest";
 
 export interface TierOption {
@@ -173,7 +180,18 @@ export function FilterBar({
                     : "text-[var(--ink-secondary)] hover:bg-[var(--paper-subtle)] hover:text-[var(--ink)]"
                 }`}
               >
-                <span>{opt.label}</span>
+                {opt.id === "starred" ? (
+                  <span className="inline-flex items-center gap-1">
+                    <Bookmark
+                      className="h-3 w-3"
+                      strokeWidth={2}
+                      fill={active ? "currentColor" : "none"}
+                    />
+                    {opt.label}
+                  </span>
+                ) : (
+                  <span>{opt.label}</span>
+                )}
                 <span
                   className={`font-mono text-[10.5px] tabular-nums ${
                     active ? "opacity-75" : "text-[var(--ink-muted)]"

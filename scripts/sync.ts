@@ -29,6 +29,7 @@ interface RegistryConfig {
     gapMinutes: number;
     leadInMinutes: number;
   };
+  pinnedEntries?: string[];
   projects: Record<string, ProjectRegistryEntry>;
 }
 
@@ -812,6 +813,7 @@ function main() {
   const manifest: JournalManifest = {
     generatedAt: new Date().toISOString(),
     sessionModel: config.sessionModel,
+    pinnedEntries: Array.isArray(config.pinnedEntries) ? config.pinnedEntries : [],
     totals,
     buildersClock,
     projects,

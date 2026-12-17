@@ -2,6 +2,16 @@
 
 ## 🏆 Official Stable Releases
 
+### 📓 Folio v1.1.0 — 2026 Annual Monograph, Starred Milestones & Keyboard Reading Flow — *2026-12-17*
+
+With six automatic Volume syncs already rolling in from sibling apps, Folio has crossed 170+ entries and 12 Major releases in 2026—making it the perfect moment to add reflective year-level storytelling and effortless desktop navigation. **Folio v1.1.0** introduces a dedicated **Annual Coding Monograph (`/annual`)**, hybrid **Starred & Pinned Milestones**, and a calm Linear-style **Keyboard Reading Flow** with `⌘K` Quick Jump.
+
+- ✨ **2026 Annual Coding Monograph (`/annual`)**: Added a dedicated, multi-year-ready annual report linked right in the Masthead (`2026 Report`) and `⌘K` palette, featuring an Executive Year Ledger, ranked Project Energy Breakdown with proportional bars, the Monthly Arc with peak/quiet era callouts, the 24-hour Builder's Clock, and a chronological Hall of Landmarks linking directly back to each Major entry.
+- 🎨 **Starred & Pinned Milestones**: Added one-click bookmarking on every entry (persisted in `localStorage`) paired with optional cross-device `pinnedEntries` in `folio.projects.json` and a `Starred` filter pill (`?tier=starred`).
+- ⚙️ **Desktop Keyboard Flow & `⌘K` Quick Jump**: Added a fuzzy-searchable `⌘K` (`Ctrl+K`) palette for instant jumps to the Annual Report, projects, months, Major landmarks, or theme/sort actions, alongside `j`/`k` entry stepping, `e` expand prose, `c` commit drawer, `s` star toggle, and `?` shortcut cheatsheet.
+
+---
+
 ### 📓 Folio v1.0.0 — The Complete Coding Volume Goes Live — *2026-12-12*
 
 Every independent builder eventually hits the same quiet problem: your best creative sprints, late-night breakthroughs, and heartfelt dev-diary reflections end up trapped inside separate folders across your hard drive. Months of work—hundreds of commits, tens of thousands of words of prose, and eight distinct apps spanning habits, cinema, music archaeology, shift recovery, and macOS utilities—lived as isolated islands.

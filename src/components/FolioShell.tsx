@@ -1,11 +1,23 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, Moon, Sun } from "lucide-react";
-import type { JournalManifest } from "@/lib/types";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  BookOpen,
+  ChevronDown,
+  ChevronUp,
+  Command,
+  FileBarChart2,
+  Keyboard,
+  Moon,
+  Sun,
+} from "lucide-react";
+import type { JournalEntry, JournalManifest } from "@/lib/types";
 import { APP_VERSION } from "@/lib/version";
 import { ActivityRibbon } from "./ActivityRibbon";
 import { BuildersClock } from "./BuildersClock";
+import { CommandPalette, ShortcutHelpModal } from "./CommandPalette";
 import {
   FilterBar,
   type SortOrder,
@@ -23,6 +35,7 @@ const VALID_TIERS = new Set<TierFilter>([
   "major",
   "beta",
   "patch",
+  "starred",
 ]);
 const SUGGESTED_SEARCH_TERMS = [
   "Liquid Glass",
@@ -60,6 +73,7 @@ interface FolioShellProps {
 }
 
 export function FolioShell({ manifest }: FolioShellProps) {
+  const router = useRouter();
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [overviewOpen, setOverviewOpen] = useState(true);
   const [urlHydrated, setUrlHydrated] = useState(false);
@@ -77,13 +91,45 @@ export function FolioShell({ manifest }: FolioShellProps) {
     manifest.entries[0]?.id ?? null
   );
 
+  // Starred milestones (localStorage + permanent pinnedEntries from manifest)
+  const pinnedSet = useMemo(
+    () => new Set(manifest.pinnedEntries ?? []),
+    [manifest.pinnedEntries]
+  );
+  const [localStarredIds, setLocalStarredIds] = useState<Set<string>>(
+    () => new Set()
+  );
+
+  // Keyboard reading flow & Quick Jump palette
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [keyboardFocusIndex, setKeyboardFocusIndex] = useState<number | null>(
+    null
+  );
+  const [expandedEntries, setExpandedEntries] = useState<Set<string>>(
+    () => new Set()
+  );
+  const [openCommitEntries, setOpenCommitEntries] = useState<Set<string>>(
+    () => new Set()
+  );
+
   const searchInputRef = useRef<HTMLInputElement>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const timelineStartRef = useRef<HTMLDivElement>(null);
 
+  const latestYear = useMemo(
+    () => manifest.totals.latestDate?.slice(0, 4) || "2026",
+    [manifest.totals.latestDate]
+  );
+
   const validProjectSlugs = useMemo(
     () => new Set(manifest.projects.map((p) => p.slug)),
     [manifest.projects]
+  );
+
+  const isEntryStarred = useCallback(
+    (id: string) => pinnedSet.has(id) || localStarredIds.has(id),
+    [pinnedSet, localStarredIds]
   );
 
   const readStateFromUrl = useCallback(() => {
@@ -112,7 +158,7 @@ export function FolioShell({ manifest }: FolioShellProps) {
     setSearchQuery(parsedQuery);
   }, [validProjectSlugs]);
 
-  // Hydrate theme (storage -> prefers-color-scheme), overview preference, and URL filters
+  // Hydrate theme, overview preference, starred IDs, and URL filters
   useEffect(() => {
     try {
       const storedTheme = localStorage.getItem("folio-theme");
@@ -131,6 +177,16 @@ export function FolioShell({ manifest }: FolioShellProps) {
       if (storedOverview === "false") {
         setOverviewOpen(false);
       }
+
+      const storedStarred = localStorage.getItem("folio-starred");
+      if (storedStarred) {
+        const parsed = JSON.parse(storedStarred);
+        if (Array.isArray(parsed)) {
+          setLocalStarredIds(
+            new Set(parsed.filter((id): id is string => typeof id === "string"))
+          );
+        }
+      }
     } catch {
       // ignore storage errors
     }
@@ -143,7 +199,7 @@ export function FolioShell({ manifest }: FolioShellProps) {
     return () => window.removeEventListener("popstate", onPopState);
   }, [readStateFromUrl]);
 
-  // Sync active filters into URL query string without navigation jank
+  // Sync active filters into URL query string
   useEffect(() => {
     if (!urlHydrated) return;
     const params = new URLSearchParams();
@@ -204,20 +260,43 @@ export function FolioShell({ manifest }: FolioShellProps) {
     });
   }, []);
 
-  // Keyboard shortcut: "/" focuses search
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.key === "/" &&
-        document.activeElement?.tagName !== "INPUT" &&
-        document.activeElement?.tagName !== "TEXTAREA"
-      ) {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+  const toggleStar = useCallback(
+    (id: string) => {
+      if (pinnedSet.has(id)) return;
+      setLocalStarredIds((prev) => {
+        const next = new Set(prev);
+        if (next.has(id)) {
+          next.delete(id);
+        } else {
+          next.add(id);
+        }
+        try {
+          localStorage.setItem("folio-starred", JSON.stringify(Array.from(next)));
+        } catch {
+          // ignore
+        }
+        return next;
+      });
+    },
+    [pinnedSet]
+  );
+
+  const toggleExpandEntry = useCallback((id: string) => {
+    setExpandedEntries((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
+  const toggleCommitsEntry = useCallback((id: string) => {
+    setOpenCommitEntries((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   }, []);
 
   const toggleProject = useCallback((slug: string) => {
@@ -231,16 +310,19 @@ export function FolioShell({ manifest }: FolioShellProps) {
       return next;
     });
     setVisibleCount(PAGE_SIZE);
+    setKeyboardFocusIndex(null);
   }, []);
 
   const clearProjects = useCallback(() => {
     setSelectedProjects(new Set());
     setVisibleCount(PAGE_SIZE);
+    setKeyboardFocusIndex(null);
   }, []);
 
   const handleSelectMonth = useCallback((month: string | null) => {
     setSelectedMonth(month);
     setVisibleCount(PAGE_SIZE);
+    setKeyboardFocusIndex(null);
     if (month && timelineStartRef.current) {
       timelineStartRef.current.scrollIntoView({
         behavior: "smooth",
@@ -255,6 +337,7 @@ export function FolioShell({ manifest }: FolioShellProps) {
     setSelectedMonth(null);
     setSearchQuery("");
     setVisibleCount(PAGE_SIZE);
+    setKeyboardFocusIndex(null);
   }, []);
 
   const hasActiveFilters =
@@ -284,6 +367,9 @@ export function FolioShell({ manifest }: FolioShellProps) {
       if (tierFilter === "patch" && entry.tier !== "patch") {
         return false;
       }
+      if (tierFilter === "starred" && !isEntryStarred(entry.id)) {
+        return false;
+      }
       if (q && !entry.searchText.includes(q)) {
         return false;
       }
@@ -297,6 +383,7 @@ export function FolioShell({ manifest }: FolioShellProps) {
     tierFilter,
     searchQuery,
     sortOrder,
+    isEntryStarred,
   ]);
 
   const visibleEntries = useMemo(
@@ -304,7 +391,145 @@ export function FolioShell({ manifest }: FolioShellProps) {
     [filteredEntries, visibleCount]
   );
 
-  // Month chapter metadata for visible stream
+  // Jump directly to a specific entry (from ⌘K palette or hash)
+  const jumpToEntry = useCallback(
+    (entry: JournalEntry) => {
+      setSelectedProjects(new Set());
+      setTierFilter("all");
+      setSelectedMonth(null);
+      setSearchQuery("");
+      setVisibleCount(manifest.entries.length);
+      window.setTimeout(() => {
+        const el = document.getElementById(entry.id);
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    },
+    [manifest.entries.length]
+  );
+
+  // Global keyboard reading flow: ⌘K, /, j/k, e, c, s, ?
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      // ⌘K or Ctrl+K works anywhere
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setShortcutsOpen(false);
+        setPaletteOpen((prev) => !prev);
+        return;
+      }
+
+      if (paletteOpen) return;
+
+      const activeTag = document.activeElement?.tagName;
+      if (
+        activeTag === "INPUT" ||
+        activeTag === "TEXTAREA" ||
+        activeTag === "SELECT"
+      ) {
+        return;
+      }
+
+      if (e.key === "Escape") {
+        if (shortcutsOpen) {
+          setShortcutsOpen(false);
+        } else if (keyboardFocusIndex !== null) {
+          setKeyboardFocusIndex(null);
+        }
+        return;
+      }
+
+      if (e.key === "?") {
+        e.preventDefault();
+        setShortcutsOpen((prev) => !prev);
+        return;
+      }
+
+      if (shortcutsOpen) return;
+
+      if (e.key === "/") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        return;
+      }
+
+      if (filteredEntries.length === 0) return;
+
+      if (e.key === "j") {
+        e.preventDefault();
+        setKeyboardFocusIndex((prev) => {
+          const next =
+            prev === null
+              ? 0
+              : Math.min(filteredEntries.length - 1, prev + 1);
+          if (next >= visibleCount) {
+            setVisibleCount((v) =>
+              Math.min(filteredEntries.length, v + PAGE_SIZE)
+            );
+          }
+          const targetEntry = filteredEntries[next];
+          if (targetEntry) {
+            window.requestAnimationFrame(() => {
+              document
+                .getElementById(targetEntry.id)
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
+          return next;
+        });
+        return;
+      }
+
+      if (e.key === "k") {
+        e.preventDefault();
+        setKeyboardFocusIndex((prev) => {
+          const next = prev === null ? 0 : Math.max(0, prev - 1);
+          const targetEntry = filteredEntries[next];
+          if (targetEntry) {
+            window.requestAnimationFrame(() => {
+              document
+                .getElementById(targetEntry.id)
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
+          return next;
+        });
+        return;
+      }
+
+      const focusedEntry =
+        keyboardFocusIndex !== null
+          ? filteredEntries[keyboardFocusIndex]
+          : filteredEntries.find((entry) => entry.id === activeEntryId) ??
+            filteredEntries[0];
+
+      if (!focusedEntry) return;
+
+      if (e.key === "e") {
+        e.preventDefault();
+        toggleExpandEntry(focusedEntry.id);
+      } else if (e.key === "c") {
+        e.preventDefault();
+        toggleCommitsEntry(focusedEntry.id);
+      } else if (e.key === "s") {
+        e.preventDefault();
+        toggleStar(focusedEntry.id);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    paletteOpen,
+    shortcutsOpen,
+    keyboardFocusIndex,
+    filteredEntries,
+    visibleCount,
+    activeEntryId,
+    toggleExpandEntry,
+    toggleCommitsEntry,
+    toggleStar,
+  ]);
+
   const monthChapterStats = useMemo(() => {
     const map = new Map<string, { count: number; projects: Set<string> }>();
     for (const e of filteredEntries) {
@@ -403,8 +628,13 @@ export function FolioShell({ manifest }: FolioShellProps) {
         label: "Patches",
         count: base.filter((e) => e.tier === "patch").length,
       },
+      {
+        id: "starred",
+        label: "Starred",
+        count: base.filter((e) => isEntryStarred(e.id)).length,
+      },
     ];
-  }, [manifest.entries, selectedProjects, selectedMonth]);
+  }, [manifest.entries, selectedProjects, selectedMonth, isEntryStarred]);
 
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
@@ -427,19 +657,33 @@ export function FolioShell({ manifest }: FolioShellProps) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="hidden font-mono text-[11px] text-[var(--ink-muted)] tabular-nums sm:inline">
-              Synced {formatSyncDate(manifest.generatedAt)}
-            </span>
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <Link
+              href="/annual"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--rule)] bg-[var(--paper-subtle)]/70 px-3 text-[12px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-ink)]"
+            >
+              <FileBarChart2 className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <span>{latestYear} Report</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open Quick Jump palette"
+              className="hidden min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--rule)] bg-[var(--paper-subtle)]/70 px-3 font-mono text-[11.5px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] cursor-pointer md:inline-flex"
+            >
+              <Command className="h-3 w-3" strokeWidth={2} />
+              <span>K</span>
+            </button>
 
             <button
               type="button"
               onClick={toggleOverview}
               aria-expanded={overviewOpen}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--rule)] bg-[var(--paper-subtle)]/70 px-3 text-[12px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--rule)] bg-[var(--paper-subtle)]/70 px-3 text-[12px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] cursor-pointer"
             >
               <BookOpen className="h-3.5 w-3.5" strokeWidth={1.8} />
-              <span className="hidden sm:inline">
+              <span className="hidden lg:inline">
                 {overviewOpen ? "Hide dossier" : "Show dossier"}
               </span>
               {overviewOpen ? (
@@ -447,6 +691,16 @@ export function FolioShell({ manifest }: FolioShellProps) {
               ) : (
                 <ChevronDown className="h-3.5 w-3.5" />
               )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShortcutsOpen(true)}
+              aria-label="Show keyboard shortcuts"
+              title="Keyboard shortcuts (?)"
+              className="hidden h-10 w-10 items-center justify-center rounded-full border border-[var(--rule)] bg-[var(--paper-subtle)]/70 text-[var(--ink-secondary)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] cursor-pointer lg:inline-flex"
+            >
+              <Keyboard className="h-4 w-4" strokeWidth={1.8} />
             </button>
 
             <button
@@ -519,17 +773,20 @@ export function FolioShell({ manifest }: FolioShellProps) {
             onSelectTier={(tier) => {
               setTierFilter(tier);
               setVisibleCount(PAGE_SIZE);
+              setKeyboardFocusIndex(null);
             }}
             onToggleSortOrder={() => {
               setSortOrder((prev) =>
                 prev === "newest" ? "oldest" : "newest"
               );
               setVisibleCount(PAGE_SIZE);
+              setKeyboardFocusIndex(null);
             }}
             onClearMonth={() => setSelectedMonth(null)}
             onSearchChange={(q) => {
               setSearchQuery(q);
               setVisibleCount(PAGE_SIZE);
+              setKeyboardFocusIndex(null);
             }}
             onResetAll={resetAllFilters}
           />
@@ -540,12 +797,18 @@ export function FolioShell({ manifest }: FolioShellProps) {
           {filteredEntries.length === 0 ? (
             <div role="status" className="py-16 text-center sm:py-20">
               <p className="font-serif text-[1.4rem] font-medium text-[var(--ink)]">
-                {searchQuery.trim()
+                {tierFilter === "starred" && !searchQuery.trim()
+                  ? "No starred milestones yet."
+                  : searchQuery.trim()
                   ? `No journal entries for “${searchQuery.trim()}”.`
                   : "No journal entries match this slice."}
               </p>
               <p className="mx-auto mt-2 max-w-[52ch] text-[14px] text-[var(--ink-secondary)]">
-                {selectedProjects.size > 0 || tierFilter !== "all" || selectedMonth
+                {tierFilter === "starred" && !searchQuery.trim()
+                  ? "Click Star on any entry (or press s while stepping with j/k) to collect your favorite breakthroughs here."
+                  : selectedProjects.size > 0 ||
+                    tierFilter !== "all" ||
+                    selectedMonth
                   ? "Your current Project, Tier, or Month filters may be narrowing out matches."
                   : "Try a broader phrase or explore a common theme across your dev diaries."}
               </p>
@@ -576,27 +839,29 @@ export function FolioShell({ manifest }: FolioShellProps) {
                 </button>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-1.5">
-                <span className="mr-1 font-mono text-[11px] text-[var(--ink-muted)]">
-                  Try searching:
-                </span>
-                {SUGGESTED_SEARCH_TERMS.map((term) => (
-                  <button
-                    key={term}
-                    type="button"
-                    onClick={() => {
-                      setSelectedProjects(new Set());
-                      setTierFilter("all");
-                      setSelectedMonth(null);
-                      setSearchQuery(term);
-                      setVisibleCount(PAGE_SIZE);
-                    }}
-                    className="inline-flex min-h-[36px] items-center rounded-full bg-[var(--paper-subtle)] px-3 text-[12px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent-ink)] cursor-pointer"
-                  >
-                    {term}
-                  </button>
-                ))}
-              </div>
+              {tierFilter !== "starred" && (
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-1.5">
+                  <span className="mr-1 font-mono text-[11px] text-[var(--ink-muted)]">
+                    Try searching:
+                  </span>
+                  {SUGGESTED_SEARCH_TERMS.map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      onClick={() => {
+                        setSelectedProjects(new Set());
+                        setTierFilter("all");
+                        setSelectedMonth(null);
+                        setSearchQuery(term);
+                        setVisibleCount(PAGE_SIZE);
+                      }}
+                      className="inline-flex min-h-[36px] items-center rounded-full bg-[var(--paper-subtle)] px-3 text-[12px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent-ink)] cursor-pointer"
+                    >
+                      {term}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
             <div>
@@ -641,9 +906,17 @@ export function FolioShell({ manifest }: FolioShellProps) {
                       <TimelineEntry
                         entry={entry}
                         isActive={activeEntryId === entry.id}
+                        isKeyboardFocused={keyboardFocusIndex === idx}
                         isCopied={copiedId === entry.id}
+                        isStarred={isEntryStarred(entry.id)}
+                        isPinned={pinnedSet.has(entry.id)}
+                        isExpanded={expandedEntries.has(entry.id)}
+                        commitsOpen={openCommitEntries.has(entry.id)}
                         highlightQuery={searchQuery}
                         onToggleProject={toggleProject}
+                        onToggleStar={toggleStar}
+                        onToggleExpand={toggleExpandEntry}
+                        onToggleCommits={toggleCommitsEntry}
                         onCopyPermalink={copyAnchorLink}
                       />
                     </div>
@@ -667,8 +940,8 @@ export function FolioShell({ manifest }: FolioShellProps) {
                 onClick={() => setVisibleCount(filteredEntries.length)}
                 className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--rule-strong)] bg-[var(--paper-subtle)] px-5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent-ink)] cursor-pointer"
               >
-                Load all remaining {filteredEntries.length - visibleEntries.length}{" "}
-                entries
+                Load all remaining{" "}
+                {filteredEntries.length - visibleEntries.length} entries
               </button>
             </div>
           )}
@@ -687,6 +960,48 @@ export function FolioShell({ manifest }: FolioShellProps) {
           </span>
         </div>
       </footer>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        projects={manifest.projects}
+        months={manifest.activityByMonth}
+        entries={manifest.entries}
+        theme={theme}
+        sortOrder={sortOrder}
+        latestYear={latestYear}
+        onOpenAnnualReport={() => router.push("/annual")}
+        onSelectProject={(slug) => {
+          setSelectedProjects(new Set([slug]));
+          setVisibleCount(PAGE_SIZE);
+          timelineStartRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }}
+        onSelectMonth={handleSelectMonth}
+        onJumpToEntry={jumpToEntry}
+        onToggleTheme={toggleTheme}
+        onToggleSortOrder={() => {
+          setSortOrder((prev) => (prev === "newest" ? "oldest" : "newest"));
+          setVisibleCount(PAGE_SIZE);
+        }}
+        onToggleOverview={toggleOverview}
+        onFilterStarred={() => {
+          setTierFilter("starred");
+          setVisibleCount(PAGE_SIZE);
+          timelineStartRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }}
+        onResetFilters={resetAllFilters}
+      />
+
+      <ShortcutHelpModal
+        open={shortcutsOpen}
+        onClose={() => setShortcutsOpen(false)}
+      />
     </div>
   );
 }

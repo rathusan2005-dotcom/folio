@@ -5,6 +5,7 @@
     "gapMinutes": 45,
     "leadInMinutes": 15
   },
+  "pinnedEntries": [],
   "projects": {
     "folio": {
       "slug": "folio",

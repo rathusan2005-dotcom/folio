@@ -96,6 +96,7 @@ export interface JournalManifest {
     gapMinutes: number;
     leadInMinutes: number;
   };
+  pinnedEntries: string[];
   totals: VolumeTotals;
   buildersClock: BuildersClock;
   projects: ProjectSummary[];

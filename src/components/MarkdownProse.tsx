@@ -213,6 +213,8 @@ interface MarkdownProseProps {
   highlightQuery?: string;
   forceExpanded?: boolean;
   isLandmark?: boolean;
+  expanded?: boolean;
+  onToggleExpand?: () => void;
 }
 
 const FOLD_WORD_THRESHOLD = 190;
@@ -223,8 +225,18 @@ export function MarkdownProse({
   highlightQuery,
   forceExpanded = false,
   isLandmark = false,
+  expanded: controlledExpanded,
+  onToggleExpand,
 }: MarkdownProseProps) {
-  const [expanded, setExpanded] = useState(false);
+  const [internalExpanded, setInternalExpanded] = useState(false);
+  const expanded = controlledExpanded ?? internalExpanded;
+  const handleToggle = () => {
+    if (onToggleExpand) {
+      onToggleExpand();
+    } else {
+      setInternalExpanded((prev) => !prev);
+    }
+  };
   const blocks = useMemo(() => parseBlocks(markdown), [markdown]);
 
   const queryActive = Boolean(highlightQuery && highlightQuery.trim().length >= 2);
@@ -333,7 +345,7 @@ export function MarkdownProse({
       {shouldFold && (
         <button
           type="button"
-          onClick={() => setExpanded((prev) => !prev)}
+          onClick={handleToggle}
           aria-expanded={expanded}
           className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-4 py-2 text-[13px] font-medium text-[var(--accent-ink)] transition-colors duration-150 hover:bg-[var(--accent-soft-hover)] cursor-pointer"
         >
