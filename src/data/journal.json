@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:44:00.586Z",
+  "generatedAt": "2026-12-27T16:53:12.131Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
@@ -10,10 +10,10 @@
     "releaseCount": 181,
     "milestoneCount": 113,
     "majorCount": 13,
-    "commitCount": 462,
+    "commitCount": 463,
     "activeDays": 33,
-    "sessionCount": 66,
-    "estimatedHours": 73.5,
+    "sessionCount": 67,
+    "estimatedHours": 73.7,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-27"
   },
@@ -35,7 +35,7 @@
       18,
       10,
       9,
-      17,
+      18,
       13,
       4,
       18,
@@ -49,7 +49,7 @@
     "nightSharePct": 60,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 39785,
+    "totalDiaryWords": 39849,
     "averageEntryWords": 220
   },
   "projects": [
@@ -84,10 +84,10 @@
       "firstDate": "2026-12-12",
       "releaseCount": 7,
       "milestoneCount": 5,
-      "commitCount": 28,
+      "commitCount": 29,
       "activeDays": 6,
-      "sessionCount": 7,
-      "estimatedHours": 6.4,
+      "sessionCount": 8,
+      "estimatedHours": 6.6,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -358,9 +358,9 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 106,
+      "totalCommits": 107,
       "totalReleases": 36,
-      "totalEstimatedHours": 17,
+      "totalEstimatedHours": 17.2,
       "activeDays": 9,
       "projects": [
         {
@@ -383,9 +383,9 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 28,
+          "commits": 29,
           "releases": 7,
-          "estimatedHours": 6.4
+          "estimatedHours": 6.6
         },
         {
           "projectSlug": "cadence",
@@ -455,9 +455,9 @@
       "tier": "minor",
       "title": "Deeper Stealth Sandbox: Radio Officers, EMP Dart, Smoke & Cross-Floor AI",
       "date": "2026-12-27",
-      "bodyMarkdown": "Expands the tactical stealth sandbox across both **Smuggler's Haven** and **The Dockyard** with a new enemy archetype, two new non-lethal stealth gadgets, and true multi-floor AI navigation between yards, warehouses, and elevated bridges.\n\n- 📻 **Radio Officer Enemy Archetype (`src/types/compound.ts`, `src/game/guards.ts`, `src/scene/guardMesh.ts`, `src/compounds/*.json`):** Added the `radio` guard role (`guard-wh-ground` and `guard-bridge-lookout` on **Smuggler's Haven**; `guard-bay-patrol` on **The Dockyard**), visibly marked with a radio backpack, whip antenna, emerald LED, badge icon, and expanding radio-wave pulse ring. Living officers perform staggered periodic check-ins; neutralizing one starts a silent countdown — when they miss a check-in, the closest reachable guard (including across floors) dispatches to investigate their last known position without blowing `NO TRACE` if the body is hidden. Entering `Alert` also triggers a one-time backup callout within `16m`.\n- ⚡ **EMP / Loop Dart Gadget (`src/game/cameras.ts`, `src/game/combat.ts`, `src/scene/cameraMesh.ts`, `src/scene/lureMesh.ts`):** Added `createEmpDartController` (`2` to equip, `X` to quick-fire; `3` charges on Smuggler's Haven, `2` on Dockyard) with an electric cyan aim laser, camera lock highlight, and cyan tracer beam. Hitting a camera freezes it in a new `'Looped'` state for **`12s`** with **zero broken-camera `Evidence`** and a dimmed cyan cone + pause badge that blinks rapidly during the final `3s` before rebooting cleanly.\n- 💨 **Smoke Canister Gadget (`src/game/smoke.ts`, `src/game/visibility.ts`, `src/scene/smokeMesh.ts`):** Added `SmokeOccluder` ray-circle line-of-sight blocking to `castSightRay`, `hasLineOfSight`, and `computeVisionConeSamples` so both simulation and rendered guard/camera vision cones clip accurately against active smoke. Hold **`3`** or **`Z`** to preview the parabolic arc and `3.6m` cloud footprint, release to deploy a billowing low-poly smoke cloud (`10s` duration, `2` charges) that blinds guards, cameras, Evidence discovery, and Alert gunfire.\n- 🪜 **Cross-Floor AI Ramp Traversal (`src/game/navGrid.ts`, `src/game/guards.ts`):** Built `RampPortal` graph Dijkstra routing (`findCrossFloorPath`) connecting Floor 0 and Floor 1 across every ramp (`wh-interior-ramp` on Dockyard; `tenement-ramp`, `hub-ramp`, `warehouse-ramp` on Smuggler's Haven). Guards smoothly ascend/descend ramps using `sampleElevation` during global alarms, radio dispatches, and cross-floor camera dispatches, then return to their `homeFloor` when resuming patrol.\n- 🔊 **Audio & Tactical Loadout HUD (`src/game/audio.ts`, `src/ui/hud.ts`, `src/style.css`, `src/game/engine.ts`):** Added 7 procedural Web Audio cues (attenuated radio check-in squelch, missed check-in dispatch chime, EMP fire *zzip*, digital loop warble, camera reboot beep, smoke throw, and pressurized gas hiss) plus a compact bottom-right Tactical Loadout strip (`[1] PISTOL`, `[2/X] EMP · N`, `[3/Z] SMOKE · N`, `[Q] LURE`).\n- ✅ **Verification:** Added `tests/smoke.test.ts` and expanded `navGrid`, `guards`, `cameras`, `combat`, `compound`, and `smugglersHaven` suites to **`134/134` passing Vitest tests across 26 suites**, clean `tsc --noEmit && vite build`, and live browser checks confirming `0` JS/WebGL errors on both maps.",
-      "wordCount": 424,
-      "searchText": "no trace v2.0.0 beta 2 deeper stealth sandbox: radio officers, emp dart, smoke & cross-floor ai expands the tactical stealth sandbox across both smuggler's haven and the dockyard with a new enemy archetype, two new non-lethal stealth gadgets, and true multi-floor ai navigation between yards, warehouses, and elevated bridges. - 📻 radio officer enemy archetype (src/types/compound.ts, src/game/guards.ts, src/scene/guardmesh.ts, src/compounds/ .json): added the radio guard role (guard-wh-ground and guard-bridge-lookout on smuggler's haven ; guard-bay-patrol on the dockyard ), visibly marked with a radio backpack, whip antenna, emerald led, badge icon, and expanding radio-wave pulse ring. living officers perform staggered periodic check-ins; neutralizing one starts a silent countdown — when they miss a check-in, the closest reachable guard (including across floors) dispatches to investigate their last known position without blowing no trace if the body is hidden. entering alert also triggers a one-time backup callout within 16m. - ⚡ emp / loop dart gadget (src/game/cameras.ts, src/game/combat.ts, src/scene/cameramesh.ts, src/scene/luremesh.ts): added createempdartcontroller (2 to equip, x to quick-fire; 3 charges on smuggler's haven, 2 on dockyard) with an electric cyan aim laser, camera lock highlight, and cyan tracer beam. hitting a camera freezes it in a new 'looped' state for 12s with zero broken-camera evidence and a dimmed cyan cone + pause badge that blinks rapidly during the final 3s before rebooting cleanly. - 💨 smoke canister gadget (src/game/smoke.ts, src/game/visibility.ts, src/scene/smokemesh.ts): added smokeoccluder ray-circle line-of-sight blocking to castsightray, haslineofsight, and computevisionconesamples so both simulation and rendered guard/camera vision cones clip accurately against active smoke. hold 3 or z to preview the parabolic arc and 3.6m cloud footprint, release to deploy a billowing low-poly smoke cloud (10s duration, 2 charges) that blinds guards, cameras, evidence discovery, and alert gunfire. - 🪜 cross-floor ai ramp traversal (src/game/navgrid.ts, src/game/guards.ts): built rampportal graph dijkstra routing (findcrossfloorpath) connecting floor 0 and floor 1 across every ramp (wh-interior-ramp on dockyard; tenement-ramp, hub-ramp, warehouse-ramp on smuggler's haven). guards smoothly ascend/descend ramps using sampleelevation during global alarms, radio dispatches, and cross-floor camera dispatches, then return to their homefloor when resuming patrol. - 🔊 audio & tactical loadout hud (src/game/audio.ts, src/ui/hud.ts, src/style.css, src/game/engine.ts): added 7 procedural web audio cues (attenuated radio check-in squelch, missed check-in dispatch chime, emp fire zzip , digital loop warble, camera reboot beep, smoke throw, and pressurized gas hiss) plus a compact bottom-right tactical loadout strip ([1] pistol, [2/x] emp · n, [3/z] smoke · n, [q] lure). - ✅ verification: added tests/smoke.test.ts and expanded navgrid, guards, cameras, combat, compound, and smugglershaven suites to 134/134 passing vitest tests across 26 suites , clean tsc --noemit && vite build, and live browser checks confirming 0 js/webgl errors on both maps.",
+      "bodyMarkdown": "Expands the tactical stealth sandbox across both **Smuggler's Haven** and **The Dockyard** with a new enemy archetype, two new non-lethal stealth gadgets, and true multi-floor AI navigation between yards, warehouses, and elevated bridges.\n\n- 📻 **Radio Officer Enemy Archetype (`src/types/compound.ts`, `src/game/guards.ts`, `src/scene/guardMesh.ts`, `src/compounds/*.json`):** Added the `radio` guard role (`guard-wh-ground` and `guard-bridge-lookout` on **Smuggler's Haven**; `guard-bay-patrol` on **The Dockyard**), visibly marked with a radio backpack, whip antenna, emerald LED, badge icon, and expanding radio-wave pulse ring. Living officers perform staggered periodic check-ins; neutralizing one starts a silent countdown — when they miss a check-in, the closest reachable guard (including across floors) dispatches to investigate their last known position without blowing `NO TRACE` if the body is hidden. Entering `Alert` also triggers a one-time backup callout within `16m`.\n- ⚡ **EMP / Loop Dart Gadget (`src/game/cameras.ts`, `src/game/combat.ts`, `src/scene/cameraMesh.ts`, `src/scene/lureMesh.ts`):** Added `createEmpDartController` (`2` to equip, `X` to quick-fire; **`1` unreplenishable charge** on both Smuggler's Haven and The Dockyard) with an electric cyan aim laser, camera lock highlight, and cyan tracer beam. Hitting a camera **permanently loops** it (`'Looped'` state) with **zero broken-camera `Evidence`** and a calm dimmed cyan cone + steady pause badge.\n- 💨 **Smoke Canister Gadget (`src/game/smoke.ts`, `src/game/visibility.ts`, `src/scene/smokeMesh.ts`):** Added `SmokeOccluder` ray-circle line-of-sight blocking to `castSightRay`, `hasLineOfSight`, and `computeVisionConeSamples` so both simulation and rendered guard/camera vision cones clip accurately against active smoke. Press **`3`** or **`Z`** (or click the HUD pill) to select Smoke mode for a continuous parabolic arc & `3.6m` cloud footprint preview, then **`Left-Click`** to deploy a billowing low-poly smoke cloud (`10s` duration, `2` charges) that blinds guards, cameras, Evidence discovery, and Alert gunfire (`Esc`/`RMB` cancels).\n- 🪜 **Cross-Floor AI Ramp Traversal (`src/game/navGrid.ts`, `src/game/guards.ts`):** Built `RampPortal` graph Dijkstra routing (`findCrossFloorPath`) connecting Floor 0 and Floor 1 across every ramp (`wh-interior-ramp` on Dockyard; `tenement-ramp`, `hub-ramp`, `warehouse-ramp` on Smuggler's Haven). Guards smoothly ascend/descend ramps using `sampleElevation` during global alarms, radio dispatches, and cross-floor camera dispatches, then return to their `homeFloor` when resuming patrol.\n- 🔊 **Audio & Tactical Loadout HUD (`src/game/audio.ts`, `src/ui/hud.ts`, `src/style.css`, `src/game/engine.ts`):** Added 7 procedural Web Audio cues (attenuated radio check-in squelch, missed check-in dispatch chime, EMP fire *zzip*, digital loop warble, camera reboot beep, smoke throw, and pressurized gas hiss) plus a compact bottom-right Tactical Loadout strip (`[1] PISTOL`, `[2/X] EMP · N`, `[3/Z] SMOKE · N`, `[Q] LURE`).\n- 🌑 **Deeper Shadows, Exterior Perimeter Contrast & Live Film Grain (`src/scene/buildCompound.ts`, `src/scene/postProcessing.ts`, `src/game/engine.ts`):** Split the ground into a darker exterior surround (`0x465868` outside compound bounds) and slightly deeper playable asphalt (`0xa8bac8`), dropped `uShadowFloor` (`0.0055, 0.0105, 0.0185`), nudged `uContrast` (`1.04 → 1.07`), darkened `scene.background` (`0x04070c`), and replaced static grain with lightweight pixel-snapped live film grain stepped at ~18 FPS (`uTime`).\n- ✅ **Verification:** Added `tests/smoke.test.ts` and expanded `navGrid`, `guards`, `cameras`, `combat`, `compound`, `smugglersHaven`, and `postProcessing` suites to **`134/134` passing Vitest tests across 26 suites**, clean `tsc --noEmit && vite build`, and live browser checks confirming `0` JS/WebGL errors on both maps.",
+      "wordCount": 488,
+      "searchText": "no trace v2.0.0 beta 2 deeper stealth sandbox: radio officers, emp dart, smoke & cross-floor ai expands the tactical stealth sandbox across both smuggler's haven and the dockyard with a new enemy archetype, two new non-lethal stealth gadgets, and true multi-floor ai navigation between yards, warehouses, and elevated bridges. - 📻 radio officer enemy archetype (src/types/compound.ts, src/game/guards.ts, src/scene/guardmesh.ts, src/compounds/ .json): added the radio guard role (guard-wh-ground and guard-bridge-lookout on smuggler's haven ; guard-bay-patrol on the dockyard ), visibly marked with a radio backpack, whip antenna, emerald led, badge icon, and expanding radio-wave pulse ring. living officers perform staggered periodic check-ins; neutralizing one starts a silent countdown — when they miss a check-in, the closest reachable guard (including across floors) dispatches to investigate their last known position without blowing no trace if the body is hidden. entering alert also triggers a one-time backup callout within 16m. - ⚡ emp / loop dart gadget (src/game/cameras.ts, src/game/combat.ts, src/scene/cameramesh.ts, src/scene/luremesh.ts): added createempdartcontroller (2 to equip, x to quick-fire; 1 unreplenishable charge on both smuggler's haven and the dockyard) with an electric cyan aim laser, camera lock highlight, and cyan tracer beam. hitting a camera permanently loops it ('looped' state) with zero broken-camera evidence and a calm dimmed cyan cone + steady pause badge. - 💨 smoke canister gadget (src/game/smoke.ts, src/game/visibility.ts, src/scene/smokemesh.ts): added smokeoccluder ray-circle line-of-sight blocking to castsightray, haslineofsight, and computevisionconesamples so both simulation and rendered guard/camera vision cones clip accurately against active smoke. press 3 or z (or click the hud pill) to select smoke mode for a continuous parabolic arc & 3.6m cloud footprint preview, then left-click to deploy a billowing low-poly smoke cloud (10s duration, 2 charges) that blinds guards, cameras, evidence discovery, and alert gunfire (esc/rmb cancels). - 🪜 cross-floor ai ramp traversal (src/game/navgrid.ts, src/game/guards.ts): built rampportal graph dijkstra routing (findcrossfloorpath) connecting floor 0 and floor 1 across every ramp (wh-interior-ramp on dockyard; tenement-ramp, hub-ramp, warehouse-ramp on smuggler's haven). guards smoothly ascend/descend ramps using sampleelevation during global alarms, radio dispatches, and cross-floor camera dispatches, then return to their homefloor when resuming patrol. - 🔊 audio & tactical loadout hud (src/game/audio.ts, src/ui/hud.ts, src/style.css, src/game/engine.ts): added 7 procedural web audio cues (attenuated radio check-in squelch, missed check-in dispatch chime, emp fire zzip , digital loop warble, camera reboot beep, smoke throw, and pressurized gas hiss) plus a compact bottom-right tactical loadout strip ([1] pistol, [2/x] emp · n, [3/z] smoke · n, [q] lure). - 🌑 deeper shadows, exterior perimeter contrast & live film grain (src/scene/buildcompound.ts, src/scene/postprocessing.ts, src/game/engine.ts): split the ground into a darker exterior surround (0x465868 outside compound bounds) and slightly deeper playable asphalt (0xa8bac8), dropped ushadowfloor (0.0055, 0.0105, 0.0185), nudged ucontrast (1.04 → 1.07), darkened scene.background (0x04070c), and replaced static grain with lightweight pixel-snapped live film grain stepped at 18 fps (utime). - ✅ verification: added tests/smoke.test.ts and expanded navgrid, guards, cameras, combat, compound, smugglershaven, and postprocessing suites to 134/134 passing vitest tests across 26 suites , clean tsc --noemit && vite build, and live browser checks confirming 0 js/webgl errors on both maps.",
       "commitsOnDate": 23,
       "commits": [
         {
