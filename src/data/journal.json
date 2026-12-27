@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T14:14:24.426Z",
+  "generatedAt": "2026-12-27T16:44:00.586Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
@@ -7,13 +7,13 @@
   "pinnedEntries": [],
   "totals": {
     "projectCount": 9,
-    "releaseCount": 180,
-    "milestoneCount": 112,
+    "releaseCount": 181,
+    "milestoneCount": 113,
     "majorCount": 13,
-    "commitCount": 461,
+    "commitCount": 462,
     "activeDays": 33,
     "sessionCount": 66,
-    "estimatedHours": 73.4,
+    "estimatedHours": 73.5,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-27"
   },
@@ -33,7 +33,7 @@
       10,
       13,
       18,
-      9,
+      10,
       9,
       17,
       13,
@@ -49,10 +49,29 @@
     "nightSharePct": 60,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 39361,
-    "averageEntryWords": 219
+    "totalDiaryWords": 39785,
+    "averageEntryWords": 220
   },
   "projects": [
+    {
+      "slug": "no-trace",
+      "folderName": "no-trace",
+      "displayName": "No Trace",
+      "tagline": "2.5D tactical stealth game in noir guarded compounds built with Three.js.",
+      "accent": "#D97706",
+      "icon": "/icons/folio.png",
+      "latestVersion": "v2.0.0 BETA 2",
+      "latestDate": "2026-12-27",
+      "firstDate": "2026-12-26",
+      "releaseCount": 8,
+      "milestoneCount": 8,
+      "commitCount": 32,
+      "activeDays": 2,
+      "sessionCount": 5,
+      "estimatedHours": 3.7,
+      "hasGit": true,
+      "changelogPath": "no-trace/.agents/CHANGELOG.md"
+    },
     {
       "slug": "folio",
       "folderName": "folio",
@@ -65,31 +84,12 @@
       "firstDate": "2026-12-12",
       "releaseCount": 7,
       "milestoneCount": 5,
-      "commitCount": 27,
+      "commitCount": 28,
       "activeDays": 6,
       "sessionCount": 7,
-      "estimatedHours": 6.3,
+      "estimatedHours": 6.4,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
-    },
-    {
-      "slug": "no-trace",
-      "folderName": "no-trace",
-      "displayName": "No Trace",
-      "tagline": "2.5D tactical stealth game in noir guarded compounds built with Three.js.",
-      "accent": "#D97706",
-      "icon": "/icons/folio.png",
-      "latestVersion": "v2.0.0 BETA 1",
-      "latestDate": "2026-12-27",
-      "firstDate": "2026-12-26",
-      "releaseCount": 7,
-      "milestoneCount": 7,
-      "commitCount": 32,
-      "activeDays": 2,
-      "sessionCount": 5,
-      "estimatedHours": 3.7,
-      "hasGit": true,
-      "changelogPath": "no-trace/.agents/CHANGELOG.md"
     },
     {
       "slug": "shirttracker",
@@ -358,11 +358,19 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 105,
-      "totalReleases": 35,
-      "totalEstimatedHours": 16.9,
+      "totalCommits": 106,
+      "totalReleases": 36,
+      "totalEstimatedHours": 17,
       "activeDays": 9,
       "projects": [
+        {
+          "projectSlug": "no-trace",
+          "projectName": "No Trace",
+          "accent": "#D97706",
+          "commits": 32,
+          "releases": 8,
+          "estimatedHours": 3.7
+        },
         {
           "projectSlug": "mac-health",
           "projectName": "Mac Health",
@@ -372,20 +380,12 @@
           "estimatedHours": 3.7
         },
         {
-          "projectSlug": "no-trace",
-          "projectName": "No Trace",
-          "accent": "#D97706",
-          "commits": 32,
-          "releases": 7,
-          "estimatedHours": 3.7
-        },
-        {
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 27,
+          "commits": 28,
           "releases": 7,
-          "estimatedHours": 6.3
+          "estimatedHours": 6.4
         },
         {
           "projectSlug": "cadence",
@@ -440,7 +440,169 @@
   ],
   "entries": [
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-1-1",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-2-1",
+      "projectSlug": "no-trace",
+      "projectName": "No Trace",
+      "projectAccent": "#D97706",
+      "projectIcon": "/icons/folio.png",
+      "version": "v2.0.0 BETA 2",
+      "versionNumeric": [
+        2,
+        0,
+        0
+      ],
+      "isBeta": true,
+      "tier": "minor",
+      "title": "Deeper Stealth Sandbox: Radio Officers, EMP Dart, Smoke & Cross-Floor AI",
+      "date": "2026-12-27",
+      "bodyMarkdown": "Expands the tactical stealth sandbox across both **Smuggler's Haven** and **The Dockyard** with a new enemy archetype, two new non-lethal stealth gadgets, and true multi-floor AI navigation between yards, warehouses, and elevated bridges.\n\n- 📻 **Radio Officer Enemy Archetype (`src/types/compound.ts`, `src/game/guards.ts`, `src/scene/guardMesh.ts`, `src/compounds/*.json`):** Added the `radio` guard role (`guard-wh-ground` and `guard-bridge-lookout` on **Smuggler's Haven**; `guard-bay-patrol` on **The Dockyard**), visibly marked with a radio backpack, whip antenna, emerald LED, badge icon, and expanding radio-wave pulse ring. Living officers perform staggered periodic check-ins; neutralizing one starts a silent countdown — when they miss a check-in, the closest reachable guard (including across floors) dispatches to investigate their last known position without blowing `NO TRACE` if the body is hidden. Entering `Alert` also triggers a one-time backup callout within `16m`.\n- ⚡ **EMP / Loop Dart Gadget (`src/game/cameras.ts`, `src/game/combat.ts`, `src/scene/cameraMesh.ts`, `src/scene/lureMesh.ts`):** Added `createEmpDartController` (`2` to equip, `X` to quick-fire; `3` charges on Smuggler's Haven, `2` on Dockyard) with an electric cyan aim laser, camera lock highlight, and cyan tracer beam. Hitting a camera freezes it in a new `'Looped'` state for **`12s`** with **zero broken-camera `Evidence`** and a dimmed cyan cone + pause badge that blinks rapidly during the final `3s` before rebooting cleanly.\n- 💨 **Smoke Canister Gadget (`src/game/smoke.ts`, `src/game/visibility.ts`, `src/scene/smokeMesh.ts`):** Added `SmokeOccluder` ray-circle line-of-sight blocking to `castSightRay`, `hasLineOfSight`, and `computeVisionConeSamples` so both simulation and rendered guard/camera vision cones clip accurately against active smoke. Hold **`3`** or **`Z`** to preview the parabolic arc and `3.6m` cloud footprint, release to deploy a billowing low-poly smoke cloud (`10s` duration, `2` charges) that blinds guards, cameras, Evidence discovery, and Alert gunfire.\n- 🪜 **Cross-Floor AI Ramp Traversal (`src/game/navGrid.ts`, `src/game/guards.ts`):** Built `RampPortal` graph Dijkstra routing (`findCrossFloorPath`) connecting Floor 0 and Floor 1 across every ramp (`wh-interior-ramp` on Dockyard; `tenement-ramp`, `hub-ramp`, `warehouse-ramp` on Smuggler's Haven). Guards smoothly ascend/descend ramps using `sampleElevation` during global alarms, radio dispatches, and cross-floor camera dispatches, then return to their `homeFloor` when resuming patrol.\n- 🔊 **Audio & Tactical Loadout HUD (`src/game/audio.ts`, `src/ui/hud.ts`, `src/style.css`, `src/game/engine.ts`):** Added 7 procedural Web Audio cues (attenuated radio check-in squelch, missed check-in dispatch chime, EMP fire *zzip*, digital loop warble, camera reboot beep, smoke throw, and pressurized gas hiss) plus a compact bottom-right Tactical Loadout strip (`[1] PISTOL`, `[2/X] EMP · N`, `[3/Z] SMOKE · N`, `[Q] LURE`).\n- ✅ **Verification:** Added `tests/smoke.test.ts` and expanded `navGrid`, `guards`, `cameras`, `combat`, `compound`, and `smugglersHaven` suites to **`134/134` passing Vitest tests across 26 suites**, clean `tsc --noEmit && vite build`, and live browser checks confirming `0` JS/WebGL errors on both maps.",
+      "wordCount": 424,
+      "searchText": "no trace v2.0.0 beta 2 deeper stealth sandbox: radio officers, emp dart, smoke & cross-floor ai expands the tactical stealth sandbox across both smuggler's haven and the dockyard with a new enemy archetype, two new non-lethal stealth gadgets, and true multi-floor ai navigation between yards, warehouses, and elevated bridges. - 📻 radio officer enemy archetype (src/types/compound.ts, src/game/guards.ts, src/scene/guardmesh.ts, src/compounds/ .json): added the radio guard role (guard-wh-ground and guard-bridge-lookout on smuggler's haven ; guard-bay-patrol on the dockyard ), visibly marked with a radio backpack, whip antenna, emerald led, badge icon, and expanding radio-wave pulse ring. living officers perform staggered periodic check-ins; neutralizing one starts a silent countdown — when they miss a check-in, the closest reachable guard (including across floors) dispatches to investigate their last known position without blowing no trace if the body is hidden. entering alert also triggers a one-time backup callout within 16m. - ⚡ emp / loop dart gadget (src/game/cameras.ts, src/game/combat.ts, src/scene/cameramesh.ts, src/scene/luremesh.ts): added createempdartcontroller (2 to equip, x to quick-fire; 3 charges on smuggler's haven, 2 on dockyard) with an electric cyan aim laser, camera lock highlight, and cyan tracer beam. hitting a camera freezes it in a new 'looped' state for 12s with zero broken-camera evidence and a dimmed cyan cone + pause badge that blinks rapidly during the final 3s before rebooting cleanly. - 💨 smoke canister gadget (src/game/smoke.ts, src/game/visibility.ts, src/scene/smokemesh.ts): added smokeoccluder ray-circle line-of-sight blocking to castsightray, haslineofsight, and computevisionconesamples so both simulation and rendered guard/camera vision cones clip accurately against active smoke. hold 3 or z to preview the parabolic arc and 3.6m cloud footprint, release to deploy a billowing low-poly smoke cloud (10s duration, 2 charges) that blinds guards, cameras, evidence discovery, and alert gunfire. - 🪜 cross-floor ai ramp traversal (src/game/navgrid.ts, src/game/guards.ts): built rampportal graph dijkstra routing (findcrossfloorpath) connecting floor 0 and floor 1 across every ramp (wh-interior-ramp on dockyard; tenement-ramp, hub-ramp, warehouse-ramp on smuggler's haven). guards smoothly ascend/descend ramps using sampleelevation during global alarms, radio dispatches, and cross-floor camera dispatches, then return to their homefloor when resuming patrol. - 🔊 audio & tactical loadout hud (src/game/audio.ts, src/ui/hud.ts, src/style.css, src/game/engine.ts): added 7 procedural web audio cues (attenuated radio check-in squelch, missed check-in dispatch chime, emp fire zzip , digital loop warble, camera reboot beep, smoke throw, and pressurized gas hiss) plus a compact bottom-right tactical loadout strip ([1] pistol, [2/x] emp · n, [3/z] smoke · n, [q] lure). - ✅ verification: added tests/smoke.test.ts and expanded navgrid, guards, cameras, combat, compound, and smugglershaven suites to 134/134 passing vitest tests across 26 suites , clean tsc --noemit && vite build, and live browser checks confirming 0 js/webgl errors on both maps.",
+      "commitsOnDate": 23,
+      "commits": [
+        {
+          "hash": "0b50849",
+          "timestamp": "2026-12-27T00:23:50+00:00",
+          "timeLabel": "00:23",
+          "subject": "feat(beta-3): full stealth loop, silenced pistol, cameras, body hiding, keyholder flyover & 2F fixes"
+        },
+        {
+          "hash": "2537e8f",
+          "timestamp": "2026-12-27T03:15:02+00:00",
+          "timeLabel": "03:15",
+          "subject": "docs(beta-3): add BETA 3 changelog entry and log guard fall animation for BETA 4"
+        },
+        {
+          "hash": "639d66e",
+          "timestamp": "2026-12-27T03:58:37+00:00",
+          "timeLabel": "03:58",
+          "subject": "feat(beta5): generalize compound schema, prop blocksSight, and bridge/blackout cutaway helpers"
+        },
+        {
+          "hash": "9f593c1",
+          "timestamp": "2026-12-27T03:59:22+00:00",
+          "timeLabel": "03:59",
+          "subject": "feat(beta5): add procedural texture and named material registry"
+        },
+        {
+          "hash": "f1c824c",
+          "timestamp": "2026-12-27T04:00:15+00:00",
+          "timeLabel": "04:00",
+          "subject": "feat(beta5): add upgraded dockyard and Tier 1 kit-of-parts prop builders"
+        },
+        {
+          "hash": "781ec37",
+          "timestamp": "2026-12-27T04:01:07+00:00",
+          "timeLabel": "04:01",
+          "subject": "feat(beta5): generalize compound renderer, roof profiles, blackout mask, and migrate dockyard JSON"
+        },
+        {
+          "hash": "7c5d265",
+          "timestamp": "2026-12-27T04:01:32+00:00",
+          "timeLabel": "04:01",
+          "subject": "feat(beta5): add slanted rain, puddle ripples, dust motes, and character rim readability"
+        },
+        {
+          "hash": "bf5d625",
+          "timestamp": "2026-12-27T04:07:39+00:00",
+          "timeLabel": "04:07",
+          "subject": "feat(beta5): add noir post-processing, polish lighting/wet asphalt/halos, and mark beta 5 complete"
+        },
+        {
+          "hash": "634124b",
+          "timestamp": "2026-12-27T04:27:39+00:00",
+          "timeLabel": "04:27",
+          "subject": "feat(beta5.1): fix lamp origins, dim global fill, enrich grit/grading, soft bloom diffusion, and god mode toggle"
+        },
+        {
+          "hash": "a4bf9c8",
+          "timestamp": "2026-12-27T04:38:48+00:00",
+          "timeLabel": "04:38",
+          "subject": "feat(beta5.2): seamless floor textures, softer cones, more lamps, flashlight, xray ring, and minimalist hud"
+        },
+        {
+          "hash": "dffae66",
+          "timestamp": "2026-12-27T04:41:28+00:00",
+          "timeLabel": "04:41",
+          "subject": "feat(beta4+5): commit minimalist HUD overhaul and Beta 4 audio/ratings/body-fall systems"
+        },
+        {
+          "hash": "4b9e3e3",
+          "timestamp": "2026-12-27T04:41:28+00:00",
+          "timeLabel": "04:41",
+          "subject": "docs(beta5): add Beta 5 visual overhaul write-up and commit Beta 6 specs"
+        },
+        {
+          "hash": "79ef4b7",
+          "timestamp": "2026-12-27T04:47:22+00:00",
+          "timeLabel": "04:47",
+          "subject": "Backfill BETA 4-5 changelog entries and add Folio sync rule [docs/changelog]"
+        },
+        {
+          "hash": "1b59401",
+          "timestamp": "2026-12-27T04:48:40+00:00",
+          "timeLabel": "04:48",
+          "subject": "feat(beta6): add schema hooks, non-solid skyline crowns, and large-map shadow/camera scaling"
+        },
+        {
+          "hash": "e33369e",
+          "timestamp": "2026-12-27T04:49:10+00:00",
+          "timeLabel": "04:49",
+          "subject": "feat(beta6): implement darkInterior mutual candle visibility and dampened Tactical Focus"
+        },
+        {
+          "hash": "6659d11",
+          "timestamp": "2026-12-27T04:49:54+00:00",
+          "timeLabel": "04:49",
+          "subject": "feat(beta6): add terminal/pickup door unlocks, keyholder pool, and randomized patrol variants"
+        },
+        {
+          "hash": "d814016",
+          "timestamp": "2026-12-27T04:51:45+00:00",
+          "timeLabel": "04:51",
+          "subject": "feat(beta6): author Smuggler's Haven 7-building compound and reachability tests"
+        },
+        {
+          "hash": "156d7c6",
+          "timestamp": "2026-12-27T04:52:15+00:00",
+          "timeLabel": "04:52",
+          "subject": "feat(beta6): add compound registry and minimalist Dockyard / Smuggler's Haven switcher"
+        },
+        {
+          "hash": "2204170",
+          "timestamp": "2026-12-27T04:55:56+00:00",
+          "timeLabel": "04:55",
+          "subject": "feat(beta6): polish bridge/alley readability, dynamic page title, and update Beta 6 docs"
+        },
+        {
+          "hash": "8f0b1c0",
+          "timestamp": "2026-12-27T05:06:44+00:00",
+          "timeLabel": "05:06",
+          "subject": "fix(beta6): calibrate Smuggler's Haven lights/tints, align chapel blackout mask, and cap shadow spotlights"
+        },
+        {
+          "hash": "4529441",
+          "timestamp": "2026-12-27T05:08:30+00:00",
+          "timeLabel": "05:08",
+          "subject": "Graduate No Trace to v1.0.0 Stable with Smuggler's Haven & Full Stealth Loop — v1.0.0 [release/v1]"
+        },
+        {
+          "hash": "06bc705",
+          "timestamp": "2026-12-27T14:12:43+00:00",
+          "timeLabel": "14:12",
+          "subject": "feat(beta7): chunky retro 3D overhaul, 60fps perf, cutaway fix, and Smuggler's Haven polish [v1.1.0-beta.7]"
+        },
+        {
+          "hash": "1090f22",
+          "timestamp": "2026-12-27T14:14:22+00:00",
+          "timeLabel": "14:14",
+          "subject": "docs(changelog): retag v2.0.0 BETA 1"
+        }
+      ],
+      "orderIndex": 1
+    },
+    {
+      "id": "no-trace-2026-12-27-v2-0-0-beta-1-2",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -599,7 +761,7 @@
           "subject": "docs(changelog): retag v2.0.0 BETA 1"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 2
     },
     {
       "id": "no-trace-2026-12-27-v1-0-0-0",
@@ -764,7 +926,7 @@
       "orderIndex": 0
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-5-2",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-5-3",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -923,10 +1085,10 @@
           "subject": "docs(changelog): retag v2.0.0 BETA 1"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-4-3",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-4-4",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1085,10 +1247,10 @@
           "subject": "docs(changelog): retag v2.0.0 BETA 1"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-3-4",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-3-5",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1247,10 +1409,10 @@
           "subject": "docs(changelog): retag v2.0.0 BETA 1"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-2-5",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-2-6",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1325,10 +1487,10 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 6
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-1-6",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-1-7",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1403,7 +1565,7 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 6
+      "orderIndex": 7
     },
     {
       "id": "folio-2026-12-17-v1-1-0-0",
