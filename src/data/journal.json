@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T18:54:16.066Z",
+  "generatedAt": "2026-12-27T19:45:29.893Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
@@ -7,13 +7,13 @@
   "pinnedEntries": [],
   "totals": {
     "projectCount": 9,
-    "releaseCount": 184,
-    "milestoneCount": 116,
-    "majorCount": 13,
-    "commitCount": 469,
+    "releaseCount": 185,
+    "milestoneCount": 117,
+    "majorCount": 14,
+    "commitCount": 470,
     "activeDays": 33,
     "sessionCount": 70,
-    "estimatedHours": 75.6,
+    "estimatedHours": 76.2,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-27"
   },
@@ -37,7 +37,7 @@
       9,
       20,
       14,
-      7,
+      8,
       18,
       35,
       29,
@@ -49,8 +49,8 @@
     "nightSharePct": 59,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 40999,
-    "averageEntryWords": 223
+    "totalDiaryWords": 41675,
+    "averageEntryWords": 225
   },
   "projects": [
     {
@@ -60,11 +60,11 @@
       "tagline": "2.5D tactical stealth game in noir guarded compounds built with Three.js.",
       "accent": "#D97706",
       "icon": "/icons/folio.png",
-      "latestVersion": "v2.0.0 BETA 5",
+      "latestVersion": "v2.0.0",
       "latestDate": "2026-12-27",
       "firstDate": "2026-12-26",
-      "releaseCount": 11,
-      "milestoneCount": 11,
+      "releaseCount": 12,
+      "milestoneCount": 12,
       "commitCount": 35,
       "activeDays": 2,
       "sessionCount": 7,
@@ -84,10 +84,10 @@
       "firstDate": "2026-12-12",
       "releaseCount": 7,
       "milestoneCount": 5,
-      "commitCount": 32,
+      "commitCount": 33,
       "activeDays": 6,
       "sessionCount": 9,
-      "estimatedHours": 7.4,
+      "estimatedHours": 8,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -358,9 +358,9 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 113,
-      "totalReleases": 39,
-      "totalEstimatedHours": 19.1,
+      "totalCommits": 114,
+      "totalReleases": 40,
+      "totalEstimatedHours": 19.7,
       "activeDays": 9,
       "projects": [
         {
@@ -368,7 +368,7 @@
           "projectName": "No Trace",
           "accent": "#D97706",
           "commits": 35,
-          "releases": 11,
+          "releases": 12,
           "estimatedHours": 4.8
         },
         {
@@ -383,9 +383,9 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 32,
+          "commits": 33,
           "releases": 7,
-          "estimatedHours": 7.4
+          "estimatedHours": 8
         },
         {
           "projectSlug": "cadence",
@@ -440,7 +440,187 @@
   ],
   "entries": [
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-5-1",
+      "id": "no-trace-2026-12-27-v2-0-0-0",
+      "projectSlug": "no-trace",
+      "projectName": "No Trace",
+      "projectAccent": "#D97706",
+      "projectIcon": "/icons/folio.png",
+      "version": "v2.0.0",
+      "versionNumeric": [
+        2,
+        0,
+        0
+      ],
+      "isBeta": false,
+      "tier": "major",
+      "title": "Chunky Retro Overhaul, Real Foley, M1–M2 Story & Tactical Loadout",
+      "date": "2026-12-27",
+      "bodyMarkdown": "**No Trace v2.0.0** graduates the entire five-stage beta arc plus the final **loadout, ammo, settings, and combat-feel** bundle into a cohesive, atmospheric stable release. Built on top of the two-compound stealth sandbox (**The Dockyard** and **Smuggler's Haven**), `v2.0.0` transforms the game's visual identity, soundscape, tactical tension, and narrative hook — moving straight from an atmospheric tech slice into a playable two-mission noir campaign ready for `v3.0.0`.\n\nVisuals step into a crisp, high-contrast **Chunky Retro 3D** pass (`RenderPixelatedPass` at `2.6×` with a live `CLEAN INK` `1.0×` toggle persisted in Settings), anchored by nearest-neighbor textures, mid-tone Bayer 4×4 dithering, Prussian-slate shadow floors, real car headlight beams, flickering lamps, spinning rooftop fans, candle flames, muzzle flashes, bouncing brass casings, rain-washed blood splatters, and hinged locker/dumpster doors. Performance holds steady at **60 FPS** via capped shadow casters, half-res bloom, and DPR clamping.\n\nTactically, the sandbox deepens dramatically: players now juggle scarce **Silenced `9MM`** rounds (refilled exclusively at Focus-visible amber-brass `[E]` ammo boxes) against a loud, high-power **`.45` Pistol** (`3` starting rounds, `16m` gunshot alert radius, 1-shot lethal on every guard including `Alert` and future armor, 2× thick yellow ribbon laser, heavy gold tracer, and screen kick), alongside **EMP Loop Darts**, **Smoke Canisters**, **Radio Officers** who dispatch backup on missed check-ins, sabotageable **Breaker Boxes**, humming **Diesel Generators** that mask footsteps, a **Concentration / Focus** meter with zoom-out, and cross-floor AI ramp traversal. Neutralized guards drop `.45` ammo collected only by physically walking over the body, reported cleanly via a centre far-right pickup feed and a **GTA-style bottom-right SVG weapon card**, while every kill now lands with a **Sin City** high-contrast B&W + crimson impact frame (`50ms` silent takedown, `80ms` `9MM`, `100ms` `.45`).\n\n- 🕹️ **Chunky Retro 3D & 60 FPS Overhaul:** `RenderPixelatedPass` (`RETRO` `2.6×` ↔ `CLEAN INK` `1.0×` via `V` or Settings), nearest-neighbor textures, Bayer 4×4 dithering, denser **Smuggler's Haven** (`196` props, `13` guards, `6` cameras, earlier `6.0m` doorway/ray occlusion cutaway), and capped shadow lights.\n- 🧰 **Deeper Stealth Sandbox & Reactivity:** **Radio Officer** missed check-in dispatches, permanent zero-evidence **EMP Loop Dart** (`2/X`), LOS-breaking **Smoke Canister** (`3/Z`), cross-floor AI ramp traversal, sabotageable **Breaker Boxes** (`[E] CUT POWER`), footstep-masking **Generators**, headlight `SpotLight` beams, hinged lockers/dumpster lids, **Concentration / Focus** meter with zoom-out, muzzle flashes, brass casings, sparks, and rain-washed blood splatters.\n- 🔫 **Dual-Caliber Loadout, Looting & Sin City Impact Frames:** Silenced **`9MM`** (`6` Dockyard / `8` Smuggler's Haven, classic amber 1px laser, `[E]` Focus-visible ammo boxes) vs. loud **`.45` Pistol** (`3` starting rounds, `16m` alert radius, 1-shot lethal against all guards, `0.56m` forgiving hit radius, 2× thick yellow ribbon laser & thick gold tracer, heavy recoil), walk-over guard `.45` drops (`0.35s` grace period), `startsUnarmed` / `?unarmed=1` + `[E]` Suppressor hook, GTA-style bottom-right SVG weapon card, centre far-right pickup feed, and tiered **Sin City** B&W + crimson kill impact frames & hit-stop (`50ms` takedown, `80ms` `9MM`, `100ms` `.45`, eye-safe `360ms` cooldown) + `playKillConfirm` sub-thump.\n- 🔊 **Real Foley Audio & Noir BGM:** **47 trimmed, loudness-normalized MP3s (`679.4 KB`)** via `scripts/process_sfx.py` driving hybrid sample-first audio (real gunshots, steel-plate metal steps, low-passed body drag, locker clunks, brass clinks, EMP zap, siren, foghorn, rain, generator hum, heartbeat, dry-fire, ammo pickup), plus lazy-streamed noir stealth BGM, layered horror drone, and extraction jazz.\n- 💬 **M1–M2 Story, Cutscenes & Campaign Dossier:** *Escapists*-style floating world-space dialogue with 7 pitch-shifted Web Audio garble voices, proximity overheard guard chatter, `7` inspectable `[E]` lore clues, M1–M2 intro/outro cutscenes, the full **M2 extraction van betrayal** ending in a red-stamped **`ERASED.`**, and a persistent `localStorage` **Campaign Dossier** mission selector.\n- ⚙️ **Pause Menu & Persistent Settings:** Mid-run `Esc` pause menu (`RESUME` / `SETTINGS` / `RESTART MISSION` / `CAMPAIGN DOSSIER`) and live-previewing **Settings** modal reachable from both Dossier and Pause (`RETRO` / `CLEAN INK`, independent Music & SFX sliders, and 3-state HUD visibility modes `DYNAMIC` / `ALWAYS ON` / `ALWAYS OFF` for Vitals, Weapon, and Objective).\n- ✅ **Verification:** **`173/173` passing Vitest tests across 37 suites** (adding `settings`, `loadout`, and `impactFeel` coverage alongside existing suites) and a clean `tsc --noEmit && vite build` (`695ms`).",
+      "wordCount": 676,
+      "searchText": "no trace v2.0.0 chunky retro overhaul, real foley, m1–m2 story & tactical loadout no trace v2.0.0 graduates the entire five-stage beta arc plus the final loadout, ammo, settings, and combat-feel bundle into a cohesive, atmospheric stable release. built on top of the two-compound stealth sandbox ( the dockyard and smuggler's haven ), v2.0.0 transforms the game's visual identity, soundscape, tactical tension, and narrative hook — moving straight from an atmospheric tech slice into a playable two-mission noir campaign ready for v3.0.0. visuals step into a crisp, high-contrast chunky retro 3d pass (renderpixelatedpass at 2.6× with a live clean ink 1.0× toggle persisted in settings), anchored by nearest-neighbor textures, mid-tone bayer 4×4 dithering, prussian-slate shadow floors, real car headlight beams, flickering lamps, spinning rooftop fans, candle flames, muzzle flashes, bouncing brass casings, rain-washed blood splatters, and hinged locker/dumpster doors. performance holds steady at 60 fps via capped shadow casters, half-res bloom, and dpr clamping. tactically, the sandbox deepens dramatically: players now juggle scarce silenced 9mm rounds (refilled exclusively at focus-visible amber-brass [e] ammo boxes) against a loud, high-power .45 pistol (3 starting rounds, 16m gunshot alert radius, 1-shot lethal on every guard including alert and future armor, 2× thick yellow ribbon laser, heavy gold tracer, and screen kick), alongside emp loop darts , smoke canisters , radio officers who dispatch backup on missed check-ins, sabotageable breaker boxes , humming diesel generators that mask footsteps, a concentration / focus meter with zoom-out, and cross-floor ai ramp traversal. neutralized guards drop .45 ammo collected only by physically walking over the body, reported cleanly via a centre far-right pickup feed and a gta-style bottom-right svg weapon card , while every kill now lands with a sin city high-contrast b&w + crimson impact frame (50ms silent takedown, 80ms 9mm, 100ms .45). - 🕹️ chunky retro 3d & 60 fps overhaul: renderpixelatedpass (retro 2.6× ↔ clean ink 1.0× via v or settings), nearest-neighbor textures, bayer 4×4 dithering, denser smuggler's haven (196 props, 13 guards, 6 cameras, earlier 6.0m doorway/ray occlusion cutaway), and capped shadow lights. - 🧰 deeper stealth sandbox & reactivity: radio officer missed check-in dispatches, permanent zero-evidence emp loop dart (2/x), los-breaking smoke canister (3/z), cross-floor ai ramp traversal, sabotageable breaker boxes ([e] cut power), footstep-masking generators , headlight spotlight beams, hinged lockers/dumpster lids, concentration / focus meter with zoom-out, muzzle flashes, brass casings, sparks, and rain-washed blood splatters. - 🔫 dual-caliber loadout, looting & sin city impact frames: silenced 9mm (6 dockyard / 8 smuggler's haven, classic amber 1px laser, [e] focus-visible ammo boxes) vs. loud .45 pistol (3 starting rounds, 16m alert radius, 1-shot lethal against all guards, 0.56m forgiving hit radius, 2× thick yellow ribbon laser & thick gold tracer, heavy recoil), walk-over guard .45 drops (0.35s grace period), startsunarmed / ?unarmed=1 + [e] suppressor hook, gta-style bottom-right svg weapon card, centre far-right pickup feed, and tiered sin city b&w + crimson kill impact frames & hit-stop (50ms takedown, 80ms 9mm, 100ms .45, eye-safe 360ms cooldown) + playkillconfirm sub-thump. - 🔊 real foley audio & noir bgm: 47 trimmed, loudness-normalized mp3s (679.4 kb) via scripts/process sfx.py driving hybrid sample-first audio (real gunshots, steel-plate metal steps, low-passed body drag, locker clunks, brass clinks, emp zap, siren, foghorn, rain, generator hum, heartbeat, dry-fire, ammo pickup), plus lazy-streamed noir stealth bgm, layered horror drone, and extraction jazz. - 💬 m1–m2 story, cutscenes & campaign dossier: escapists -style floating world-space dialogue with 7 pitch-shifted web audio garble voices, proximity overheard guard chatter, 7 inspectable [e] lore clues, m1–m2 intro/outro cutscenes, the full m2 extraction van betrayal ending in a red-stamped erased. , and a persistent localstorage campaign dossier mission selector. - ⚙️ pause menu & persistent settings: mid-run esc pause menu (resume / settings / restart mission / campaign dossier) and live-previewing settings modal reachable from both dossier and pause (retro / clean ink, independent music & sfx sliders, and 3-state hud visibility modes dynamic / always on / always off for vitals, weapon, and objective). - ✅ verification: 173/173 passing vitest tests across 37 suites (adding settings, loadout, and impactfeel coverage alongside existing suites) and a clean tsc --noemit && vite build (695ms).",
+      "commitsOnDate": 26,
+      "commits": [
+        {
+          "hash": "0b50849",
+          "timestamp": "2026-12-27T00:23:50+00:00",
+          "timeLabel": "00:23",
+          "subject": "feat(beta-3): full stealth loop, silenced pistol, cameras, body hiding, keyholder flyover & 2F fixes"
+        },
+        {
+          "hash": "2537e8f",
+          "timestamp": "2026-12-27T03:15:02+00:00",
+          "timeLabel": "03:15",
+          "subject": "docs(beta-3): add BETA 3 changelog entry and log guard fall animation for BETA 4"
+        },
+        {
+          "hash": "639d66e",
+          "timestamp": "2026-12-27T03:58:37+00:00",
+          "timeLabel": "03:58",
+          "subject": "feat(beta5): generalize compound schema, prop blocksSight, and bridge/blackout cutaway helpers"
+        },
+        {
+          "hash": "9f593c1",
+          "timestamp": "2026-12-27T03:59:22+00:00",
+          "timeLabel": "03:59",
+          "subject": "feat(beta5): add procedural texture and named material registry"
+        },
+        {
+          "hash": "f1c824c",
+          "timestamp": "2026-12-27T04:00:15+00:00",
+          "timeLabel": "04:00",
+          "subject": "feat(beta5): add upgraded dockyard and Tier 1 kit-of-parts prop builders"
+        },
+        {
+          "hash": "781ec37",
+          "timestamp": "2026-12-27T04:01:07+00:00",
+          "timeLabel": "04:01",
+          "subject": "feat(beta5): generalize compound renderer, roof profiles, blackout mask, and migrate dockyard JSON"
+        },
+        {
+          "hash": "7c5d265",
+          "timestamp": "2026-12-27T04:01:32+00:00",
+          "timeLabel": "04:01",
+          "subject": "feat(beta5): add slanted rain, puddle ripples, dust motes, and character rim readability"
+        },
+        {
+          "hash": "bf5d625",
+          "timestamp": "2026-12-27T04:07:39+00:00",
+          "timeLabel": "04:07",
+          "subject": "feat(beta5): add noir post-processing, polish lighting/wet asphalt/halos, and mark beta 5 complete"
+        },
+        {
+          "hash": "634124b",
+          "timestamp": "2026-12-27T04:27:39+00:00",
+          "timeLabel": "04:27",
+          "subject": "feat(beta5.1): fix lamp origins, dim global fill, enrich grit/grading, soft bloom diffusion, and god mode toggle"
+        },
+        {
+          "hash": "a4bf9c8",
+          "timestamp": "2026-12-27T04:38:48+00:00",
+          "timeLabel": "04:38",
+          "subject": "feat(beta5.2): seamless floor textures, softer cones, more lamps, flashlight, xray ring, and minimalist hud"
+        },
+        {
+          "hash": "dffae66",
+          "timestamp": "2026-12-27T04:41:28+00:00",
+          "timeLabel": "04:41",
+          "subject": "feat(beta4+5): commit minimalist HUD overhaul and Beta 4 audio/ratings/body-fall systems"
+        },
+        {
+          "hash": "4b9e3e3",
+          "timestamp": "2026-12-27T04:41:28+00:00",
+          "timeLabel": "04:41",
+          "subject": "docs(beta5): add Beta 5 visual overhaul write-up and commit Beta 6 specs"
+        },
+        {
+          "hash": "79ef4b7",
+          "timestamp": "2026-12-27T04:47:22+00:00",
+          "timeLabel": "04:47",
+          "subject": "Backfill BETA 4-5 changelog entries and add Folio sync rule [docs/changelog]"
+        },
+        {
+          "hash": "1b59401",
+          "timestamp": "2026-12-27T04:48:40+00:00",
+          "timeLabel": "04:48",
+          "subject": "feat(beta6): add schema hooks, non-solid skyline crowns, and large-map shadow/camera scaling"
+        },
+        {
+          "hash": "e33369e",
+          "timestamp": "2026-12-27T04:49:10+00:00",
+          "timeLabel": "04:49",
+          "subject": "feat(beta6): implement darkInterior mutual candle visibility and dampened Tactical Focus"
+        },
+        {
+          "hash": "6659d11",
+          "timestamp": "2026-12-27T04:49:54+00:00",
+          "timeLabel": "04:49",
+          "subject": "feat(beta6): add terminal/pickup door unlocks, keyholder pool, and randomized patrol variants"
+        },
+        {
+          "hash": "d814016",
+          "timestamp": "2026-12-27T04:51:45+00:00",
+          "timeLabel": "04:51",
+          "subject": "feat(beta6): author Smuggler's Haven 7-building compound and reachability tests"
+        },
+        {
+          "hash": "156d7c6",
+          "timestamp": "2026-12-27T04:52:15+00:00",
+          "timeLabel": "04:52",
+          "subject": "feat(beta6): add compound registry and minimalist Dockyard / Smuggler's Haven switcher"
+        },
+        {
+          "hash": "2204170",
+          "timestamp": "2026-12-27T04:55:56+00:00",
+          "timeLabel": "04:55",
+          "subject": "feat(beta6): polish bridge/alley readability, dynamic page title, and update Beta 6 docs"
+        },
+        {
+          "hash": "8f0b1c0",
+          "timestamp": "2026-12-27T05:06:44+00:00",
+          "timeLabel": "05:06",
+          "subject": "fix(beta6): calibrate Smuggler's Haven lights/tints, align chapel blackout mask, and cap shadow spotlights"
+        },
+        {
+          "hash": "4529441",
+          "timestamp": "2026-12-27T05:08:30+00:00",
+          "timeLabel": "05:08",
+          "subject": "Graduate No Trace to v1.0.0 Stable with Smuggler's Haven & Full Stealth Loop — v1.0.0 [release/v1]"
+        },
+        {
+          "hash": "06bc705",
+          "timestamp": "2026-12-27T14:12:43+00:00",
+          "timeLabel": "14:12",
+          "subject": "feat(beta7): chunky retro 3D overhaul, 60fps perf, cutaway fix, and Smuggler's Haven polish [v1.1.0-beta.7]"
+        },
+        {
+          "hash": "1090f22",
+          "timestamp": "2026-12-27T14:14:22+00:00",
+          "timeLabel": "14:14",
+          "subject": "docs(changelog): retag v2.0.0 BETA 1"
+        },
+        {
+          "hash": "b0d9bf2",
+          "timestamp": "2026-12-27T16:57:01+00:00",
+          "timeLabel": "16:57",
+          "subject": "feat: v2.0.0 BETA 2 — Radio Officers, permanent EMP dart, Smoke Canister & cross-floor AI"
+        },
+        {
+          "hash": "05ee77b",
+          "timestamp": "2026-12-27T18:18:15+00:00",
+          "timeLabel": "18:18",
+          "subject": "feat: v2.0.0 BETA 3 & BETA 4 — alive world pass, real foley audio & noir BGM"
+        },
+        {
+          "hash": "8ed8993",
+          "timestamp": "2026-12-27T18:54:11+00:00",
+          "timeLabel": "18:54",
+          "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
+        }
+      ],
+      "orderIndex": 0
+    },
+    {
+      "id": "no-trace-2026-12-27-v2-0-0-beta-5-2",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -617,10 +797,10 @@
           "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 2
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-4-2",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-4-3",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -797,10 +977,10 @@
           "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-3-3",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-3-4",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -977,10 +1157,10 @@
           "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-2-4",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-2-5",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1157,10 +1337,10 @@
           "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-1-5",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-1-6",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1337,10 +1517,10 @@
           "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 6
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-0",
+      "id": "no-trace-2026-12-27-v1-0-0-1",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1517,10 +1697,10 @@
           "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
         }
       ],
-      "orderIndex": 0
+      "orderIndex": 1
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-5-6",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-5-7",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1697,10 +1877,10 @@
           "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
         }
       ],
-      "orderIndex": 6
+      "orderIndex": 7
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-4-7",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-4-8",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1877,10 +2057,10 @@
           "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
         }
       ],
-      "orderIndex": 7
+      "orderIndex": 8
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-3-8",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-3-9",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2057,10 +2237,10 @@
           "subject": "feat: v2.0.0 BETA 5 — dialogue, lore, M1–M2 cutscenes & campaign dossier"
         }
       ],
-      "orderIndex": 8
+      "orderIndex": 9
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-2-9",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-2-10",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2135,10 +2315,10 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 9
+      "orderIndex": 10
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-1-10",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-1-11",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2213,7 +2393,7 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 10
+      "orderIndex": 11
     },
     {
       "id": "folio-2026-12-17-v1-1-0-0",
