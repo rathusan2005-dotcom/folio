@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T17:12:57.824Z",
+  "generatedAt": "2026-12-27T18:18:20.992Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
@@ -7,13 +7,13 @@
   "pinnedEntries": [],
   "totals": {
     "projectCount": 9,
-    "releaseCount": 182,
-    "milestoneCount": 114,
+    "releaseCount": 183,
+    "milestoneCount": 115,
     "majorCount": 13,
-    "commitCount": 465,
+    "commitCount": 467,
     "activeDays": 33,
-    "sessionCount": 68,
-    "estimatedHours": 74.1,
+    "sessionCount": 69,
+    "estimatedHours": 74.7,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-27"
   },
@@ -36,8 +36,8 @@
       10,
       9,
       20,
-      13,
-      4,
+      14,
+      5,
       18,
       35,
       29,
@@ -46,11 +46,11 @@
     ],
     "peakHour": 22,
     "peakHourCommits": 66,
-    "nightSharePct": 60,
+    "nightSharePct": 59,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 40258,
-    "averageEntryWords": 221
+    "totalDiaryWords": 40562,
+    "averageEntryWords": 222
   },
   "projects": [
     {
@@ -60,15 +60,15 @@
       "tagline": "2.5D tactical stealth game in noir guarded compounds built with Three.js.",
       "accent": "#D97706",
       "icon": "/icons/folio.png",
-      "latestVersion": "v2.0.0 BETA 3",
+      "latestVersion": "v2.0.0 BETA 4",
       "latestDate": "2026-12-27",
       "firstDate": "2026-12-26",
-      "releaseCount": 9,
-      "milestoneCount": 9,
-      "commitCount": 33,
+      "releaseCount": 10,
+      "milestoneCount": 10,
+      "commitCount": 34,
       "activeDays": 2,
-      "sessionCount": 6,
-      "estimatedHours": 3.9,
+      "sessionCount": 7,
+      "estimatedHours": 4.2,
       "hasGit": true,
       "changelogPath": "no-trace/.agents/CHANGELOG.md"
     },
@@ -84,10 +84,10 @@
       "firstDate": "2026-12-12",
       "releaseCount": 7,
       "milestoneCount": 5,
-      "commitCount": 30,
+      "commitCount": 31,
       "activeDays": 6,
       "sessionCount": 8,
-      "estimatedHours": 6.8,
+      "estimatedHours": 7.1,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -358,18 +358,18 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 109,
-      "totalReleases": 37,
-      "totalEstimatedHours": 17.6,
+      "totalCommits": 111,
+      "totalReleases": 38,
+      "totalEstimatedHours": 18.2,
       "activeDays": 9,
       "projects": [
         {
           "projectSlug": "no-trace",
           "projectName": "No Trace",
           "accent": "#D97706",
-          "commits": 33,
-          "releases": 9,
-          "estimatedHours": 3.9
+          "commits": 34,
+          "releases": 10,
+          "estimatedHours": 4.2
         },
         {
           "projectSlug": "mac-health",
@@ -383,9 +383,9 @@
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 30,
+          "commits": 31,
           "releases": 7,
-          "estimatedHours": 6.8
+          "estimatedHours": 7.1
         },
         {
           "projectSlug": "cadence",
@@ -440,7 +440,181 @@
   ],
   "entries": [
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-3-1",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-4-1",
+      "projectSlug": "no-trace",
+      "projectName": "No Trace",
+      "projectAccent": "#D97706",
+      "projectIcon": "/icons/folio.png",
+      "version": "v2.0.0 BETA 4",
+      "versionNumeric": [
+        2,
+        0,
+        0
+      ],
+      "isBeta": true,
+      "tier": "minor",
+      "title": "Real Foley Audio & Noir BGM Overhaul",
+      "date": "2026-12-27",
+      "bodyMarkdown": "Replaces synthetic procedural foley with a compact, real CC0 sample-first audio bank and lazy-streamed noir music, dramatically elevating atmosphere and tactile feedback across **Smuggler's Haven** and **The Dockyard** while prepping dedicated assets for the upcoming story campaign.\n\n- 🎧 **Automated SFX Pipeline (`scripts/process_sfx.py`, `public/audio/*.mp3`, `assets/audio-raw/README.md`):** Added a reusable `ffmpeg`-powered processing script that auto-slices multi-step recordings into crisp single hits, trims silence, applies fades, loudness-normalizes (`-14` to `-20 LUFS`, `-1.5 dB` ceiling), and encodes **47 web-ready MP3s (`679.4 KB` total)** for universal browser playback (Chrome/Safari/iOS).\n- 🔫 **Hybrid Sample-First Audio Engine (`src/game/audio.ts`):** Added async `AudioBuffer` preloading with non-repeating variation selection, subtle pitch/gain jitter, indoor muffling, Focus slow-mo low-pass filtering, and silent fallback for headless Vitest tests. Upgraded `guard_shot` (`9mm`/`p38`/layered), custom `silenced_pistol` thwips (derived from real 9mm transients + slide click), `dry_fire`, `bullet_impact`, `bullet_impact_metal`, `bullet_flyby`, `brass_clink`, `footstep_asphalt`, `footstep_concrete`, **grounded steel-plate `footstep_metal`** (replacing the clangy metal grate recording), `body_fall`, `takedown`, **softened low-passed `body_drag`**, `hide_locker`, `cloth_rustle`, `emp_zap`, `radio_click`, `radio_static`, `heartbeat`, `foghorn`, looping **`rain_loop`**, looping **`generator_hum`**, and looping **`alarm_siren`**.\n- 🎶 **Noir BGM & Layered Horror Ambience (`public/audio/bgm/*.mp3`, `src/game/audio.ts`):** Encoded and wired lazy-streamed `HTMLAudioElement` music tracks (zero startup block, respects `M` mute and run resets): `mission_stealth.mp3` (`0.22` outdoors / `0.17` indoors / `0.11` alarm), subtle `horror_ambience.mp3` layered underneath (`0.065` outdoors / `0.11` indoors), and `mission_complete.mp3` noir jazz fading in on extraction (`0.34`).\n- 🎬 **Prepped Story & Mission 3 Audio:** Pre-generated and preloaded `bag_crinkle.mp3`, `crt_static.mp3`, `paper_rustle_1..2.mp3`, and `footstep_snow_1..3.mp3` so **v2.0.0 BETA 5** (M1–M2 story/betrayal beat) and **Mission 3 (*Saltgate Annex*)** drop right in.\n- ✅ **Verification:** **`144/144` passing Vitest tests across 29 suites**, clean `tsc --noEmit && vite build`.",
+      "wordCount": 304,
+      "searchText": "no trace v2.0.0 beta 4 real foley audio & noir bgm overhaul replaces synthetic procedural foley with a compact, real cc0 sample-first audio bank and lazy-streamed noir music, dramatically elevating atmosphere and tactile feedback across smuggler's haven and the dockyard while prepping dedicated assets for the upcoming story campaign. - 🎧 automated sfx pipeline (scripts/process sfx.py, public/audio/ .mp3, assets/audio-raw/readme.md): added a reusable ffmpeg-powered processing script that auto-slices multi-step recordings into crisp single hits, trims silence, applies fades, loudness-normalizes (-14 to -20 lufs, -1.5 db ceiling), and encodes 47 web-ready mp3s (679.4 kb total) for universal browser playback (chrome/safari/ios). - 🔫 hybrid sample-first audio engine (src/game/audio.ts): added async audiobuffer preloading with non-repeating variation selection, subtle pitch/gain jitter, indoor muffling, focus slow-mo low-pass filtering, and silent fallback for headless vitest tests. upgraded guard shot (9mm/p38/layered), custom silenced pistol thwips (derived from real 9mm transients + slide click), dry fire, bullet impact, bullet impact metal, bullet flyby, brass clink, footstep asphalt, footstep concrete, grounded steel-plate footstep metal (replacing the clangy metal grate recording), body fall, takedown, softened low-passed body drag , hide locker, cloth rustle, emp zap, radio click, radio static, heartbeat, foghorn, looping rain loop , looping generator hum , and looping alarm siren . - 🎶 noir bgm & layered horror ambience (public/audio/bgm/ .mp3, src/game/audio.ts): encoded and wired lazy-streamed htmlaudioelement music tracks (zero startup block, respects m mute and run resets): mission stealth.mp3 (0.22 outdoors / 0.17 indoors / 0.11 alarm), subtle horror ambience.mp3 layered underneath (0.065 outdoors / 0.11 indoors), and mission complete.mp3 noir jazz fading in on extraction (0.34). - 🎬 prepped story & mission 3 audio: pre-generated and preloaded bag crinkle.mp3, crt static.mp3, paper rustle 1..2.mp3, and footstep snow 1..3.mp3 so v2.0.0 beta 5 (m1–m2 story/betrayal beat) and mission 3 ( saltgate annex ) drop right in. - ✅ verification: 144/144 passing vitest tests across 29 suites , clean tsc --noemit && vite build.",
+      "commitsOnDate": 25,
+      "commits": [
+        {
+          "hash": "0b50849",
+          "timestamp": "2026-12-27T00:23:50+00:00",
+          "timeLabel": "00:23",
+          "subject": "feat(beta-3): full stealth loop, silenced pistol, cameras, body hiding, keyholder flyover & 2F fixes"
+        },
+        {
+          "hash": "2537e8f",
+          "timestamp": "2026-12-27T03:15:02+00:00",
+          "timeLabel": "03:15",
+          "subject": "docs(beta-3): add BETA 3 changelog entry and log guard fall animation for BETA 4"
+        },
+        {
+          "hash": "639d66e",
+          "timestamp": "2026-12-27T03:58:37+00:00",
+          "timeLabel": "03:58",
+          "subject": "feat(beta5): generalize compound schema, prop blocksSight, and bridge/blackout cutaway helpers"
+        },
+        {
+          "hash": "9f593c1",
+          "timestamp": "2026-12-27T03:59:22+00:00",
+          "timeLabel": "03:59",
+          "subject": "feat(beta5): add procedural texture and named material registry"
+        },
+        {
+          "hash": "f1c824c",
+          "timestamp": "2026-12-27T04:00:15+00:00",
+          "timeLabel": "04:00",
+          "subject": "feat(beta5): add upgraded dockyard and Tier 1 kit-of-parts prop builders"
+        },
+        {
+          "hash": "781ec37",
+          "timestamp": "2026-12-27T04:01:07+00:00",
+          "timeLabel": "04:01",
+          "subject": "feat(beta5): generalize compound renderer, roof profiles, blackout mask, and migrate dockyard JSON"
+        },
+        {
+          "hash": "7c5d265",
+          "timestamp": "2026-12-27T04:01:32+00:00",
+          "timeLabel": "04:01",
+          "subject": "feat(beta5): add slanted rain, puddle ripples, dust motes, and character rim readability"
+        },
+        {
+          "hash": "bf5d625",
+          "timestamp": "2026-12-27T04:07:39+00:00",
+          "timeLabel": "04:07",
+          "subject": "feat(beta5): add noir post-processing, polish lighting/wet asphalt/halos, and mark beta 5 complete"
+        },
+        {
+          "hash": "634124b",
+          "timestamp": "2026-12-27T04:27:39+00:00",
+          "timeLabel": "04:27",
+          "subject": "feat(beta5.1): fix lamp origins, dim global fill, enrich grit/grading, soft bloom diffusion, and god mode toggle"
+        },
+        {
+          "hash": "a4bf9c8",
+          "timestamp": "2026-12-27T04:38:48+00:00",
+          "timeLabel": "04:38",
+          "subject": "feat(beta5.2): seamless floor textures, softer cones, more lamps, flashlight, xray ring, and minimalist hud"
+        },
+        {
+          "hash": "dffae66",
+          "timestamp": "2026-12-27T04:41:28+00:00",
+          "timeLabel": "04:41",
+          "subject": "feat(beta4+5): commit minimalist HUD overhaul and Beta 4 audio/ratings/body-fall systems"
+        },
+        {
+          "hash": "4b9e3e3",
+          "timestamp": "2026-12-27T04:41:28+00:00",
+          "timeLabel": "04:41",
+          "subject": "docs(beta5): add Beta 5 visual overhaul write-up and commit Beta 6 specs"
+        },
+        {
+          "hash": "79ef4b7",
+          "timestamp": "2026-12-27T04:47:22+00:00",
+          "timeLabel": "04:47",
+          "subject": "Backfill BETA 4-5 changelog entries and add Folio sync rule [docs/changelog]"
+        },
+        {
+          "hash": "1b59401",
+          "timestamp": "2026-12-27T04:48:40+00:00",
+          "timeLabel": "04:48",
+          "subject": "feat(beta6): add schema hooks, non-solid skyline crowns, and large-map shadow/camera scaling"
+        },
+        {
+          "hash": "e33369e",
+          "timestamp": "2026-12-27T04:49:10+00:00",
+          "timeLabel": "04:49",
+          "subject": "feat(beta6): implement darkInterior mutual candle visibility and dampened Tactical Focus"
+        },
+        {
+          "hash": "6659d11",
+          "timestamp": "2026-12-27T04:49:54+00:00",
+          "timeLabel": "04:49",
+          "subject": "feat(beta6): add terminal/pickup door unlocks, keyholder pool, and randomized patrol variants"
+        },
+        {
+          "hash": "d814016",
+          "timestamp": "2026-12-27T04:51:45+00:00",
+          "timeLabel": "04:51",
+          "subject": "feat(beta6): author Smuggler's Haven 7-building compound and reachability tests"
+        },
+        {
+          "hash": "156d7c6",
+          "timestamp": "2026-12-27T04:52:15+00:00",
+          "timeLabel": "04:52",
+          "subject": "feat(beta6): add compound registry and minimalist Dockyard / Smuggler's Haven switcher"
+        },
+        {
+          "hash": "2204170",
+          "timestamp": "2026-12-27T04:55:56+00:00",
+          "timeLabel": "04:55",
+          "subject": "feat(beta6): polish bridge/alley readability, dynamic page title, and update Beta 6 docs"
+        },
+        {
+          "hash": "8f0b1c0",
+          "timestamp": "2026-12-27T05:06:44+00:00",
+          "timeLabel": "05:06",
+          "subject": "fix(beta6): calibrate Smuggler's Haven lights/tints, align chapel blackout mask, and cap shadow spotlights"
+        },
+        {
+          "hash": "4529441",
+          "timestamp": "2026-12-27T05:08:30+00:00",
+          "timeLabel": "05:08",
+          "subject": "Graduate No Trace to v1.0.0 Stable with Smuggler's Haven & Full Stealth Loop — v1.0.0 [release/v1]"
+        },
+        {
+          "hash": "06bc705",
+          "timestamp": "2026-12-27T14:12:43+00:00",
+          "timeLabel": "14:12",
+          "subject": "feat(beta7): chunky retro 3D overhaul, 60fps perf, cutaway fix, and Smuggler's Haven polish [v1.1.0-beta.7]"
+        },
+        {
+          "hash": "1090f22",
+          "timestamp": "2026-12-27T14:14:22+00:00",
+          "timeLabel": "14:14",
+          "subject": "docs(changelog): retag v2.0.0 BETA 1"
+        },
+        {
+          "hash": "b0d9bf2",
+          "timestamp": "2026-12-27T16:57:01+00:00",
+          "timeLabel": "16:57",
+          "subject": "feat: v2.0.0 BETA 2 — Radio Officers, permanent EMP dart, Smoke Canister & cross-floor AI"
+        },
+        {
+          "hash": "05ee77b",
+          "timestamp": "2026-12-27T18:18:15+00:00",
+          "timeLabel": "18:18",
+          "subject": "feat: v2.0.0 BETA 3 & BETA 4 — alive world pass, real foley audio & noir BGM"
+        }
+      ],
+      "orderIndex": 1
+    },
+    {
+      "id": "no-trace-2026-12-27-v2-0-0-beta-3-2",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -458,7 +632,7 @@
       "bodyMarkdown": "Brings **Smuggler's Haven** and **The Dockyard** to life with reactive environmental props, tactile combat feedback, real vehicle lighting, and a deeper **Tactical Focus** loop featuring a Concentration meter, ambient camera sway, and Focus zoom-out.\n\n- 🚗 **Real Car Headlights & World Motion (`src/scene/propBuilders.ts`, `src/scene/buildCompound.ts`, `src/scene/cameraMesh.ts`):** Added real non-shadow-casting `SpotLight`s and dual volumetric 3D headlight cones onto parked cars (preserving the 60 FPS shadow budget), spinning rooftop HVAC fans, dancing candle flames, eye-safe low-frequency ballast flicker on selected fluorescent/sodium lights, and crooked dangling broken cameras with erratic sparks and rising smoke puffs.\n- ⚡ **Generators & Breaker Box Sabotage (`src/game/breakers.ts`, `src/game/guards.ts`, `src/game/objectives.ts`, `src/compounds/*.json`):** Added `generator` and `breaker` prop kinds (31 total). Placed 2 generators & 2 breakers on **The Dockyard** and 3 generators & 3 breakers on **Smuggler's Haven**. Humming/vibrating diesel generators emit rising exhaust puffs and mask standing walking footsteps (while halving sprint hearing radius) within `5.5m`. Wall-mounted breaker boxes (`[E] CUT POWER`) flip their lever, spark, cut linked lights, trim guard sight range by `22%` inside darkened pools, and dispatch the nearest eligible guard to investigate.\n- 💥 **Combat Juice & Visual-Only Blood (`src/scene/combatVfx.ts`, `src/scene/playerMesh.ts`, `src/scene/guardMesh.ts`):** Added pooled muzzle flashes with a single transient `PointLight`, crisp recoil kickback on player and guards, spinning/bouncing brass casings with delayed surface-matched shell clinks, wall/camera impact sparks, and directional dark-crimson blood droplets/floor pools on pistol hits and kills (**visual-only** — rain washes them away; never counts as `Evidence`). Silent `E` takedowns stay completely bloodless.\n- 🎯 **Focus Zoom-Out, Ambient Sway & Concentration Meter (`src/game/focus.ts`, `src/scene/cameraRig.ts`, `src/ui/hud.ts`, `src/style.css`):** Holding `Space` now smoothly zooms the orthographic camera out (`11.2 → 13.4`) so you can read further ahead while steadying subtle ambient breathing sway. Added a limited **Concentration** meter (`5.5s` calm duration, `1.85×` faster drain in active combat, depleted lockout until `22%` recovery) and decaying trauma camera shake on shots, takedowns, breaker cuts, and hits.\n- 🚪 **Reactivity & Character Movement (`src/scene/buildCompound.ts`, `src/scene/playerMesh.ts`, `src/scene/guardMesh.ts`, `src/game/audio.ts`):** Locker, wardrobe, and confessional doors swing open (and dumpster lids flip up) when hiding bodies. Players now have a distinct braced crouch-drag posture with off-hand arm and walk stride bob; guards have subtle walk bob and idle breathing. Added proximity diesel generator hum, breaker power-cut synth, focus-depleted thump, and brass shell clink cues.\n- ✅ **Verification:** Added `tests/focus.test.ts`, `tests/breakers.test.ts`, and `tests/combatVfx.test.ts` and expanded `propBuilders`, `buildCompound`, `cameraRig`, `guards`, and `objectives` suites to **`144/144` passing Vitest tests across 29 suites**, plus a clean `tsc --noEmit && vite build`.",
       "wordCount": 409,
       "searchText": "no trace v2.0.0 beta 3 alive world feel & reactivity pass brings smuggler's haven and the dockyard to life with reactive environmental props, tactile combat feedback, real vehicle lighting, and a deeper tactical focus loop featuring a concentration meter, ambient camera sway, and focus zoom-out. - 🚗 real car headlights & world motion (src/scene/propbuilders.ts, src/scene/buildcompound.ts, src/scene/cameramesh.ts): added real non-shadow-casting spotlights and dual volumetric 3d headlight cones onto parked cars (preserving the 60 fps shadow budget), spinning rooftop hvac fans, dancing candle flames, eye-safe low-frequency ballast flicker on selected fluorescent/sodium lights, and crooked dangling broken cameras with erratic sparks and rising smoke puffs. - ⚡ generators & breaker box sabotage (src/game/breakers.ts, src/game/guards.ts, src/game/objectives.ts, src/compounds/ .json): added generator and breaker prop kinds (31 total). placed 2 generators & 2 breakers on the dockyard and 3 generators & 3 breakers on smuggler's haven . humming/vibrating diesel generators emit rising exhaust puffs and mask standing walking footsteps (while halving sprint hearing radius) within 5.5m. wall-mounted breaker boxes ([e] cut power) flip their lever, spark, cut linked lights, trim guard sight range by 22% inside darkened pools, and dispatch the nearest eligible guard to investigate. - 💥 combat juice & visual-only blood (src/scene/combatvfx.ts, src/scene/playermesh.ts, src/scene/guardmesh.ts): added pooled muzzle flashes with a single transient pointlight, crisp recoil kickback on player and guards, spinning/bouncing brass casings with delayed surface-matched shell clinks, wall/camera impact sparks, and directional dark-crimson blood droplets/floor pools on pistol hits and kills ( visual-only — rain washes them away; never counts as evidence). silent e takedowns stay completely bloodless. - 🎯 focus zoom-out, ambient sway & concentration meter (src/game/focus.ts, src/scene/camerarig.ts, src/ui/hud.ts, src/style.css): holding space now smoothly zooms the orthographic camera out (11.2 → 13.4) so you can read further ahead while steadying subtle ambient breathing sway. added a limited concentration meter (5.5s calm duration, 1.85× faster drain in active combat, depleted lockout until 22% recovery) and decaying trauma camera shake on shots, takedowns, breaker cuts, and hits. - 🚪 reactivity & character movement (src/scene/buildcompound.ts, src/scene/playermesh.ts, src/scene/guardmesh.ts, src/game/audio.ts): locker, wardrobe, and confessional doors swing open (and dumpster lids flip up) when hiding bodies. players now have a distinct braced crouch-drag posture with off-hand arm and walk stride bob; guards have subtle walk bob and idle breathing. added proximity diesel generator hum, breaker power-cut synth, focus-depleted thump, and brass shell clink cues. - ✅ verification: added tests/focus.test.ts, tests/breakers.test.ts, and tests/combatvfx.test.ts and expanded propbuilders, buildcompound, camerarig, guards, and objectives suites to 144/144 passing vitest tests across 29 suites , plus a clean tsc --noemit && vite build.",
-      "commitsOnDate": 24,
+      "commitsOnDate": 25,
       "commits": [
         {
           "hash": "0b50849",
@@ -603,12 +777,18 @@
           "timestamp": "2026-12-27T16:57:01+00:00",
           "timeLabel": "16:57",
           "subject": "feat: v2.0.0 BETA 2 — Radio Officers, permanent EMP dart, Smoke Canister & cross-floor AI"
+        },
+        {
+          "hash": "05ee77b",
+          "timestamp": "2026-12-27T18:18:15+00:00",
+          "timeLabel": "18:18",
+          "subject": "feat: v2.0.0 BETA 3 & BETA 4 — alive world pass, real foley audio & noir BGM"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 2
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-2-2",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-2-3",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -626,7 +806,7 @@
       "bodyMarkdown": "Expands the tactical stealth sandbox across both **Smuggler's Haven** and **The Dockyard** with a new enemy archetype, two new non-lethal stealth gadgets, and true multi-floor AI navigation between yards, warehouses, and elevated bridges.\n\n- 📻 **Radio Officer Enemy Archetype (`src/types/compound.ts`, `src/game/guards.ts`, `src/scene/guardMesh.ts`, `src/compounds/*.json`):** Added the `radio` guard role (`guard-wh-ground` and `guard-bridge-lookout` on **Smuggler's Haven**; `guard-bay-patrol` on **The Dockyard**), visibly marked with a radio backpack, whip antenna, emerald LED, badge icon, and expanding radio-wave pulse ring. Living officers perform staggered periodic check-ins; neutralizing one starts a silent countdown — when they miss a check-in, the closest reachable guard (including across floors) dispatches to investigate their last known position without blowing `NO TRACE` if the body is hidden. Entering `Alert` also triggers a one-time backup callout within `16m`.\n- ⚡ **EMP / Loop Dart Gadget (`src/game/cameras.ts`, `src/game/combat.ts`, `src/scene/cameraMesh.ts`, `src/scene/lureMesh.ts`):** Added `createEmpDartController` (`2` to equip, `X` to quick-fire; **`1` unreplenishable charge** on both Smuggler's Haven and The Dockyard) with an electric cyan aim laser, camera lock highlight, and cyan tracer beam. Hitting a camera **permanently loops** it (`'Looped'` state) with **zero broken-camera `Evidence`** and a calm dimmed cyan cone + steady pause badge.\n- 💨 **Smoke Canister Gadget (`src/game/smoke.ts`, `src/game/visibility.ts`, `src/scene/smokeMesh.ts`):** Added `SmokeOccluder` ray-circle line-of-sight blocking to `castSightRay`, `hasLineOfSight`, and `computeVisionConeSamples` so both simulation and rendered guard/camera vision cones clip accurately against active smoke. Press **`3`** or **`Z`** (or click the HUD pill) to select Smoke mode for a continuous parabolic arc & `3.6m` cloud footprint preview, then **`Left-Click`** to deploy a billowing low-poly smoke cloud (`10s` duration, `2` charges) that blinds guards, cameras, Evidence discovery, and Alert gunfire (`Esc`/`RMB` cancels).\n- 🪜 **Cross-Floor AI Ramp Traversal (`src/game/navGrid.ts`, `src/game/guards.ts`):** Built `RampPortal` graph Dijkstra routing (`findCrossFloorPath`) connecting Floor 0 and Floor 1 across every ramp (`wh-interior-ramp` on Dockyard; `tenement-ramp`, `hub-ramp`, `warehouse-ramp` on Smuggler's Haven). Guards smoothly ascend/descend ramps using `sampleElevation` during global alarms, radio dispatches, and cross-floor camera dispatches, then return to their `homeFloor` when resuming patrol.\n- 🔊 **Audio & Tactical Loadout HUD (`src/game/audio.ts`, `src/ui/hud.ts`, `src/style.css`, `src/game/engine.ts`):** Added 7 procedural Web Audio cues (attenuated radio check-in squelch, missed check-in dispatch chime, EMP fire *zzip*, digital loop warble, camera reboot beep, smoke throw, and pressurized gas hiss) plus a compact bottom-right Tactical Loadout strip (`[1] PISTOL`, `[2/X] EMP · N`, `[3/Z] SMOKE · N`, `[Q] LURE`).\n- 🌑 **Deeper Shadows, Exterior Perimeter Contrast & Live Film Grain (`src/scene/buildCompound.ts`, `src/scene/postProcessing.ts`, `src/game/engine.ts`):** Split the ground into a darker exterior surround (`0x465868` outside compound bounds) and slightly deeper playable asphalt (`0xa8bac8`), dropped `uShadowFloor` (`0.0055, 0.0105, 0.0185`), nudged `uContrast` (`1.04 → 1.07`), darkened `scene.background` (`0x04070c`), and replaced static grain with lightweight pixel-snapped live film grain stepped at ~18 FPS (`uTime`).\n- ✅ **Verification:** Added `tests/smoke.test.ts` and expanded `navGrid`, `guards`, `cameras`, `combat`, `compound`, `smugglersHaven`, and `postProcessing` suites to **`134/134` passing Vitest tests across 26 suites**, clean `tsc --noEmit && vite build`, and live browser checks confirming `0` JS/WebGL errors on both maps.",
       "wordCount": 488,
       "searchText": "no trace v2.0.0 beta 2 deeper stealth sandbox: radio officers, emp dart, smoke & cross-floor ai expands the tactical stealth sandbox across both smuggler's haven and the dockyard with a new enemy archetype, two new non-lethal stealth gadgets, and true multi-floor ai navigation between yards, warehouses, and elevated bridges. - 📻 radio officer enemy archetype (src/types/compound.ts, src/game/guards.ts, src/scene/guardmesh.ts, src/compounds/ .json): added the radio guard role (guard-wh-ground and guard-bridge-lookout on smuggler's haven ; guard-bay-patrol on the dockyard ), visibly marked with a radio backpack, whip antenna, emerald led, badge icon, and expanding radio-wave pulse ring. living officers perform staggered periodic check-ins; neutralizing one starts a silent countdown — when they miss a check-in, the closest reachable guard (including across floors) dispatches to investigate their last known position without blowing no trace if the body is hidden. entering alert also triggers a one-time backup callout within 16m. - ⚡ emp / loop dart gadget (src/game/cameras.ts, src/game/combat.ts, src/scene/cameramesh.ts, src/scene/luremesh.ts): added createempdartcontroller (2 to equip, x to quick-fire; 1 unreplenishable charge on both smuggler's haven and the dockyard) with an electric cyan aim laser, camera lock highlight, and cyan tracer beam. hitting a camera permanently loops it ('looped' state) with zero broken-camera evidence and a calm dimmed cyan cone + steady pause badge. - 💨 smoke canister gadget (src/game/smoke.ts, src/game/visibility.ts, src/scene/smokemesh.ts): added smokeoccluder ray-circle line-of-sight blocking to castsightray, haslineofsight, and computevisionconesamples so both simulation and rendered guard/camera vision cones clip accurately against active smoke. press 3 or z (or click the hud pill) to select smoke mode for a continuous parabolic arc & 3.6m cloud footprint preview, then left-click to deploy a billowing low-poly smoke cloud (10s duration, 2 charges) that blinds guards, cameras, evidence discovery, and alert gunfire (esc/rmb cancels). - 🪜 cross-floor ai ramp traversal (src/game/navgrid.ts, src/game/guards.ts): built rampportal graph dijkstra routing (findcrossfloorpath) connecting floor 0 and floor 1 across every ramp (wh-interior-ramp on dockyard; tenement-ramp, hub-ramp, warehouse-ramp on smuggler's haven). guards smoothly ascend/descend ramps using sampleelevation during global alarms, radio dispatches, and cross-floor camera dispatches, then return to their homefloor when resuming patrol. - 🔊 audio & tactical loadout hud (src/game/audio.ts, src/ui/hud.ts, src/style.css, src/game/engine.ts): added 7 procedural web audio cues (attenuated radio check-in squelch, missed check-in dispatch chime, emp fire zzip , digital loop warble, camera reboot beep, smoke throw, and pressurized gas hiss) plus a compact bottom-right tactical loadout strip ([1] pistol, [2/x] emp · n, [3/z] smoke · n, [q] lure). - 🌑 deeper shadows, exterior perimeter contrast & live film grain (src/scene/buildcompound.ts, src/scene/postprocessing.ts, src/game/engine.ts): split the ground into a darker exterior surround (0x465868 outside compound bounds) and slightly deeper playable asphalt (0xa8bac8), dropped ushadowfloor (0.0055, 0.0105, 0.0185), nudged ucontrast (1.04 → 1.07), darkened scene.background (0x04070c), and replaced static grain with lightweight pixel-snapped live film grain stepped at 18 fps (utime). - ✅ verification: added tests/smoke.test.ts and expanded navgrid, guards, cameras, combat, compound, smugglershaven, and postprocessing suites to 134/134 passing vitest tests across 26 suites , clean tsc --noemit && vite build, and live browser checks confirming 0 js/webgl errors on both maps.",
-      "commitsOnDate": 24,
+      "commitsOnDate": 25,
       "commits": [
         {
           "hash": "0b50849",
@@ -771,12 +951,18 @@
           "timestamp": "2026-12-27T16:57:01+00:00",
           "timeLabel": "16:57",
           "subject": "feat: v2.0.0 BETA 2 — Radio Officers, permanent EMP dart, Smoke Canister & cross-floor AI"
+        },
+        {
+          "hash": "05ee77b",
+          "timestamp": "2026-12-27T18:18:15+00:00",
+          "timeLabel": "18:18",
+          "subject": "feat: v2.0.0 BETA 3 & BETA 4 — alive world pass, real foley audio & noir BGM"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-1-3",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-1-4",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -794,7 +980,7 @@
       "bodyMarkdown": "A major visual identity pivot and performance pass across both compounds. Rather than fighting smooth PBR lighting over low-poly geometry (which felt either flat or pitch-black), **No Trace** commits to an intentional **Chunky Retro 3D** aesthetic inspired by *Signalis* and *GTA: Chinatown Wars* — complete with amber-orange × Prussian-teal split toning, screen-space silhouette outlines, lived-in interior storytelling decals, snappier camera-aware cutaways, and higher stealth density across **Smuggler's Haven**.\n\n- 🎨 **Chunky Retro 3D Pipeline & Split Toning (`src/scene/postProcessing.ts`, `src/scene/materials.ts`, `src/ui/hud.ts`, `src/game/engine.ts`):** Replaced `RenderPass` with `RenderPixelatedPass` at **`2.6×`** default (`RETRO`) with nearest-neighbor textures, built-in normal/depth edge outlines (`0.34 / 0.44`), half-res bloom, and a live **`CLEAN INK`** (`1.0×`) toggle (`V` or top-right HUD pill). Added a guaranteed **Prussian-slate shadow floor** (`uShadowFloor`) so unlit areas never crush to pitch black, gated subtle **4×4 Bayer ordered dithering** to mid-tone light transitions (`smoothstep(0.04, 0.18, luma)`), and shifted exterior sodium streetlamps on both compounds to warm **amber-orange** (`#ff7a20`–`#ff8c2c`) for crisp amber–teal contrast.\n- ⚡ **60 FPS Performance Pass (`src/game/engine.ts`, `src/scene/buildCompound.ts`, `src/scene/materials.ts`, `src/scene/propBuilders.ts`):** Capped `devicePixelRatio` at `1.25`, moved `UnrealBloomPass` to half resolution, cached repeated `CanvasTexture` clones inside `MaterialRegistry`, cut `MAX_SHADOW_SODIUM_LIGHTS` from `8 → 2` (dropping SpotLight shadow maps `1024² → 512²` and `moonKey` `2048² → 1536²`), trimmed Smuggler's Haven lights (`29 → 22`), simplified ramps (`14 → 10` non-casting steps), and disabled `castShadow` on small/decorative props.\n- 🛋️ **Dense Interiors & Lived-In Floor Decals (`src/compounds/smugglers-haven.json`, `src/types/compound.ts`, `src/game/collision.ts`, `src/scene/propBuilders.ts`):** Populated all 7 Smuggler's Haven buildings and open alleys with **+94 tactical cover props** plus a 2F Tenement partition wall (`ten-u-part`). Added 3 new non-colliding, non-shadow-casting floor decal kinds (`rug`, `paperScatter`, `oilStain` — **29 total prop kinds**) and placed **18 lived-in decals** across the Bodega, Tenement, Chapel, Security Hub, Workshop, and Main Warehouse (`196` total props).\n- 🕵️ **Smuggler's Haven Stealth Density (`src/compounds/smugglers-haven.json`):** Expanded guards from **`10 → 13`** (`guard-courtyard`, `guard-tenement-2f`, `guard-wh-north`, each with `patrolVariants`) and added **2 more security cameras** (`4 → 6`: `cam-central-alley` and `cam-wh-north`, both linked to `term-hub`).\n- ✂️ **Earlier Camera-Aware Cutaway & Stairwell Fix (`src/game/cutaway.ts`, `src/game/engine.ts`):** Expanded `DOOR_PEEK_RADIUS` (`4.2m → 6.0m`), added 3D ortho camera-ray occlusion fade (`isCameraOccludedByBuilding`), sped up cutaway lerp (`10 → 14`), and fixed the Floor-0 stairwell bug where standing beside a ramp or underneath a 2F slab prematurely revealed the opaque upper floor (now strictly gated to the ramp entry mouth when not under an upper slab, or climbing `playerY >= 0.2m`).\n- 📝 **Docs & Verification:** Added `docs/superpowers/specs/2026-12-27-chunky-retro-overhaul-design.md`, updated `docs/adr/0003-noir-ink-lowpoly-art-direction.md`, and verified **`124/124` passing Vitest tests across 25 suites**, clean `tsc --noEmit && vite build`, and `0` WebGL/JS console errors in live browser checks across both maps.",
       "wordCount": 439,
       "searchText": "no trace v2.0.0 beta 1 chunky retro 3d overhaul, performance & smuggler's haven polish a major visual identity pivot and performance pass across both compounds. rather than fighting smooth pbr lighting over low-poly geometry (which felt either flat or pitch-black), no trace commits to an intentional chunky retro 3d aesthetic inspired by signalis and gta: chinatown wars — complete with amber-orange × prussian-teal split toning, screen-space silhouette outlines, lived-in interior storytelling decals, snappier camera-aware cutaways, and higher stealth density across smuggler's haven . - 🎨 chunky retro 3d pipeline & split toning (src/scene/postprocessing.ts, src/scene/materials.ts, src/ui/hud.ts, src/game/engine.ts): replaced renderpass with renderpixelatedpass at 2.6× default (retro) with nearest-neighbor textures, built-in normal/depth edge outlines (0.34 / 0.44), half-res bloom, and a live clean ink (1.0×) toggle (v or top-right hud pill). added a guaranteed prussian-slate shadow floor (ushadowfloor) so unlit areas never crush to pitch black, gated subtle 4×4 bayer ordered dithering to mid-tone light transitions (smoothstep(0.04, 0.18, luma)), and shifted exterior sodium streetlamps on both compounds to warm amber-orange ( ff7a20– ff8c2c) for crisp amber–teal contrast. - ⚡ 60 fps performance pass (src/game/engine.ts, src/scene/buildcompound.ts, src/scene/materials.ts, src/scene/propbuilders.ts): capped devicepixelratio at 1.25, moved unrealbloompass to half resolution, cached repeated canvastexture clones inside materialregistry, cut max shadow sodium lights from 8 → 2 (dropping spotlight shadow maps 1024² → 512² and moonkey 2048² → 1536²), trimmed smuggler's haven lights (29 → 22), simplified ramps (14 → 10 non-casting steps), and disabled castshadow on small/decorative props. - 🛋️ dense interiors & lived-in floor decals (src/compounds/smugglers-haven.json, src/types/compound.ts, src/game/collision.ts, src/scene/propbuilders.ts): populated all 7 smuggler's haven buildings and open alleys with +94 tactical cover props plus a 2f tenement partition wall (ten-u-part). added 3 new non-colliding, non-shadow-casting floor decal kinds (rug, paperscatter, oilstain — 29 total prop kinds ) and placed 18 lived-in decals across the bodega, tenement, chapel, security hub, workshop, and main warehouse (196 total props). - 🕵️ smuggler's haven stealth density (src/compounds/smugglers-haven.json): expanded guards from 10 → 13 (guard-courtyard, guard-tenement-2f, guard-wh-north, each with patrolvariants) and added 2 more security cameras (4 → 6: cam-central-alley and cam-wh-north, both linked to term-hub). - ✂️ earlier camera-aware cutaway & stairwell fix (src/game/cutaway.ts, src/game/engine.ts): expanded door peek radius (4.2m → 6.0m), added 3d ortho camera-ray occlusion fade (iscameraoccludedbybuilding), sped up cutaway lerp (10 → 14), and fixed the floor-0 stairwell bug where standing beside a ramp or underneath a 2f slab prematurely revealed the opaque upper floor (now strictly gated to the ramp entry mouth when not under an upper slab, or climbing playery = 0.2m). - 📝 docs & verification: added docs/superpowers/specs/2026-12-27-chunky-retro-overhaul-design.md, updated docs/adr/0003-noir-ink-lowpoly-art-direction.md, and verified 124/124 passing vitest tests across 25 suites , clean tsc --noemit && vite build, and 0 webgl/js console errors in live browser checks across both maps.",
-      "commitsOnDate": 24,
+      "commitsOnDate": 25,
       "commits": [
         {
           "hash": "0b50849",
@@ -939,9 +1125,15 @@
           "timestamp": "2026-12-27T16:57:01+00:00",
           "timeLabel": "16:57",
           "subject": "feat: v2.0.0 BETA 2 — Radio Officers, permanent EMP dart, Smoke Canister & cross-floor AI"
+        },
+        {
+          "hash": "05ee77b",
+          "timestamp": "2026-12-27T18:18:15+00:00",
+          "timeLabel": "18:18",
+          "subject": "feat: v2.0.0 BETA 3 & BETA 4 — alive world pass, real foley audio & noir BGM"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
       "id": "no-trace-2026-12-27-v1-0-0-0",
@@ -962,7 +1154,7 @@
       "bodyMarkdown": "**No Trace** graduates from its six-stage beta arc into **v1.0.0 Stable**: a browser-playable 2.5D tactical stealth game built with `Three.js`, `Vite`, and `TypeScript`, viewed through a fixed angled orthographic camera inspired by *GTA: Chinatown Wars* and *Door Kickers 2*. Every infiltration drops you into a rain-slicked, modern guarded compound where violence is fragile, sightlines are sacred, and the highest honor is leaving **zero evidence** that you were ever there. What began as a tight vertical slice on **The Dockyard** now ships as a complete, replayable two-compound noir stealth experience — live at <https://no-trace-jet.vercel.app/>.\n\nUnderneath the mood lighting sits a crisp, fully systemic stealth loop. Height-aware raycast sightlines and per-floor 2D A\\* navigation drive a two-stage guard escalation machine (`Patrol → Suspicious → Investigating → Alert`) paired with close-range footsteps, sprint noise ripples, physical bumps, and aimed `Hold Q` parabolic Lure throws. Players can slip behind low cover (`C`), trigger `Hold Space` Tactical Focus (`0.5x` slow-mo, expanded cones, and wall-piercing Instinct silhouettes), drop guards silently with `E` or the silenced pistol (`Left-Click`), and drag bodies at `80%` speed into permanent **Hiding Spots** before sweeping security cameras or patrolling guards turn them into persistent **Evidence**. Every run rolls a randomized **Keyholder** introduced via a skippable 3-beat camera flyover, synthesizes a full procedural Web Audio soundscape (rain bed, harbor foghorn, surface-matched footsteps, terminal hum, and reactive tension cues), and concludes with a detailed `NO TRACE` / `UNSEEN` / `COMPROMISED` dossier.\n\nVisually, **v1.0.0** cements the game's ink-outlined noir identity with 13 headless-safe procedural textures (`1024×1024` seamless periodic fBm wet asphalt, weathered brick, aged stone, peeling plaster, worn wood planks, cobble alleys, and metal grating), lamp-anchored sodium `SpotLight`s with volumetric halos, camera-wrapped slanted rain, puddle ripples, dust motes, wide soft bloom, an always-visible X-ray player ring, an `F` tactical flashlight, and a razor-minimal HUD. Best of all, this stable release debuts **Smuggler's Haven**, a sprawling `92 × 68 m` abandoned harbor slum overtaken by smugglers — featuring **7 enterable buildings**, visual-only upper skyline crowns, per-building auto-cutaway, elevated makeshift bridges with local walk-under fade, a **Chapel-gated crimson Security Hub**, an **Abandoned Chapel** lit only by flickering candle pools (mutual darkness visibility and dampened Tactical Focus), and randomized guard patrol routes across runs.\n\n- ✨ **Complete Core Stealth Loop:** Height-aware vision cones, 2-stage AI escalation, `Left-Click` silenced pistol with cover-aware aim laser, `E` silent takedowns, body dragging & permanent Hiding Spots, `Q` aimed Lures, `Shift` stamina sprint, `Space` Tactical Focus, sweeping cameras & Security Terminal shutdowns, autonomous global sirens, and 3-hit player lethality.\n- 🗺️ **Two Handcrafted Compounds & Switcher:** **The Dockyard** (`Warehouse 04`, 5 guards, 3 cameras, 6 Hiding Spots) and the new **Smuggler's Haven** (`92 × 68 m`, 7 enterable buildings, 3 risk-vs-reward crossing routes, 10 guards with randomized `patrolVariants` & Keyholder pool, 4 cameras, 12 Hiding Spots, and a `darkInterior` candle-lit **Abandoned Chapel**) selectable cleanly from the top-right HUD dropdown (`?map=`).\n- 🎨 **Noir Visual Overhaul:** 13 procedural PBR surface materials, 26 upgraded & Tier 1 kit-of-parts prop builders, `AgXToneMapping` + soft `UnrealBloomPass` + Prussian-teal grading, dynamic `moonKey` shadow scaling with `MAX_SHADOW_SODIUM_LIGHTS = 8` for rock-solid WebGL shader compatibility, slanted rain, puddle ripples, `F` flashlight, and minimalist auto-hiding HUD.\n- 🔊 **Procedural Web Audio & Ratings:** Zero-asset ambience, surface-matched footsteps (`asphalt`/`concrete`/`metal`), stealth foley, reactive `Suspicious`/`Alert`/heartbeat cues, mute toggle (`M`), and end-of-run `NO TRACE` / `UNSEEN` / `COMPROMISED` telemetry dossier.\n- ⚙️ **Architecture & Verification:** Data-driven JSON compound schema, isolated `darkness.ts` blackout rules, multi-door unlocks (`keyholder` vs. `terminal-or-pickup`), clean engine disposal on compound switch, **`121/121` passing Vitest tests across 25 suites** (including Chapel isolation cut proof and 12s headless patrols), clean `tsc --noEmit && vite build`, and zero WebGL/JS console errors in live playtesting.",
       "wordCount": 620,
       "searchText": "no trace v1.0.0 tactical noir stealth launch & smuggler's haven no trace graduates from its six-stage beta arc into v1.0.0 stable : a browser-playable 2.5d tactical stealth game built with three.js, vite, and typescript, viewed through a fixed angled orthographic camera inspired by gta: chinatown wars and door kickers 2 . every infiltration drops you into a rain-slicked, modern guarded compound where violence is fragile, sightlines are sacred, and the highest honor is leaving zero evidence that you were ever there. what began as a tight vertical slice on the dockyard now ships as a complete, replayable two-compound noir stealth experience — live at <https://no-trace-jet.vercel.app/ . underneath the mood lighting sits a crisp, fully systemic stealth loop. height-aware raycast sightlines and per-floor 2d a\\ navigation drive a two-stage guard escalation machine (patrol → suspicious → investigating → alert) paired with close-range footsteps, sprint noise ripples, physical bumps, and aimed hold q parabolic lure throws. players can slip behind low cover (c), trigger hold space tactical focus (0.5x slow-mo, expanded cones, and wall-piercing instinct silhouettes), drop guards silently with e or the silenced pistol (left-click), and drag bodies at 80% speed into permanent hiding spots before sweeping security cameras or patrolling guards turn them into persistent evidence . every run rolls a randomized keyholder introduced via a skippable 3-beat camera flyover, synthesizes a full procedural web audio soundscape (rain bed, harbor foghorn, surface-matched footsteps, terminal hum, and reactive tension cues), and concludes with a detailed no trace / unseen / compromised dossier. visually, v1.0.0 cements the game's ink-outlined noir identity with 13 headless-safe procedural textures (1024×1024 seamless periodic fbm wet asphalt, weathered brick, aged stone, peeling plaster, worn wood planks, cobble alleys, and metal grating), lamp-anchored sodium spotlights with volumetric halos, camera-wrapped slanted rain, puddle ripples, dust motes, wide soft bloom, an always-visible x-ray player ring, an f tactical flashlight, and a razor-minimal hud. best of all, this stable release debuts smuggler's haven , a sprawling 92 × 68 m abandoned harbor slum overtaken by smugglers — featuring 7 enterable buildings , visual-only upper skyline crowns, per-building auto-cutaway, elevated makeshift bridges with local walk-under fade, a chapel-gated crimson security hub , an abandoned chapel lit only by flickering candle pools (mutual darkness visibility and dampened tactical focus), and randomized guard patrol routes across runs. - ✨ complete core stealth loop: height-aware vision cones, 2-stage ai escalation, left-click silenced pistol with cover-aware aim laser, e silent takedowns, body dragging & permanent hiding spots, q aimed lures, shift stamina sprint, space tactical focus, sweeping cameras & security terminal shutdowns, autonomous global sirens, and 3-hit player lethality. - 🗺️ two handcrafted compounds & switcher: the dockyard (warehouse 04, 5 guards, 3 cameras, 6 hiding spots) and the new smuggler's haven (92 × 68 m, 7 enterable buildings, 3 risk-vs-reward crossing routes, 10 guards with randomized patrolvariants & keyholder pool, 4 cameras, 12 hiding spots, and a darkinterior candle-lit abandoned chapel ) selectable cleanly from the top-right hud dropdown (?map=). - 🎨 noir visual overhaul: 13 procedural pbr surface materials, 26 upgraded & tier 1 kit-of-parts prop builders, agxtonemapping + soft unrealbloompass + prussian-teal grading, dynamic moonkey shadow scaling with max shadow sodium lights = 8 for rock-solid webgl shader compatibility, slanted rain, puddle ripples, f flashlight, and minimalist auto-hiding hud. - 🔊 procedural web audio & ratings: zero-asset ambience, surface-matched footsteps (asphalt/concrete/metal), stealth foley, reactive suspicious/alert/heartbeat cues, mute toggle (m), and end-of-run no trace / unseen / compromised telemetry dossier. - ⚙️ architecture & verification: data-driven json compound schema, isolated darkness.ts blackout rules, multi-door unlocks (keyholder vs. terminal-or-pickup), clean engine disposal on compound switch, 121/121 passing vitest tests across 25 suites (including chapel isolation cut proof and 12s headless patrols), clean tsc --noemit && vite build, and zero webgl/js console errors in live playtesting.",
-      "commitsOnDate": 24,
+      "commitsOnDate": 25,
       "commits": [
         {
           "hash": "0b50849",
@@ -1107,12 +1299,18 @@
           "timestamp": "2026-12-27T16:57:01+00:00",
           "timeLabel": "16:57",
           "subject": "feat: v2.0.0 BETA 2 — Radio Officers, permanent EMP dart, Smoke Canister & cross-floor AI"
+        },
+        {
+          "hash": "05ee77b",
+          "timestamp": "2026-12-27T18:18:15+00:00",
+          "timeLabel": "18:18",
+          "subject": "feat: v2.0.0 BETA 3 & BETA 4 — alive world pass, real foley audio & noir BGM"
         }
       ],
       "orderIndex": 0
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-5-4",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-5-5",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1130,7 +1328,7 @@
       "bodyMarkdown": "A full noir visual overhaul on **The Dockyard** paired with the reusable material library, Tier 1 prop kit, and renderer hooks needed to build **Compound #2 (Beta 6)** directly from JSON without redoing art. Includes the **BETA 5.1** and **BETA 5.2** polish passes.\n\n- **Schema, Collision & Cutaway Generalization (`src/types/compound.ts`, `src/game/collision.ts`, `src/game/cutaway.ts`):** Added 13-key `MaterialKey`, `RoofProfile` (`flat | gable | shed`), `GroundZoneDef`, `'always'` overhead span fade (`isUnderOverheadSpan()`), `darkInterior` blackout mask (`isBlackoutEngaged()`), prop `blocksSight` / `rotationY`, and `candle` / `windowShaft` hooks.\n- **Procedural Material Registry (`src/scene/materials.ts`):** Built headless-safe procedural textures for all 13 surface keys + `contactShadow` with `anisotropy: 8` and trilinear mipmapping. Upgraded `asphaltWet` to **1024×1024 seamless periodic fBm** (eliminating polka-dot puddles and seams) and `pouredConcrete` / `tileInterior` to **512×512 seamless** textures.\n- **26 Upgraded & Tier 1 Prop Builders (`src/scene/propBuilders.ts`):** Upgraded all 10 Dockyard props with ink-outlined silhouettes and HDR emitters (including sedan forward headlight ground-spill decals) and added all 16 Tier 1 kit-of-parts props (`pew`, `altar`, `pillar`, `candleCluster`, `confessional`, `woodenWardrobe`, `jerseyBarrier`, `serverRack`, `bayShutter`, `boardedWindow`, `pillarRail`, `bridgeRail`, `oilDrum`, `palletStack`, `bollard`, `hazardDecal`).\n- **Lighting, Atmosphere & Post-Processing (`src/scene/buildCompound.ts`, `src/scene/atmosphere.ts`, `src/scene/postProcessing.ts`):** Migrated bay shutter, hazard decals, fences, and feathered `groundZones` into `dockyard.json`. Snapped all sodium `SpotLight`s and volumetric halo cone apexes directly onto `lightPole` bulb heads, added 4 extra yard floodlight poles, balanced cool Prussian-teal ambient vs. cast shadows, added camera-wrapped slanted rain (240 instances), exterior puddle ripples (36), and dust motes (72), and wired `EffectComposer` (`UnrealBloomPass` + `NoirGradeShader` + single `AgXToneMapping` `OutputPass`).\n- **BETA 5.1 & 5.2 Polish (`src/scene/playerMesh.ts`, `src/scene/guardMesh.ts`, `src/scene/cameraMesh.ts`, `src/ui/hud.ts`, `src/game/engine.ts`):** Added an always-visible X-ray player ring & facing chevron (`depthTest: false`), **`F`** tactical flashlight toggle, softer vision cone peak opacities, **`G`** / `?god=1` God Mode testing toggle (invincible, undetectable, unlocks locked doors), and a minimalist HUD (objective + transient location banner top-left, timer + conditional `GOD MODE` top-right, auto-hiding health/stamina bottom-left, bottom controls bar hidden).\n- **Verification:** `102/102` Vitest tests passing across 22 suites, clean `tsc --noEmit && vite build`, and live browser QA (`0` console/WebGL errors).",
       "wordCount": 330,
       "searchText": "no trace v1.0.0 beta 5 noir visual overhaul, lighting, flashlight & minimalist hud a full noir visual overhaul on the dockyard paired with the reusable material library, tier 1 prop kit, and renderer hooks needed to build compound 2 (beta 6) directly from json without redoing art. includes the beta 5.1 and beta 5.2 polish passes. - schema, collision & cutaway generalization (src/types/compound.ts, src/game/collision.ts, src/game/cutaway.ts): added 13-key materialkey, roofprofile (flat | gable | shed), groundzonedef, 'always' overhead span fade (isunderoverheadspan()), darkinterior blackout mask (isblackoutengaged()), prop blockssight / rotationy, and candle / windowshaft hooks. - procedural material registry (src/scene/materials.ts): built headless-safe procedural textures for all 13 surface keys + contactshadow with anisotropy: 8 and trilinear mipmapping. upgraded asphaltwet to 1024×1024 seamless periodic fbm (eliminating polka-dot puddles and seams) and pouredconcrete / tileinterior to 512×512 seamless textures. - 26 upgraded & tier 1 prop builders (src/scene/propbuilders.ts): upgraded all 10 dockyard props with ink-outlined silhouettes and hdr emitters (including sedan forward headlight ground-spill decals) and added all 16 tier 1 kit-of-parts props (pew, altar, pillar, candlecluster, confessional, woodenwardrobe, jerseybarrier, serverrack, bayshutter, boardedwindow, pillarrail, bridgerail, oildrum, palletstack, bollard, hazarddecal). - lighting, atmosphere & post-processing (src/scene/buildcompound.ts, src/scene/atmosphere.ts, src/scene/postprocessing.ts): migrated bay shutter, hazard decals, fences, and feathered groundzones into dockyard.json. snapped all sodium spotlights and volumetric halo cone apexes directly onto lightpole bulb heads, added 4 extra yard floodlight poles, balanced cool prussian-teal ambient vs. cast shadows, added camera-wrapped slanted rain (240 instances), exterior puddle ripples (36), and dust motes (72), and wired effectcomposer (unrealbloompass + noirgradeshader + single agxtonemapping outputpass). - beta 5.1 & 5.2 polish (src/scene/playermesh.ts, src/scene/guardmesh.ts, src/scene/cameramesh.ts, src/ui/hud.ts, src/game/engine.ts): added an always-visible x-ray player ring & facing chevron (depthtest: false), f tactical flashlight toggle, softer vision cone peak opacities, g / ?god=1 god mode testing toggle (invincible, undetectable, unlocks locked doors), and a minimalist hud (objective + transient location banner top-left, timer + conditional god mode top-right, auto-hiding health/stamina bottom-left, bottom controls bar hidden). - verification: 102/102 vitest tests passing across 22 suites, clean tsc --noemit && vite build, and live browser qa (0 console/webgl errors).",
-      "commitsOnDate": 24,
+      "commitsOnDate": 25,
       "commits": [
         {
           "hash": "0b50849",
@@ -1275,12 +1473,18 @@
           "timestamp": "2026-12-27T16:57:01+00:00",
           "timeLabel": "16:57",
           "subject": "feat: v2.0.0 BETA 2 — Radio Officers, permanent EMP dart, Smoke Canister & cross-floor AI"
+        },
+        {
+          "hash": "05ee77b",
+          "timestamp": "2026-12-27T18:18:15+00:00",
+          "timeLabel": "18:18",
+          "subject": "feat: v2.0.0 BETA 3 & BETA 4 — alive world pass, real foley audio & noir BGM"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-4-5",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-4-6",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1298,7 +1502,7 @@
       "bodyMarkdown": "Grounded the stealth loop with synthesized Web Audio ambience and foley, end-of-run infiltration ratings, and smooth guard takedown animations.\n\n- **Procedural Web Audio Engine (`src/game/audio.ts`):** Built zero-asset Web Audio ambience (subtle rain/wind bed, distant harbor foghorn, Security Room / terminal hum), surface-matched footsteps (wet asphalt, concrete, metal stairs/grating), stealth foley (silenced *thwip* + shell clink, body drag scrape, locker/dumpster clunk, lure clink), and reactive tension cues (`Suspicious` pulse, `Alert` sting, low-HP heartbeat).\n- **Infiltration Ratings (`src/game/ratings.ts`, `src/ui/hud.ts`, `src/style.css`):** Added end-of-run `No Trace` / `Unseen` / `Compromised` grading with supporting HUD polish and rating summary display.\n- **Smooth Guard Fall Animation (`src/game/bodies.ts`, `src/scene/bodyMesh.ts`):** Replaced instant prone snapping on neutralized guards with eased fall/death animations.\n- **Verification:** Added automated `tests/audio.test.ts`, `tests/ratings.test.ts`, and expanded `tests/bodies.test.ts` + `tests/cameras.test.ts`.",
       "wordCount": 124,
       "searchText": "no trace v1.0.0 beta 4 procedural audio, ratings & body-fall feel grounded the stealth loop with synthesized web audio ambience and foley, end-of-run infiltration ratings, and smooth guard takedown animations. - procedural web audio engine (src/game/audio.ts): built zero-asset web audio ambience (subtle rain/wind bed, distant harbor foghorn, security room / terminal hum), surface-matched footsteps (wet asphalt, concrete, metal stairs/grating), stealth foley (silenced thwip + shell clink, body drag scrape, locker/dumpster clunk, lure clink), and reactive tension cues (suspicious pulse, alert sting, low-hp heartbeat). - infiltration ratings (src/game/ratings.ts, src/ui/hud.ts, src/style.css): added end-of-run no trace / unseen / compromised grading with supporting hud polish and rating summary display. - smooth guard fall animation (src/game/bodies.ts, src/scene/bodymesh.ts): replaced instant prone snapping on neutralized guards with eased fall/death animations. - verification: added automated tests/audio.test.ts, tests/ratings.test.ts, and expanded tests/bodies.test.ts + tests/cameras.test.ts.",
-      "commitsOnDate": 24,
+      "commitsOnDate": 25,
       "commits": [
         {
           "hash": "0b50849",
@@ -1443,12 +1647,18 @@
           "timestamp": "2026-12-27T16:57:01+00:00",
           "timeLabel": "16:57",
           "subject": "feat: v2.0.0 BETA 2 — Radio Officers, permanent EMP dart, Smoke Canister & cross-floor AI"
+        },
+        {
+          "hash": "05ee77b",
+          "timestamp": "2026-12-27T18:18:15+00:00",
+          "timeLabel": "18:18",
+          "subject": "feat: v2.0.0 BETA 3 & BETA 4 — alive world pass, real foley audio & noir BGM"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 6
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-3-6",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-3-7",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1466,7 +1676,7 @@
       "bodyMarkdown": "- **BETA 2 Carryover Fixes (`src/scene/buildCompound.ts`, `src/compounds/dockyard.json`):** Eliminated 2F cutaway Z-fighting wall/slab flicker by separating wall bodies, `blackCap` strips (`polygonOffset`), and 2F walkable slab tops (`+1.8cm`). Converted Warehouse 04's solid 2F parapet walls (`wh-u-rail-*`) into proper `1.1m` low cover so crouching behind them hides the player from the 2F guard.\n- **Silenced Pistol & Live Aim Laser (`src/game/combat.ts`, `src/scene/lureMesh.ts`):** Added `Left-Click` silenced pistol with Option A stealth balance (1-shot neutralize on unaware `Patrol`/`Suspicious` guards, 2-shot on heightened `Investigating`/`Alert` guards, `~4.2m` muffled shot noise + `2.5m` impact noise, infinite ammo for v1). Added a live diegetic aim laser + target-lock dot that respects posture — low cover blocks crouched aim & shots so players pop up (`C`) to shoot. Firing while dragging auto-drops the body.\n- **`E` Silent Takedowns, Bodies & Hiding Spots (`src/game/bodies.ts`, `src/scene/bodyMesh.ts`):** Added 100% silent close-range `E` takedowns, context-sensitive `[E]` HUD prompts, bumped base walk speed (`5.4 → 6.1 m/s`, crouch `3.0 m/s`), and `80%`-speed body dragging (including crouch-dragging behind low cover). Added 3 indoor steel lockers (2 on Warehouse 1F, 1 on 2F) alongside the 3 yard dumpsters (capacity 2 bodies per **Hiding Spot**). Unhidden bodies persist as **Evidence** discovered by guards and cameras.\n- **Sweeping Security Cameras, Security Terminal & Dual Sirens (`src/game/cameras.ts`, `src/scene/cameraMesh.ts`, `src/game/alarmAudio.ts`):** Removed the cramped 2F mezzanine guard (5 total guards) and added 3 Floor-0 cameras intersecting active guard routes (`cam-wh-interior`, `cam-loading-bay`, `cam-north-yard`) with blue → amber → red vision cones and active target tracking. Body sightings trigger a **local siren** (`12m` red pulsing ring + flashing `!` icon) and dispatch the Security Room guard; 100% player sightings trigger an autonomous **global alarm** (even if the Security Room guard is neutralized) with rotating red compound warning beacons + subtle synthesized Web Audio alarm pulse (6s cooldown out of sight). Added a floating **camera-operator icon** on `guard-security-room`, and wired `E` at the **Security Terminal** to silently disable all linked cameras with zero Evidence.\n- **Random Keyholder, Locked 2F Office, Intro Flyover & Extraction (`src/game/objectives.ts`, `src/scene/cameraRig.ts`, `src/scene/objectiveMesh.ts`, `src/ui/hud.ts`):** Each run randomly assigns 1 Keyholder (excluding the Security Room guard) marked with a floating **gold key icon**. Added a skippable 3-beat intro camera flyover (zoom in on Keyholder with auto-cutaway → zoom out to full Compound overview → glide to player). Neutralizing the Keyholder unlocks the sealed **2F Office** door → secure the **Primary Objective** briefcase (`E`) → extract at the south-gate van (`EXTRACTION COMPLETE` overlay with single-tap `R` replay).\n- **Verification:** `73/73` automated Vitest tests passing across 16 suites (including combat/low-cover shots, body dragging/hiding capacity, camera tracking/sirens/terminal disable, Keyholder/objectives, and intro flyover), clean `tsc --noEmit && vite build`, and live multi-player playtest feedback.",
       "wordCount": 441,
       "searchText": "no trace v1.0.0 beta 3 full stealth loop (\"no trace\" core gameplay) - beta 2 carryover fixes (src/scene/buildcompound.ts, src/compounds/dockyard.json): eliminated 2f cutaway z-fighting wall/slab flicker by separating wall bodies, blackcap strips (polygonoffset), and 2f walkable slab tops (+1.8cm). converted warehouse 04's solid 2f parapet walls (wh-u-rail- ) into proper 1.1m low cover so crouching behind them hides the player from the 2f guard. - silenced pistol & live aim laser (src/game/combat.ts, src/scene/luremesh.ts): added left-click silenced pistol with option a stealth balance (1-shot neutralize on unaware patrol/suspicious guards, 2-shot on heightened investigating/alert guards, 4.2m muffled shot noise + 2.5m impact noise, infinite ammo for v1). added a live diegetic aim laser + target-lock dot that respects posture — low cover blocks crouched aim & shots so players pop up (c) to shoot. firing while dragging auto-drops the body. - e silent takedowns, bodies & hiding spots (src/game/bodies.ts, src/scene/bodymesh.ts): added 100% silent close-range e takedowns, context-sensitive [e] hud prompts, bumped base walk speed (5.4 → 6.1 m/s, crouch 3.0 m/s), and 80%-speed body dragging (including crouch-dragging behind low cover). added 3 indoor steel lockers (2 on warehouse 1f, 1 on 2f) alongside the 3 yard dumpsters (capacity 2 bodies per hiding spot ). unhidden bodies persist as evidence discovered by guards and cameras. - sweeping security cameras, security terminal & dual sirens (src/game/cameras.ts, src/scene/cameramesh.ts, src/game/alarmaudio.ts): removed the cramped 2f mezzanine guard (5 total guards) and added 3 floor-0 cameras intersecting active guard routes (cam-wh-interior, cam-loading-bay, cam-north-yard) with blue → amber → red vision cones and active target tracking. body sightings trigger a local siren (12m red pulsing ring + flashing ! icon) and dispatch the security room guard; 100% player sightings trigger an autonomous global alarm (even if the security room guard is neutralized) with rotating red compound warning beacons + subtle synthesized web audio alarm pulse (6s cooldown out of sight). added a floating camera-operator icon on guard-security-room, and wired e at the security terminal to silently disable all linked cameras with zero evidence. - random keyholder, locked 2f office, intro flyover & extraction (src/game/objectives.ts, src/scene/camerarig.ts, src/scene/objectivemesh.ts, src/ui/hud.ts): each run randomly assigns 1 keyholder (excluding the security room guard) marked with a floating gold key icon . added a skippable 3-beat intro camera flyover (zoom in on keyholder with auto-cutaway → zoom out to full compound overview → glide to player). neutralizing the keyholder unlocks the sealed 2f office door → secure the primary objective briefcase (e) → extract at the south-gate van (extraction complete overlay with single-tap r replay). - verification: 73/73 automated vitest tests passing across 16 suites (including combat/low-cover shots, body dragging/hiding capacity, camera tracking/sirens/terminal disable, keyholder/objectives, and intro flyover), clean tsc --noemit && vite build, and live multi-player playtest feedback.",
-      "commitsOnDate": 24,
+      "commitsOnDate": 25,
       "commits": [
         {
           "hash": "0b50849",
@@ -1611,12 +1821,18 @@
           "timestamp": "2026-12-27T16:57:01+00:00",
           "timeLabel": "16:57",
           "subject": "feat: v2.0.0 BETA 2 — Radio Officers, permanent EMP dart, Smoke Canister & cross-floor AI"
+        },
+        {
+          "hash": "05ee77b",
+          "timestamp": "2026-12-27T18:18:15+00:00",
+          "timeLabel": "18:18",
+          "subject": "feat: v2.0.0 BETA 3 & BETA 4 — alive world pass, real foley audio & noir BGM"
         }
       ],
-      "orderIndex": 6
+      "orderIndex": 7
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-2-7",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-2-8",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1691,10 +1907,10 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 7
+      "orderIndex": 8
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-1-8",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-1-9",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1769,7 +1985,7 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 8
+      "orderIndex": 9
     },
     {
       "id": "folio-2026-12-17-v1-1-0-0",
