@@ -70,6 +70,14 @@
       "accent": "#4F46E5",
       "icon": "/icons/atomic-flow.png",
       "enabled": true
+    },
+    "no-trace": {
+      "slug": "no-trace",
+      "displayName": "No Trace",
+      "tagline": "2.5D tactical stealth game in noir guarded compounds built with Three.js.",
+      "accent": "#D97706",
+      "icon": "/icons/folio.png",
+      "enabled": true
     }
   }
 }
