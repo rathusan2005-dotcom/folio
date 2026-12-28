@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T23:42:30.797Z",
+  "generatedAt": "2026-12-28T00:28:48.590Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
@@ -7,15 +7,15 @@
   "pinnedEntries": [],
   "totals": {
     "projectCount": 9,
-    "releaseCount": 187,
-    "milestoneCount": 119,
+    "releaseCount": 188,
+    "milestoneCount": 120,
     "majorCount": 14,
-    "commitCount": 489,
-    "activeDays": 33,
-    "sessionCount": 75,
-    "estimatedHours": 78.5,
+    "commitCount": 490,
+    "activeDays": 34,
+    "sessionCount": 76,
+    "estimatedHours": 78.7,
     "earliestDate": "2026-07-25",
-    "latestDate": "2026-12-27"
+    "latestDate": "2026-12-28"
   },
   "buildersClock": {
     "hourlyCommits": [
@@ -42,15 +42,15 @@
       36,
       41,
       68,
-      21
+      22
     ],
     "peakHour": 22,
     "peakHourCommits": 68,
     "nightSharePct": 60,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 42481,
-    "averageEntryWords": 227
+    "totalDiaryWords": 42946,
+    "averageEntryWords": 228
   },
   "projects": [
     {
@@ -60,13 +60,13 @@
       "tagline": "2.5D tactical stealth game in noir guarded compounds built with Three.js.",
       "accent": "#D97706",
       "icon": "/icons/folio.png",
-      "latestVersion": "v3.0.0 BETA 2",
-      "latestDate": "2026-12-27",
+      "latestVersion": "v3.0.0 BETA 3",
+      "latestDate": "2026-12-28",
       "firstDate": "2026-12-26",
-      "releaseCount": 14,
-      "milestoneCount": 14,
+      "releaseCount": 15,
+      "milestoneCount": 15,
       "commitCount": 52,
-      "activeDays": 2,
+      "activeDays": 3,
       "sessionCount": 10,
       "estimatedHours": 6.6,
       "hasGit": true,
@@ -84,10 +84,10 @@
       "firstDate": "2026-12-12",
       "releaseCount": 7,
       "milestoneCount": 5,
-      "commitCount": 35,
+      "commitCount": 36,
       "activeDays": 6,
-      "sessionCount": 11,
-      "estimatedHours": 8.5,
+      "sessionCount": 12,
+      "estimatedHours": 8.7,
       "hasGit": true,
       "changelogPath": "folio/.agents/CHANGELOG.md"
     },
@@ -358,26 +358,26 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 133,
-      "totalReleases": 42,
-      "totalEstimatedHours": 22,
-      "activeDays": 9,
+      "totalCommits": 134,
+      "totalReleases": 43,
+      "totalEstimatedHours": 22.2,
+      "activeDays": 10,
       "projects": [
         {
           "projectSlug": "no-trace",
           "projectName": "No Trace",
           "accent": "#D97706",
           "commits": 52,
-          "releases": 14,
+          "releases": 15,
           "estimatedHours": 6.6
         },
         {
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 35,
+          "commits": 36,
           "releases": 7,
-          "estimatedHours": 8.5
+          "estimatedHours": 8.7
         },
         {
           "projectSlug": "mac-health",
@@ -440,7 +440,30 @@
   ],
   "entries": [
     {
-      "id": "no-trace-2026-12-27-v3-0-0-beta-2-0",
+      "id": "no-trace-2026-12-28-v3-0-0-beta-3-0",
+      "projectSlug": "no-trace",
+      "projectName": "No Trace",
+      "projectAccent": "#D97706",
+      "projectIcon": "/icons/folio.png",
+      "version": "v3.0.0 BETA 3",
+      "versionNumeric": [
+        3,
+        0,
+        0
+      ],
+      "isBeta": true,
+      "tier": "minor",
+      "title": "Mission 4: The Dockyard — Occupied",
+      "date": "2026-12-28",
+      "bodyMarkdown": "**No Trace v3.0.0 BETA 3** delivers **Mission 04: *The Dockyard — Occupied*** (`src/compounds/dockyard-occupied.json`, `?map=dockyard-occupied`), transforming the familiar Berth 04 / `Warehouse 04` compound into a rain-slicked **OIS detention black-site** with a compact **South + West outer perimeter extension**, **`11` guards**, hardened tamper-alarm cameras, Dead-Man's-Switch officers, a real-time unpaused Site Commander interrogation, and **Dr. Hassan** follow/hold escort rescue.\n\n- 🏭 **OIS Black-Site Compound & New Props (`src/compounds/dockyard-occupied.json`, `src/scene/propBuilders.ts`):** Extended the original Dockyard footprint with a South/West outer approach apron (`bounds: -36..26 × -19..34`) featuring razor-wire chain-link fences, **`guardBooth`**, **`barrierArm`**, **`oisSuv`** vehicles with volumetric headlight cones, jersey barriers, matte-black containers with white **`stencilText`** decals (`OIS-04`, `SECURE`, `BERTH 04`), packed crimson Security Room watch post (`3` server racks), warm clinical `2F Detention Office`, `2` sweeping white LED searchlights, `4` explosive fuel drums, `3` breakers, `2` generators, `8` hiding spots, and `3` inspectable lore clues (`48` total prop kinds).\n- 🎥 **Hardened Tamper-Alarm Cameras (`src/game/cameras.ts`, `src/scene/cameraMesh.ts`):** All `4` M4 cameras carry `hardened: true` with a distinct crimson armor collar and dual LED. Shooting one immediately triggers a local tamper alarm (`tamperAlarm: true`), dispatches nearest guards + Security Watch, and breaks `NO TRACE` — rewarding **EMP darts**, the **Security Terminal**, or **breaker sabotage**.\n- 📻 **Dead-Man's-Switch Officers & Real-Time Site Commander Interrogation (`src/game/guards.ts`, `src/scene/guardMesh.ts`):** Added **`3` DMS officers** (amber shoulder beacon + `DMS` badge) whose takedown starts an **`18s` spoofable `[E]` radio countdown** (spoof clears cleanly; expiry dispatches up to `2` nearest guards locally) plus the **OIS Site Commander** (`CMD` badge, gold shoulder stripe) supporting an **unpaused real-time `[E] Interrogate`** scene — all other guards keep patrolling with live vision cones and interrupt the scene if they spot Ghost in `Alert`. Completing interrogation reveals Voss's location, unlocks `door-2f-office`, and leaves the Commander kneeling for a silent `[E]` takedown or shot.\n- 🧑‍⚕️ **Dr. Hassan Follow/Hold Escort & Clear-to-Extract Gate (`src/game/escort.ts`, `src/scene/escortMesh.ts`, `src/game/objectives.ts`):** Opening `door-2f-office` frees **Dr. Hassan** (following Ghost's breadcrumb trail across ramps/corners and matching crouch, with **`[E] HOLD / FOLLOW`** toggle, `CONCEALED` state inside cover/2F Office, and a `5.5s` non-instant compromise capture timer) while `2` static researcher NPCs stay tucked in the office. Extraction at the South Gate getaway van requires **all `11` guards neutralized** and Dr. Hassan nearby (`NO TRACE` compatible via silent takedowns + hidden bodies).\n- 🎵 **Story, Campaign Dossier & HUD (`src/game/campaign.ts`, `src/game/cutscenes.ts`, `src/game/audio.ts`, `src/ui/hud.ts`):** Unlocked **Mission 04** in the Campaign Dossier, routed `dockyard-occupied` straight to the synced **`m4_calm` ↔ `m4_tense`** BGM stems, added `commander_shaky` & `hassan` garble voices, M4 intro/interrogation/reunion/outro beats, starting **Recon Drone `[5]`** (`hasReconDrone: true`), and live HUD pills for DMS countdown & Dr. Hassan status.\n- ✅ **Verification:** Added `tests/dockyardOccupied.test.ts` and `tests/escort.test.ts` and updated registry/campaign/audio/propBuilder suites — **`45/45` Vitest suites (`205/205` passing tests)** and clean `tsc --noEmit && vite build` (`694ms`).",
+      "wordCount": 465,
+      "searchText": "no trace v3.0.0 beta 3 mission 4: the dockyard — occupied no trace v3.0.0 beta 3 delivers mission 04: the dockyard — occupied (src/compounds/dockyard-occupied.json, ?map=dockyard-occupied), transforming the familiar berth 04 / warehouse 04 compound into a rain-slicked ois detention black-site with a compact south + west outer perimeter extension , 11 guards , hardened tamper-alarm cameras, dead-man's-switch officers, a real-time unpaused site commander interrogation, and dr. hassan follow/hold escort rescue. - 🏭 ois black-site compound & new props (src/compounds/dockyard-occupied.json, src/scene/propbuilders.ts): extended the original dockyard footprint with a south/west outer approach apron (bounds: -36..26 × -19..34) featuring razor-wire chain-link fences, guardbooth , barrierarm , oissuv vehicles with volumetric headlight cones, jersey barriers, matte-black containers with white stenciltext decals (ois-04, secure, berth 04), packed crimson security room watch post (3 server racks), warm clinical 2f detention office, 2 sweeping white led searchlights, 4 explosive fuel drums, 3 breakers, 2 generators, 8 hiding spots, and 3 inspectable lore clues (48 total prop kinds). - 🎥 hardened tamper-alarm cameras (src/game/cameras.ts, src/scene/cameramesh.ts): all 4 m4 cameras carry hardened: true with a distinct crimson armor collar and dual led. shooting one immediately triggers a local tamper alarm (tamperalarm: true), dispatches nearest guards + security watch, and breaks no trace — rewarding emp darts , the security terminal , or breaker sabotage . - 📻 dead-man's-switch officers & real-time site commander interrogation (src/game/guards.ts, src/scene/guardmesh.ts): added 3 dms officers (amber shoulder beacon + dms badge) whose takedown starts an 18s spoofable [e] radio countdown (spoof clears cleanly; expiry dispatches up to 2 nearest guards locally) plus the ois site commander (cmd badge, gold shoulder stripe) supporting an unpaused real-time [e] interrogate scene — all other guards keep patrolling with live vision cones and interrupt the scene if they spot ghost in alert. completing interrogation reveals voss's location, unlocks door-2f-office, and leaves the commander kneeling for a silent [e] takedown or shot. - 🧑‍⚕️ dr. hassan follow/hold escort & clear-to-extract gate (src/game/escort.ts, src/scene/escortmesh.ts, src/game/objectives.ts): opening door-2f-office frees dr. hassan (following ghost's breadcrumb trail across ramps/corners and matching crouch, with [e] hold / follow toggle, concealed state inside cover/2f office, and a 5.5s non-instant compromise capture timer) while 2 static researcher npcs stay tucked in the office. extraction at the south gate getaway van requires all 11 guards neutralized and dr. hassan nearby (no trace compatible via silent takedowns + hidden bodies). - 🎵 story, campaign dossier & hud (src/game/campaign.ts, src/game/cutscenes.ts, src/game/audio.ts, src/ui/hud.ts): unlocked mission 04 in the campaign dossier, routed dockyard-occupied straight to the synced m4 calm ↔ m4 tense bgm stems, added commander shaky & hassan garble voices, m4 intro/interrogation/reunion/outro beats, starting recon drone [5] (hasrecondrone: true), and live hud pills for dms countdown & dr. hassan status. - ✅ verification: added tests/dockyardoccupied.test.ts and tests/escort.test.ts and updated registry/campaign/audio/propbuilder suites — 45/45 vitest suites (205/205 passing tests) and clean tsc --noemit && vite build (694ms).",
+      "commitsOnDate": 0,
+      "commits": [],
+      "orderIndex": 0
+    },
+    {
+      "id": "no-trace-2026-12-27-v3-0-0-beta-2-1",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -719,10 +742,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 0
+      "orderIndex": 1
     },
     {
-      "id": "no-trace-2026-12-27-v3-0-0-beta-1-1",
+      "id": "no-trace-2026-12-27-v3-0-0-beta-1-2",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1001,10 +1024,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 2
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-2",
+      "id": "no-trace-2026-12-27-v2-0-0-3",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1283,10 +1306,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 3
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-5-4",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-5-5",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1565,10 +1588,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 5
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-4-5",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-4-6",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1847,10 +1870,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 6
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-3-6",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-3-7",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2129,10 +2152,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 6
+      "orderIndex": 7
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-2-7",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-2-8",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2411,10 +2434,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 7
+      "orderIndex": 8
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-1-8",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-1-9",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2693,10 +2716,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 8
+      "orderIndex": 9
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-3",
+      "id": "no-trace-2026-12-27-v1-0-0-4",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2975,10 +2998,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 4
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-5-9",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-5-10",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3257,10 +3280,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 9
+      "orderIndex": 10
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-4-10",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-4-11",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3539,10 +3562,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 10
+      "orderIndex": 11
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-3-11",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-3-12",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3821,10 +3844,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 11
+      "orderIndex": 12
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-2-12",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-2-13",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3899,10 +3922,10 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 12
+      "orderIndex": 13
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-1-13",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-1-14",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3977,7 +4000,7 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 13
+      "orderIndex": 14
     },
     {
       "id": "folio-2026-12-17-v1-1-0-0",
