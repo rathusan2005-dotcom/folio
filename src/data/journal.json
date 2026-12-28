@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T01:46:20.013Z",
+  "generatedAt": "2026-12-28T03:35:58.068Z",
   "sessionModel": {
     "gapMinutes": 45,
     "leadInMinutes": 15
@@ -7,22 +7,22 @@
   "pinnedEntries": [],
   "totals": {
     "projectCount": 9,
-    "releaseCount": 189,
-    "milestoneCount": 121,
-    "majorCount": 14,
-    "commitCount": 494,
+    "releaseCount": 190,
+    "milestoneCount": 122,
+    "majorCount": 15,
+    "commitCount": 496,
     "activeDays": 34,
-    "sessionCount": 79,
-    "estimatedHours": 79.4,
+    "sessionCount": 80,
+    "estimatedHours": 79.7,
     "earliestDate": "2026-07-25",
     "latestDate": "2026-12-28"
   },
   "buildersClock": {
     "hourlyCommits": [
       36,
-      36,
+      37,
       35,
-      16,
+      17,
       45,
       21,
       1,
@@ -49,8 +49,8 @@
     "nightSharePct": 61,
     "longestStreakDays": 4,
     "longestStreakRange": "2026-08-03 → 2026-08-06",
-    "totalDiaryWords": 43543,
-    "averageEntryWords": 230
+    "totalDiaryWords": 44481,
+    "averageEntryWords": 234
   },
   "projects": [
     {
@@ -60,15 +60,15 @@
       "tagline": "2.5D tactical stealth game in noir guarded compounds built with Three.js.",
       "accent": "#D97706",
       "icon": "/icons/folio.png",
-      "latestVersion": "v3.0.0 BETA 4",
+      "latestVersion": "v3.0.0",
       "latestDate": "2026-12-28",
       "firstDate": "2026-12-26",
-      "releaseCount": 16,
-      "milestoneCount": 16,
-      "commitCount": 54,
+      "releaseCount": 17,
+      "milestoneCount": 17,
+      "commitCount": 55,
       "activeDays": 3,
-      "sessionCount": 11,
-      "estimatedHours": 6.8,
+      "sessionCount": 12,
+      "estimatedHours": 7.1,
       "hasGit": true,
       "changelogPath": "no-trace/.agents/CHANGELOG.md"
     },
@@ -84,7 +84,7 @@
       "firstDate": "2026-12-12",
       "releaseCount": 7,
       "milestoneCount": 5,
-      "commitCount": 38,
+      "commitCount": 39,
       "activeDays": 7,
       "sessionCount": 14,
       "estimatedHours": 9.2,
@@ -358,24 +358,24 @@
     {
       "month": "2026-12",
       "label": "Dec 2026",
-      "totalCommits": 138,
-      "totalReleases": 44,
-      "totalEstimatedHours": 22.9,
+      "totalCommits": 140,
+      "totalReleases": 45,
+      "totalEstimatedHours": 23.2,
       "activeDays": 10,
       "projects": [
         {
           "projectSlug": "no-trace",
           "projectName": "No Trace",
           "accent": "#D97706",
-          "commits": 54,
-          "releases": 16,
-          "estimatedHours": 6.8
+          "commits": 55,
+          "releases": 17,
+          "estimatedHours": 7.1
         },
         {
           "projectSlug": "folio",
           "projectName": "Folio",
           "accent": "#1C4ED8",
-          "commits": 38,
+          "commits": 39,
           "releases": 7,
           "estimatedHours": 9.2
         },
@@ -440,7 +440,49 @@
   ],
   "entries": [
     {
-      "id": "no-trace-2026-12-28-v3-0-0-beta-4-0",
+      "id": "no-trace-2026-12-28-v3-0-0-0",
+      "projectSlug": "no-trace",
+      "projectName": "No Trace",
+      "projectAccent": "#D97706",
+      "projectIcon": "/icons/folio.png",
+      "version": "v3.0.0",
+      "versionNumeric": [
+        3,
+        0,
+        0
+      ],
+      "isBeta": false,
+      "tier": "major",
+      "title": "Complete 5-Mission Noir Campaign, PBR Diorama & Level 42 Finale",
+      "date": "2026-12-28",
+      "bodyMarkdown": "**No Trace v3.0.0** graduates the entire four-stage `v3.0.0` beta arc **plus** the **Mission 05: *OIS Headquarters — Level 42* (\"Zero Trace\") finale**, a **neo-noir PBR diorama upgrade**, and a **60 FPS stutter-elimination pass** into a complete, playable **five-mission noir stealth campaign**. From a rain-slicked harbor dockyard through a sub-zero Alpine black-site, an occupied detention revisit, and a 2 AM glass-and-concrete corporate tower, every mission culminates in burning the evidence and closing the contract.\n\n- 🎬 **Complete 5-Mission Story Campaign (`src/game/campaign.ts`, `src/game/cutscenes.ts`, `src/compounds/`):** Persistent `localStorage` **Campaign Dossier** connecting **01 The Dockyard** → **02 Smuggler's Haven** (with the East Harbor Pier betrayal & `ERASED.` stamp) → **03 Saltgate Annex** → **04 The Dockyard — Occupied** → **05 OIS Headquarters — Level 42**. Every compound ships with unique synced BGM stems (`m1`, `m1_2`, `m3`, `m4`, `m5`), pitch-shifted Web Audio garble dialogue, proximity overheard guard chatter, and `[E]` inspectable classified lore clues.\n- ❄️ **Mission 03 — *Saltgate Annex* (\"Start From Nothing\") (`src/compounds/saltgate-annex.json`):** `96 × 84 m` Alpine snow black-site with **7 buildings**, **`314` props**, cool-white `ledWhite` exterior lighting, **`2` sweeping white LED searchlights**, blowing snow, cold breath puffs, **3-tier guard-detectable snow footprints** (crouch = none, walk = `14s` fade, sprint = permanent rimmed tracks), global **`.45` body-drag crimson blood trails**, a live **`14.2m` Firing Range** acoustic mask zone with shootable propane tank, **3-way Inner Fence breach** (Wire Cutters / masked propane / Main Gate), **`1 HP` Cold Block** opening beside a zipped body bag + Cell 4 `[E] Mercy`, **Armory Checkpoint 1** (Signature `9MM` + First-Aid Kit), **`[5]` Recon Drone**, **`[6]` 3-round Suppressed Sniper**, and idling **Snowcat** extraction (`STATUS: UNLISTED`).\n- 🏭 **Mission 04 — *The Dockyard — Occupied* (`src/compounds/dockyard-occupied.json`):** Transformed Berth 04 into an OIS detention black-site with South/West perimeter extension (`guardBooth`, `barrierArm`, `oisSuv`, coiled **razor-wire** chain-link fences), matte-black `OIS-04` stencil containers, **`4` hardened tamper-alarm cameras**, **`3` DMS officers** with **`18s` spoofable `[E]` radio countdown**, unpaused real-time **Site Commander `[E] Interrogate`** (revealing Voss and unlocking `2F`), **Dr. Hassan** follow/hold/concealed escort AI (`Hold E` `0.42s` toggle so `Tap E` stays free), `2` static 2F survivors, `clearAllGuardsToExtract` gate, and crisp native-resolution screen-space **`worldMarkersOverlay.ts`** icons.\n- 🏙️ **Mission 05 — *OIS Headquarters — Level 42* (\"Zero Trace\" Finale) (`src/compounds/ois-hq-level42.json`, `src/game/mission5.ts`, `src/scene/fireEscapeVfx.ts`):**\n  - **2 AM Corporate High-Rise:** Elevated floor slab suspended over a midnight city void surrounded by instanced neon-lit skyscraper silhouettes (`skyline-towers`). Transparent yet solid **curtain & conference glass walls** (`blocksSight: false`), `9` new corporate prop kinds (`57` total: `oisLogoWall`, `receptionDesk`, `turnstile`, `cubicleDesk`, `conferenceTable`, `officeSofa`, `vossDesk`, `upsCore`, `elevatorBank`), **Service Hatch** entry, `4` hardened cameras, `3` DMS officers, **Chief of Security** dual-route **Biometric Airlock** unlock (`term-core` or real-time interrogation), `3` lore clues, and `2` overheard guard exchanges.\n  - **4 Corporate PBR Surfaces (`public/textures/`):** Tone-lifted `512px` ambientCG packs tuned for moody neo-noir midpoint contrast — **`polishedSlate`** (marble lobby & maintenance corridor), **`officeCarpet`** (bullpen, conference rooms & executive antechamber with hushed `0.42×` carpet footsteps), **`walnutWood`** (Voss's Executive Wing & desk), and **`brushedMetal`** (elevator banks, turnstiles, UPS Core & server framing) — framed by **3-color corporate lighting** (cool teal lobby, crisp bullpen, deep crimson server core, warm amber Voss desk lamp).\n  - **Voss Confrontation & Burn Level 42 Finale:** Unarmed **Director Voss** corner-office confrontation with custom tailored visual (`vossCollar`, `vossTie`, `vossHair`), **`1.0s` dead silence** after elimination, pivot dialogue (`BURN LEVEL 42`), **UPS Core** overload (interact `[E]` or shoot) triggering instanced flame/smoke VFX (`fireEscapeVfx.ts`) & global alarm escape back to the **Service Elevator**, ending with a `3.0s` blackout stamp (**`EVIDENCE: TOTAL LOSS. / CONTRACT: CLOSED.`**).\n  - **Dedicated M5 Audio Bank:** Wired lazy-streamed `m5_stealth.mp3`, `m5_voss.mp3` (with ultra-quiet rain & no foghorn), and `m5_escape.mp3`, plus `'carpet'` surface footstep attenuation in `src/game/audio.ts`.\n- 🎨 **Neo-Noir PBR Diorama Pass (`public/textures/`, `src/scene/materials.ts`, `src/scene/environment.ts`, `src/scene/decals.ts`, `src/scene/postProcessing.ts`):** Curated **`22` optimized CC0 ambientCG packs** (`512px` JPGs, `256px` leak decals) + lightweight equirectangular JPG night IBLs (`night-noir.jpg`, `night-alpine.jpg`) with synchronous frame-0 procedural `DataTexture` fallback. Added world-space GLSL **wet puddle roughness & raindrop ripple mask**, shadowless **Prussian-blue directional rim light**, exterior ground decals & procedural `<canvas>` stencils (`OIS-04`, `BAY 04`, crate labels, cached `OIS` logo), **soft polar/fresnel GLSL vision & searchlight cone shaders**, instanced **coiled razor-wire**, and quarter-res **`UnrealBloomPass`** with persistent **BLOOM & GRAIN (`ON` / `OFF`)** toggle.\n- ⚡ **60 FPS & Zero-Freeze Performance Overhaul (`src/scene/buildCompound.ts`, `src/scene/materials.ts`, `src/scene/guardMesh.ts`, `src/game/engine.ts`, `src/ui/worldMarkersOverlay.ts`, `src/style.css`):**\n  - Eliminated Global Alarm, Searchlight, and Burn Level 42 shader-recompile freeze spikes by keeping alarm beacon, searchlight, and fire lights permanently `visible = true` at `intensity = 0` (merging M5 fire lights into `1` central `PointLight` and consolidating M5 room lights from `11` → `6`).\n  - Added a **`DEPLOYING SECTOR` loading veil** with `Promise.all` atomic PBR upgrades, module-level texture cache, and one-shot `renderer.compile()`.\n  - Batched **skyline towers** into `2` unlit `InstancedMesh`es, batched all non-cutaway **glass wall mullions/sills/headers** into `1` `InstancedMesh` (`glass-frame-bars`) with shared unlit glass panes, made corporate `groundZones` opaque (removing 2× floor overdraw), and disabled extra sodium shadow maps on `corporateHighrise`.\n  - Added **`shared: true` static PBR material pooling** in `materials.ts` across static walls and repeated props, **stationary vision-cone raycast skipping** in `guardMesh.ts`, **`1.0×` DPR in `RETRO` mode** (cutting fragment pixels by `36%`), **cached `viewportW`/`viewportH` & `canvasRect`** in `engine.ts`, dirty-checked `translate3d` GPU compositing in `worldMarkersOverlay.ts`, and removed live `backdrop-filter: blur(...)` from always-on gameplay HUD chrome.\n- ✅ **Verification:** Added `tests/oisHqLevel42.test.ts` (counts, glass wall collision/LOS invariants, 12s headless patrol, Service Hatch breach, full Voss→Burn→Blackout state machine, instanced skyline/glass, opaque lobby floor, shadowless M5 `SpotLight`s, and zero-recompile fire VFX) alongside `materials`, `buildCompound`, `audio`, `campaign`, and `propBuilders` updates — **`46/46` Vitest suites (`218/218` passing tests in `1.47s`)** and clean `tsc --noEmit && vite build` (`746ms`).",
+      "wordCount": 938,
+      "searchText": "no trace v3.0.0 complete 5-mission noir campaign, pbr diorama & level 42 finale no trace v3.0.0 graduates the entire four-stage v3.0.0 beta arc plus the mission 05: ois headquarters — level 42 (\"zero trace\") finale , a neo-noir pbr diorama upgrade , and a 60 fps stutter-elimination pass into a complete, playable five-mission noir stealth campaign . from a rain-slicked harbor dockyard through a sub-zero alpine black-site, an occupied detention revisit, and a 2 am glass-and-concrete corporate tower, every mission culminates in burning the evidence and closing the contract. - 🎬 complete 5-mission story campaign (src/game/campaign.ts, src/game/cutscenes.ts, src/compounds/): persistent localstorage campaign dossier connecting 01 the dockyard → 02 smuggler's haven (with the east harbor pier betrayal & erased. stamp) → 03 saltgate annex → 04 the dockyard — occupied → 05 ois headquarters — level 42 . every compound ships with unique synced bgm stems (m1, m1 2, m3, m4, m5), pitch-shifted web audio garble dialogue, proximity overheard guard chatter, and [e] inspectable classified lore clues. - ❄️ mission 03 — saltgate annex (\"start from nothing\") (src/compounds/saltgate-annex.json): 96 × 84 m alpine snow black-site with 7 buildings , 314 props , cool-white ledwhite exterior lighting, 2 sweeping white led searchlights , blowing snow, cold breath puffs, 3-tier guard-detectable snow footprints (crouch = none, walk = 14s fade, sprint = permanent rimmed tracks), global .45 body-drag crimson blood trails , a live 14.2m firing range acoustic mask zone with shootable propane tank, 3-way inner fence breach (wire cutters / masked propane / main gate), 1 hp cold block opening beside a zipped body bag + cell 4 [e] mercy, armory checkpoint 1 (signature 9mm + first-aid kit), [5] recon drone , [6] 3-round suppressed sniper , and idling snowcat extraction (status: unlisted). - 🏭 mission 04 — the dockyard — occupied (src/compounds/dockyard-occupied.json): transformed berth 04 into an ois detention black-site with south/west perimeter extension (guardbooth, barrierarm, oissuv, coiled razor-wire chain-link fences), matte-black ois-04 stencil containers, 4 hardened tamper-alarm cameras , 3 dms officers with 18s spoofable [e] radio countdown , unpaused real-time site commander [e] interrogate (revealing voss and unlocking 2f), dr. hassan follow/hold/concealed escort ai (hold e 0.42s toggle so tap e stays free), 2 static 2f survivors, clearallguardstoextract gate, and crisp native-resolution screen-space worldmarkersoverlay.ts icons. - 🏙️ mission 05 — ois headquarters — level 42 (\"zero trace\" finale) (src/compounds/ois-hq-level42.json, src/game/mission5.ts, src/scene/fireescapevfx.ts): - 2 am corporate high-rise: elevated floor slab suspended over a midnight city void surrounded by instanced neon-lit skyscraper silhouettes (skyline-towers). transparent yet solid curtain & conference glass walls (blockssight: false), 9 new corporate prop kinds (57 total: oislogowall, receptiondesk, turnstile, cubicledesk, conferencetable, officesofa, vossdesk, upscore, elevatorbank), service hatch entry, 4 hardened cameras, 3 dms officers, chief of security dual-route biometric airlock unlock (term-core or real-time interrogation), 3 lore clues, and 2 overheard guard exchanges. - 4 corporate pbr surfaces (public/textures/): tone-lifted 512px ambientcg packs tuned for moody neo-noir midpoint contrast — polishedslate (marble lobby & maintenance corridor), officecarpet (bullpen, conference rooms & executive antechamber with hushed 0.42× carpet footsteps), walnutwood (voss's executive wing & desk), and brushedmetal (elevator banks, turnstiles, ups core & server framing) — framed by 3-color corporate lighting (cool teal lobby, crisp bullpen, deep crimson server core, warm amber voss desk lamp). - voss confrontation & burn level 42 finale: unarmed director voss corner-office confrontation with custom tailored visual (vosscollar, vosstie, vosshair), 1.0s dead silence after elimination, pivot dialogue (burn level 42), ups core overload (interact [e] or shoot) triggering instanced flame/smoke vfx (fireescapevfx.ts) & global alarm escape back to the service elevator , ending with a 3.0s blackout stamp ( evidence: total loss. / contract: closed. ). - dedicated m5 audio bank: wired lazy-streamed m5 stealth.mp3, m5 voss.mp3 (with ultra-quiet rain & no foghorn), and m5 escape.mp3, plus 'carpet' surface footstep attenuation in src/game/audio.ts. - 🎨 neo-noir pbr diorama pass (public/textures/, src/scene/materials.ts, src/scene/environment.ts, src/scene/decals.ts, src/scene/postprocessing.ts): curated 22 optimized cc0 ambientcg packs (512px jpgs, 256px leak decals) + lightweight equirectangular jpg night ibls (night-noir.jpg, night-alpine.jpg) with synchronous frame-0 procedural datatexture fallback. added world-space glsl wet puddle roughness & raindrop ripple mask , shadowless prussian-blue directional rim light , exterior ground decals & procedural <canvas stencils (ois-04, bay 04, crate labels, cached ois logo), soft polar/fresnel glsl vision & searchlight cone shaders , instanced coiled razor-wire , and quarter-res unrealbloompass with persistent bloom & grain (on / off) toggle. - ⚡ 60 fps & zero-freeze performance overhaul (src/scene/buildcompound.ts, src/scene/materials.ts, src/scene/guardmesh.ts, src/game/engine.ts, src/ui/worldmarkersoverlay.ts, src/style.css): - eliminated global alarm, searchlight, and burn level 42 shader-recompile freeze spikes by keeping alarm beacon, searchlight, and fire lights permanently visible = true at intensity = 0 (merging m5 fire lights into 1 central pointlight and consolidating m5 room lights from 11 → 6). - added a deploying sector loading veil with promise.all atomic pbr upgrades, module-level texture cache, and one-shot renderer.compile(). - batched skyline towers into 2 unlit instancedmeshes, batched all non-cutaway glass wall mullions/sills/headers into 1 instancedmesh (glass-frame-bars) with shared unlit glass panes, made corporate groundzones opaque (removing 2× floor overdraw), and disabled extra sodium shadow maps on corporatehighrise. - added shared: true static pbr material pooling in materials.ts across static walls and repeated props, stationary vision-cone raycast skipping in guardmesh.ts, 1.0× dpr in retro mode (cutting fragment pixels by 36%), cached viewportw/viewporth & canvasrect in engine.ts, dirty-checked translate3d gpu compositing in worldmarkersoverlay.ts, and removed live backdrop-filter: blur(...) from always-on gameplay hud chrome. - ✅ verification: added tests/oishqlevel42.test.ts (counts, glass wall collision/los invariants, 12s headless patrol, service hatch breach, full voss→burn→blackout state machine, instanced skyline/glass, opaque lobby floor, shadowless m5 spotlights, and zero-recompile fire vfx) alongside materials, buildcompound, audio, campaign, and propbuilders updates — 46/46 vitest suites (218/218 passing tests in 1.47s) and clean tsc --noemit && vite build (746ms).",
+      "commitsOnDate": 3,
+      "commits": [
+        {
+          "hash": "0f5e522",
+          "timestamp": "2026-12-28T01:45:20+00:00",
+          "timeLabel": "01:45",
+          "subject": "feat(m4): add Dockyard Occupied (v3.0.0 BETA 3) and playtest fixes"
+        },
+        {
+          "hash": "bc219ba",
+          "timestamp": "2026-12-28T01:46:12+00:00",
+          "timeLabel": "01:46",
+          "subject": "feat(visuals,perf): PBR diorama pass, decals, soft cones & zero-freeze optimization (v3.0.0 BETA 4)"
+        },
+        {
+          "hash": "f6650e0",
+          "timestamp": "2026-12-28T03:35:48+00:00",
+          "timeLabel": "03:35",
+          "subject": "Release v3.0.0: Complete 5-mission campaign, OIS HQ Level 42 finale, PBR diorama & 60 FPS pass"
+        }
+      ],
+      "orderIndex": 0
+    },
+    {
+      "id": "no-trace-2026-12-28-v3-0-0-beta-4-3",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -458,7 +500,7 @@
       "bodyMarkdown": "**No Trace v3.0.0 BETA 4** delivers a focused **neo-noir PBR diorama visual upgrade** backed by curated CC0 ambientCG textures, animated rain-slicked puddle reflections, soft gradient light cones, Prussian-blue rim lighting, M4 razor-wire micro-detail, and a **major performance pass** that eliminates Global Alarm shader-recompile freezes and cuts texture footprint by **88%**.\n\n- 🎨 **Curated CC0 PBR Textures & Wet Puddle Mask (`public/textures/`, `src/scene/materials.ts`):** Wired `18` optimized ambientCG packs (`512px`, `256px` for leak decals — down from `37.21 MB` to **`4.49 MB`**) across asphalt, cracked surround asphalt, road tarmac, concrete, corrugated steel, rust variant, rolling shutters, chain-link fences (`alphaTest`), metal grating, wood planks, interior tiles, snow, hazard chevrons, manhole covers, road markings, and leak/oil decals. Added a world-space GLSL **wet puddle roughness mask** with mirror-like reflections and animated raindrop ripples on rain maps, backed by headless-safe procedural fallbacks.\n- 🌌 **Night Equirectangular IBL & Prussian-Blue Rim Lighting (`src/scene/environment.ts`, `src/scene/buildCompound.ts`):** Replaced heavy pure-JS `.exr` decoding with lightweight `512×256` equirectangular JPG night IBLs (`night-noir.jpg` `37 KB`, `night-alpine.jpg` `38 KB`) paired with a synchronous frame-0 procedural `DataTexture` fallback so `#define USE_ENVMAP` compiles once. Added a shadowless **Prussian-blue directional rim light** opposite the camera azimuth so dark matte-black `OIS-04` containers, vehicles, and Ghost separate cleanly from night shadows.\n- 🪧 **Ground Decals, Canvas Stencils & M4 Razor-Wire (`src/scene/decals.ts`, `src/scene/propBuilders.ts`, `src/scene/buildCompound.ts`):** Placed deterministic exterior manhole covers, loading-bay hazard stripes, UV-cropped gate road markings, oil/water runoff decals, and cracked asphalt patches. Upgraded procedural `<canvas>` stencils for `OIS-04`/vehicle plates (incl. roof-top decals), `bayShutter` hazard rails + `BAY 04 // KEEP CLEAR` headers, and `crate` packing tape/barcode labels. Added instanced **coiled low-poly concertina razor-wire** and V-brackets atop all `dockyard-occupied` chain-link fences (hidden cleanly on breach).\n- 🔦 **Soft Gradient Vision & Searchlight Shaders (`src/scene/guardMesh.ts`, `src/scene/cameraMesh.ts`, `src/scene/searchlightMesh.ts`):** Replaced hard-edged flat cones with smooth polar/fresnel GLSL radial-gradient shaders (bright near the source, feathering cleanly to transparent at the rim) across guards, cameras, sweeping searchlights, and `oisSuv`/`snowcat` headlights.\n- ✨ **Post-Processing Toggle (`src/scene/postProcessing.ts`, `src/game/settings.ts`, `src/ui/settingsModal.ts`):** Tuned high-threshold `UnrealBloomPass` (`threshold: 0.92`, `strength: 0.4`, `radius: 0.72`) at **quarter resolution** (`w/4 × h/4`) with vignette & film grain, exposed as a persistent **BLOOM & GRAIN (`ON` / `OFF`)** toggle in Settings (`postFx`).\n- ⚡ **Zero-Freeze Performance Pass (`src/scene/cameraMesh.ts`, `src/scene/searchlightMesh.ts`, `src/scene/materials.ts`, `src/game/engine.ts`, `src/style.css`):**\n  - Eliminated the **Global Alarm freeze spike** by keeping alarm beacon `PointLight`s and searchlight `SpotLight`s permanently `visible = true` at `intensity = 0` when inactive (toggling only visual meshes so `NUM_POINT_LIGHTS` / `NUM_SPOT_LIGHTS` never change mid-run).\n  - Batched PBR upgrades with `Promise.all` (1 `mat.needsUpdate` instead of 4–5), added a shared module-level base texture cache, shrank procedural fallback canvases to `256px`, lowered `moonKey` shadow map to `1024×1024`, and cached static ink-edge `LineBasicMaterial`s.\n  - Added a **`DEPLOYING SECTOR` loading veil** with one-shot `renderer.compile()` shader pre-warm (capped at `1.2s`) and removed `EXRLoader` from the JS bundle (`1,200.60 kB` → **`1,170.34 kB`**).\n- ✅ **Verification:** Updated/added unit tests in `materials.test.ts`, `buildCompound.test.ts`, `postProcessing.test.ts`, `settings.test.ts`, and `propBuilders.test.ts` — **`45/45` Vitest suites (`211/211` passing tests)** and clean `tsc --noEmit && vite build` (`1.98s`).",
       "wordCount": 500,
       "searchText": "no trace v3.0.0 beta 4 neo-noir pbr diorama pass & 60 fps shader optimization no trace v3.0.0 beta 4 delivers a focused neo-noir pbr diorama visual upgrade backed by curated cc0 ambientcg textures, animated rain-slicked puddle reflections, soft gradient light cones, prussian-blue rim lighting, m4 razor-wire micro-detail, and a major performance pass that eliminates global alarm shader-recompile freezes and cuts texture footprint by 88% . - 🎨 curated cc0 pbr textures & wet puddle mask (public/textures/, src/scene/materials.ts): wired 18 optimized ambientcg packs (512px, 256px for leak decals — down from 37.21 mb to 4.49 mb ) across asphalt, cracked surround asphalt, road tarmac, concrete, corrugated steel, rust variant, rolling shutters, chain-link fences (alphatest), metal grating, wood planks, interior tiles, snow, hazard chevrons, manhole covers, road markings, and leak/oil decals. added a world-space glsl wet puddle roughness mask with mirror-like reflections and animated raindrop ripples on rain maps, backed by headless-safe procedural fallbacks. - 🌌 night equirectangular ibl & prussian-blue rim lighting (src/scene/environment.ts, src/scene/buildcompound.ts): replaced heavy pure-js .exr decoding with lightweight 512×256 equirectangular jpg night ibls (night-noir.jpg 37 kb, night-alpine.jpg 38 kb) paired with a synchronous frame-0 procedural datatexture fallback so define use envmap compiles once. added a shadowless prussian-blue directional rim light opposite the camera azimuth so dark matte-black ois-04 containers, vehicles, and ghost separate cleanly from night shadows. - 🪧 ground decals, canvas stencils & m4 razor-wire (src/scene/decals.ts, src/scene/propbuilders.ts, src/scene/buildcompound.ts): placed deterministic exterior manhole covers, loading-bay hazard stripes, uv-cropped gate road markings, oil/water runoff decals, and cracked asphalt patches. upgraded procedural <canvas stencils for ois-04/vehicle plates (incl. roof-top decals), bayshutter hazard rails + bay 04 // keep clear headers, and crate packing tape/barcode labels. added instanced coiled low-poly concertina razor-wire and v-brackets atop all dockyard-occupied chain-link fences (hidden cleanly on breach). - 🔦 soft gradient vision & searchlight shaders (src/scene/guardmesh.ts, src/scene/cameramesh.ts, src/scene/searchlightmesh.ts): replaced hard-edged flat cones with smooth polar/fresnel glsl radial-gradient shaders (bright near the source, feathering cleanly to transparent at the rim) across guards, cameras, sweeping searchlights, and oissuv/snowcat headlights. - ✨ post-processing toggle (src/scene/postprocessing.ts, src/game/settings.ts, src/ui/settingsmodal.ts): tuned high-threshold unrealbloompass (threshold: 0.92, strength: 0.4, radius: 0.72) at quarter resolution (w/4 × h/4) with vignette & film grain, exposed as a persistent bloom & grain (on / off) toggle in settings (postfx). - ⚡ zero-freeze performance pass (src/scene/cameramesh.ts, src/scene/searchlightmesh.ts, src/scene/materials.ts, src/game/engine.ts, src/style.css): - eliminated the global alarm freeze spike by keeping alarm beacon pointlights and searchlight spotlights permanently visible = true at intensity = 0 when inactive (toggling only visual meshes so num point lights / num spot lights never change mid-run). - batched pbr upgrades with promise.all (1 mat.needsupdate instead of 4–5), added a shared module-level base texture cache, shrank procedural fallback canvases to 256px, lowered moonkey shadow map to 1024×1024, and cached static ink-edge linebasicmaterials. - added a deploying sector loading veil with one-shot renderer.compile() shader pre-warm (capped at 1.2s) and removed exrloader from the js bundle (1,200.60 kb → 1,170.34 kb ). - ✅ verification: updated/added unit tests in materials.test.ts, buildcompound.test.ts, postprocessing.test.ts, settings.test.ts, and propbuilders.test.ts — 45/45 vitest suites (211/211 passing tests) and clean tsc --noemit && vite build (1.98s).",
-      "commitsOnDate": 2,
+      "commitsOnDate": 3,
       "commits": [
         {
           "hash": "0f5e522",
@@ -471,12 +513,18 @@
           "timestamp": "2026-12-28T01:46:12+00:00",
           "timeLabel": "01:46",
           "subject": "feat(visuals,perf): PBR diorama pass, decals, soft cones & zero-freeze optimization (v3.0.0 BETA 4)"
+        },
+        {
+          "hash": "f6650e0",
+          "timestamp": "2026-12-28T03:35:48+00:00",
+          "timeLabel": "03:35",
+          "subject": "Release v3.0.0: Complete 5-mission campaign, OIS HQ Level 42 finale, PBR diorama & 60 FPS pass"
         }
       ],
-      "orderIndex": 0
+      "orderIndex": 3
     },
     {
-      "id": "no-trace-2026-12-28-v3-0-0-beta-3-1",
+      "id": "no-trace-2026-12-28-v3-0-0-beta-3-4",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -494,7 +542,7 @@
       "bodyMarkdown": "**No Trace v3.0.0 BETA 3** delivers **Mission 04: *The Dockyard — Occupied*** (`src/compounds/dockyard-occupied.json`, `?map=dockyard-occupied`), transforming the familiar Berth 04 / `Warehouse 04` compound into a rain-slicked **OIS detention black-site** with a compact **South + West outer perimeter extension**, **`11` guards**, hardened tamper-alarm cameras, Dead-Man's-Switch officers, a real-time unpaused Site Commander interrogation, and **Dr. Hassan** follow/hold escort rescue.\n\n- 🏭 **OIS Black-Site Compound & New Props (`src/compounds/dockyard-occupied.json`, `src/scene/propBuilders.ts`):** Extended the original Dockyard footprint with a South/West outer approach apron (`bounds: -36..26 × -19..34`) featuring razor-wire chain-link fences, **`guardBooth`**, **`barrierArm`**, **`oisSuv`** vehicles with volumetric headlight cones, jersey barriers, matte-black containers with white **`stencilText`** decals (`OIS-04`, `SECURE`, `BERTH 04`), packed crimson Security Room watch post (`3` server racks), warm clinical `2F Detention Office`, `2` sweeping white LED searchlights, `4` explosive fuel drums, `3` breakers, `2` generators, `8` hiding spots, and `3` inspectable lore clues (`48` total prop kinds).\n- 🎥 **Hardened Tamper-Alarm Cameras (`src/game/cameras.ts`, `src/scene/cameraMesh.ts`):** All `4` M4 cameras carry `hardened: true` with a distinct crimson armor collar and dual LED. Shooting one immediately triggers a local tamper alarm (`tamperAlarm: true`), dispatches nearest guards + Security Watch, and breaks `NO TRACE` — rewarding **EMP darts**, the **Security Terminal**, or **breaker sabotage**.\n- 📻 **Dead-Man's-Switch Officers & Real-Time Site Commander Interrogation (`src/game/guards.ts`, `src/scene/guardMesh.ts`):** Added **`3` DMS officers** (amber shoulder beacon + `DMS` badge) whose takedown starts an **`18s` spoofable `[E]` radio countdown** (spoof clears cleanly; expiry dispatches up to `2` nearest guards locally) plus the **OIS Site Commander** (`CMD` badge, gold shoulder stripe) supporting an **unpaused real-time `[E] Interrogate`** scene — all other guards keep patrolling with live vision cones and interrupt the scene if they spot Ghost in `Alert`. Completing interrogation reveals Voss's location, unlocks `door-2f-office`, and leaves the Commander kneeling for a silent `[E]` takedown or shot.\n- 🧑‍⚕️ **Dr. Hassan Follow/Hold Escort & Clear-to-Extract Gate (`src/game/escort.ts`, `src/scene/escortMesh.ts`, `src/game/objectives.ts`):** Opening `door-2f-office` frees **Dr. Hassan** (following Ghost's breadcrumb trail across ramps/corners and matching crouch, with **`[E] HOLD / FOLLOW`** toggle, `CONCEALED` state inside cover/2F Office, and a `5.5s` non-instant compromise capture timer) while `2` static researcher NPCs stay tucked in the office. Extraction at the South Gate getaway van requires **all `11` guards neutralized** and Dr. Hassan nearby (`NO TRACE` compatible via silent takedowns + hidden bodies).\n- 🎵 **Story, Campaign Dossier & HUD (`src/game/campaign.ts`, `src/game/cutscenes.ts`, `src/game/audio.ts`, `src/ui/hud.ts`):** Unlocked **Mission 04** in the Campaign Dossier, routed `dockyard-occupied` straight to the synced **`m4_calm` ↔ `m4_tense`** BGM stems, added `commander_shaky` & `hassan` garble voices, M4 intro/interrogation/reunion/outro beats, starting **Recon Drone `[5]`** (`hasReconDrone: true`), and live HUD pills for DMS countdown & Dr. Hassan status.\n- 🐛 **Playtest Fixes (`src/style.css`, `src/ui/hud.ts`, `src/game/objectives.ts`, `src/game/engine.ts`, `src/ui/worldMarkersOverlay.ts`):**\n  - Fixed invisible extraction overlay click leak (`.hud-extracted` / `.hud-downed` now use `visibility: hidden` + scoped `pointer-events`, preventing accidental mid-mission jumps into *Smuggler's Haven*).\n  - Switched **Dr. Hassan** `HOLD / FOLLOW` to **Hold `E` (`0.42s`)** with a live progress bar so **Tap `E`** stays completely free for lore drops, ammo boxes, bodies, breakers, terminals, and takedowns.\n  - Moved guard overhead icons (`?`, `!`, `KEY`, `CAM`, `RADIO`, `DMS`, `CMD`) and Dr. Hassan's status tags out of the `2.6×` pixelated 3D pass into a crisp native-resolution screen-space DOM overlay (`worldMarkersOverlay.ts`).\n- ✅ **Verification:** Added `tests/dockyardOccupied.test.ts` and `tests/escort.test.ts` and updated registry/campaign/audio/propBuilder suites — **`45/45` Vitest suites (`206/206` passing tests)** and clean `tsc --noEmit && vite build`.",
       "wordCount": 562,
       "searchText": "no trace v3.0.0 beta 3 mission 4: the dockyard — occupied no trace v3.0.0 beta 3 delivers mission 04: the dockyard — occupied (src/compounds/dockyard-occupied.json, ?map=dockyard-occupied), transforming the familiar berth 04 / warehouse 04 compound into a rain-slicked ois detention black-site with a compact south + west outer perimeter extension , 11 guards , hardened tamper-alarm cameras, dead-man's-switch officers, a real-time unpaused site commander interrogation, and dr. hassan follow/hold escort rescue. - 🏭 ois black-site compound & new props (src/compounds/dockyard-occupied.json, src/scene/propbuilders.ts): extended the original dockyard footprint with a south/west outer approach apron (bounds: -36..26 × -19..34) featuring razor-wire chain-link fences, guardbooth , barrierarm , oissuv vehicles with volumetric headlight cones, jersey barriers, matte-black containers with white stenciltext decals (ois-04, secure, berth 04), packed crimson security room watch post (3 server racks), warm clinical 2f detention office, 2 sweeping white led searchlights, 4 explosive fuel drums, 3 breakers, 2 generators, 8 hiding spots, and 3 inspectable lore clues (48 total prop kinds). - 🎥 hardened tamper-alarm cameras (src/game/cameras.ts, src/scene/cameramesh.ts): all 4 m4 cameras carry hardened: true with a distinct crimson armor collar and dual led. shooting one immediately triggers a local tamper alarm (tamperalarm: true), dispatches nearest guards + security watch, and breaks no trace — rewarding emp darts , the security terminal , or breaker sabotage . - 📻 dead-man's-switch officers & real-time site commander interrogation (src/game/guards.ts, src/scene/guardmesh.ts): added 3 dms officers (amber shoulder beacon + dms badge) whose takedown starts an 18s spoofable [e] radio countdown (spoof clears cleanly; expiry dispatches up to 2 nearest guards locally) plus the ois site commander (cmd badge, gold shoulder stripe) supporting an unpaused real-time [e] interrogate scene — all other guards keep patrolling with live vision cones and interrupt the scene if they spot ghost in alert. completing interrogation reveals voss's location, unlocks door-2f-office, and leaves the commander kneeling for a silent [e] takedown or shot. - 🧑‍⚕️ dr. hassan follow/hold escort & clear-to-extract gate (src/game/escort.ts, src/scene/escortmesh.ts, src/game/objectives.ts): opening door-2f-office frees dr. hassan (following ghost's breadcrumb trail across ramps/corners and matching crouch, with [e] hold / follow toggle, concealed state inside cover/2f office, and a 5.5s non-instant compromise capture timer) while 2 static researcher npcs stay tucked in the office. extraction at the south gate getaway van requires all 11 guards neutralized and dr. hassan nearby (no trace compatible via silent takedowns + hidden bodies). - 🎵 story, campaign dossier & hud (src/game/campaign.ts, src/game/cutscenes.ts, src/game/audio.ts, src/ui/hud.ts): unlocked mission 04 in the campaign dossier, routed dockyard-occupied straight to the synced m4 calm ↔ m4 tense bgm stems, added commander shaky & hassan garble voices, m4 intro/interrogation/reunion/outro beats, starting recon drone [5] (hasrecondrone: true), and live hud pills for dms countdown & dr. hassan status. - 🐛 playtest fixes (src/style.css, src/ui/hud.ts, src/game/objectives.ts, src/game/engine.ts, src/ui/worldmarkersoverlay.ts): - fixed invisible extraction overlay click leak (.hud-extracted / .hud-downed now use visibility: hidden + scoped pointer-events, preventing accidental mid-mission jumps into smuggler's haven ). - switched dr. hassan hold / follow to hold e (0.42s) with a live progress bar so tap e stays completely free for lore drops, ammo boxes, bodies, breakers, terminals, and takedowns. - moved guard overhead icons (?, !, key, cam, radio, dms, cmd) and dr. hassan's status tags out of the 2.6× pixelated 3d pass into a crisp native-resolution screen-space dom overlay (worldmarkersoverlay.ts). - ✅ verification: added tests/dockyardoccupied.test.ts and tests/escort.test.ts and updated registry/campaign/audio/propbuilder suites — 45/45 vitest suites (206/206 passing tests) and clean tsc --noemit && vite build.",
-      "commitsOnDate": 2,
+      "commitsOnDate": 3,
       "commits": [
         {
           "hash": "0f5e522",
@@ -507,12 +555,18 @@
           "timestamp": "2026-12-28T01:46:12+00:00",
           "timeLabel": "01:46",
           "subject": "feat(visuals,perf): PBR diorama pass, decals, soft cones & zero-freeze optimization (v3.0.0 BETA 4)"
+        },
+        {
+          "hash": "f6650e0",
+          "timestamp": "2026-12-28T03:35:48+00:00",
+          "timeLabel": "03:35",
+          "subject": "Release v3.0.0: Complete 5-mission campaign, OIS HQ Level 42 finale, PBR diorama & 60 FPS pass"
         }
       ],
-      "orderIndex": 1
+      "orderIndex": 4
     },
     {
-      "id": "no-trace-2026-12-27-v3-0-0-beta-2-2",
+      "id": "no-trace-2026-12-27-v3-0-0-beta-2-5",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -791,10 +845,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 2
+      "orderIndex": 5
     },
     {
-      "id": "no-trace-2026-12-27-v3-0-0-beta-1-3",
+      "id": "no-trace-2026-12-27-v3-0-0-beta-1-6",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1073,10 +1127,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 3
+      "orderIndex": 6
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-4",
+      "id": "no-trace-2026-12-27-v2-0-0-1",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1355,10 +1409,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 4
+      "orderIndex": 1
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-5-6",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-5-7",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1637,10 +1691,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 6
+      "orderIndex": 7
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-4-7",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-4-8",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -1919,10 +1973,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 7
+      "orderIndex": 8
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-3-8",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-3-9",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2201,10 +2255,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 8
+      "orderIndex": 9
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-2-9",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-2-10",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2483,10 +2537,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 9
+      "orderIndex": 10
     },
     {
-      "id": "no-trace-2026-12-27-v2-0-0-beta-1-10",
+      "id": "no-trace-2026-12-27-v2-0-0-beta-1-11",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -2765,10 +2819,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 10
+      "orderIndex": 11
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-5",
+      "id": "no-trace-2026-12-27-v1-0-0-2",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3047,10 +3101,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 5
+      "orderIndex": 2
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-5-11",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-5-12",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3329,10 +3383,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 11
+      "orderIndex": 12
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-4-12",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-4-13",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3611,10 +3665,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 12
+      "orderIndex": 13
     },
     {
-      "id": "no-trace-2026-12-27-v1-0-0-beta-3-13",
+      "id": "no-trace-2026-12-27-v1-0-0-beta-3-14",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3893,10 +3947,10 @@
           "subject": "docs: add v3.0.0 BETA 2 changelog entry"
         }
       ],
-      "orderIndex": 13
+      "orderIndex": 14
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-2-14",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-2-15",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -3971,10 +4025,10 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 14
+      "orderIndex": 15
     },
     {
-      "id": "no-trace-2026-12-26-v1-0-0-beta-1-15",
+      "id": "no-trace-2026-12-26-v1-0-0-beta-1-16",
       "projectSlug": "no-trace",
       "projectName": "No Trace",
       "projectAccent": "#D97706",
@@ -4049,7 +4103,7 @@
           "subject": "feat(beta-2): add guards, sightlines, Focus Instinct, aimed lures, sprint, and lethality"
         }
       ],
-      "orderIndex": 15
+      "orderIndex": 16
     },
     {
       "id": "folio-2026-12-17-v1-1-0-0",
